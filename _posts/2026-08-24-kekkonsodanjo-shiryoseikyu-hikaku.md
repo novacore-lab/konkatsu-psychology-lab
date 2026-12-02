@@ -48,7 +48,11 @@ faq:
 
 フィオーレコースのスタンダードプランでは、割引適用後の初期費用322,575円と月会費5,830円×6回で、357,555円（税込）の試算です。公式料金表の成婚料は0円です。 [フィオーレの20代応援プラン公式料金表](https://www.total-marriage.com/pricing/twenties/)
 
-相談では「この予約方法で20代割引は使えますか？ 半年の総額と、途中退会した場合の精算も教えてください」と聞いておくと判断しやすくなります。 [来店・オンラインの無料相談の案内へ（PR）](#fiore-consultation)
+相談では「この予約方法で20代割引は使えますか？ 半年の総額と、途中退会した場合の精算も教えてください」と聞いておくと判断しやすくなります。
+
+<p><a class="aff-cta-btn" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=article&amp;id3=marriagecompare&amp;id4=fiorepricing" rel="nofollow sponsored noopener" target="_blank">フィオーレの無料相談の案内を見る（PR）</a><img class="aff-cta-pixel" src="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE" height="1" width="1" alt=""></p>
+
+[来店・オンラインでの予約手順を読む](#fiore-consultation)
 
 <h3 id="cnet-consultation">川崎・武蔵小杉で相談したい場合</h3>
 
