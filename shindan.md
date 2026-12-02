@@ -37,6 +37,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       <p>診断のご利用にはJavaScriptを有効にしてください。気になる方は、まず下記の記事から探すこともできます。</p>
       <ul class="post-list">
         <li><div class="post-list-body"><a class="title" href="{{ p_compare.url | relative_url }}">{{ p_compare.title }}</a></div></li>
+        <li><div class="post-list-body"><a class="title" href="{{ p_hikaku.url | relative_url }}#consultation-options">結婚相談所の料金・無料相談の候補を見る</a></div></li>
       </ul>
     </noscript>
   </div>
@@ -79,6 +80,8 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 }
 .shindan-start-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(201,162,39,0.32); }
 .shindan-note { margin-top: 18px; font-size: 11.5px; color: var(--color-sub); }
+.shindan-intro .shindan-shortcut { margin: 15px 0 0; }
+.shindan-shortcut a { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }
 
 /* --- progress --- */
 .shindan-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
@@ -156,6 +159,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     r35: "{{ p_r35.url | relative_url }}",
     otona: "{{ p_otona.url | relative_url }}",
     hikaku: "{{ p_hikaku.url | relative_url }}",
+    consultation: "{{ p_hikaku.url | relative_url }}#consultation-options",
     compare: "{{ p_compare.url | relative_url }}",
     dai40: "{{ p_40dai.url | relative_url }}",
     shinri: "{{ p_shinri.url | relative_url }}"
@@ -241,12 +245,16 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       link: "otona", reco: "直接出会えるイベント型のサービス" },
     hikaku: { title: "情報収集・比較検討タイプ", principle: "アンカリング",
       desc: "最初に見た情報が基準点になってしまう「アンカリング」を避けるには、複数の情報を横断的に比較することが有効とされています。まず資料や情報を比較できるサービスとの相性が良い傾向があります。",
-      link: "hikaku", reco: "資料請求・一括比較から始められるサービス" }
+      link: "consultation", reco: "料金やサポートを比べてから始められる結婚相談所", action: "料金・無料相談の候補を見る →" }
   };
 
   var state = { step: -1, answers: [], totals: {} };
   var app = document.getElementById("shindan-app");
   if (!app) return;
+
+  function track(eventName) {
+    if (typeof window.gtag === "function") window.gtag("event", eventName);
+  }
 
   function render() {
     if (state.step === -1) return renderIntro();
@@ -260,10 +268,12 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       '<h2>まずは5つの質問に答えてください</h2>' +
       '<p>正解・不正解はありません。今の気持ちに近いものを直感で選んでください。所要時間は約30秒です。</p>' +
       '<button type="button" class="shindan-start-btn" id="shindan-start">診断をはじめる →</button>' +
+      '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">結婚相談所の料金・無料相談の候補を見る →</a></p>' +
       '<p class="shindan-note">※ 診断結果は心理学的な傾向の目安であり、婚活の成功を保証するものではありません。</p>' +
       '</div>';
     document.getElementById("shindan-start").addEventListener("click", function () {
       state.step = 0;
+      track("shindan_start");
       render();
     });
   }
@@ -271,6 +281,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
   function renderQuestion(i) {
     var q = QUESTIONS[i];
     var pct = Math.round((i / QUESTIONS.length) * 100);
+    var answered = false;
     var html =
       '<div class="shindan-progress">' +
       '<div class="shindan-progress-track"><div class="shindan-progress-bar" style="width:' + pct + '%"></div></div>' +
@@ -287,6 +298,8 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 
     Array.prototype.forEach.call(app.querySelectorAll(".shindan-option"), function (btn) {
       btn.addEventListener("click", function () {
+        if (answered) return;
+        answered = true;
         Array.prototype.forEach.call(app.querySelectorAll(".shindan-option"), function (b) { b.classList.remove("is-selected"); });
         btn.classList.add("is-selected");
         var opt = q.options[parseInt(btn.getAttribute("data-idx"), 10)];
@@ -304,6 +317,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var backBtn = document.getElementById("shindan-back");
     if (backBtn) {
       backBtn.addEventListener("click", function () {
+        if (answered) return;
         // ロールバックしてから戻る
         var prevAnswer = state.answers[i - 1];
         if (prevAnswer) {
@@ -340,7 +354,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       '<p class="shindan-reco-label">おすすめの傾向 ①</p>' +
       '<p class="shindan-reco-title">' + primary.reco + '</p>' +
       '<p class="shindan-reco-desc">心理学キーワード：' + primary.principle + '</p>' +
-      '<a class="shindan-reco-btn" href="' + LINKS[primary.link] + '">詳しく見る →</a>' +
+      '<a class="shindan-reco-btn" href="' + LINKS[primary.link] + '">' + (primary.action || "詳しく見る →") + '</a>' +
       '</div>';
 
     if (secondary) {
@@ -349,7 +363,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
         '<p class="shindan-reco-label">おすすめの傾向 ②</p>' +
         '<p class="shindan-reco-title">' + secondary.reco + '</p>' +
         '<p class="shindan-reco-desc">心理学キーワード：' + secondary.principle + '</p>' +
-        '<a class="shindan-reco-btn" href="' + LINKS[secondary.link] + '">詳しく見る →</a>' +
+        '<a class="shindan-reco-btn" href="' + LINKS[secondary.link] + '">' + (secondary.action || "詳しく見る →") + '</a>' +
         '</div>';
     } else {
       html +=
@@ -370,6 +384,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       '</div>';
 
     app.innerHTML = html;
+    track("shindan_complete");
 
     document.getElementById("shindan-retry").addEventListener("click", function () {
       state = { step: -1, answers: [], totals: {} };
