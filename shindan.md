@@ -207,7 +207,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     {
       text: "求めるサポートのスタイルは？",
       options: [
-        { label: "プロに二人三脚で伴走してほしい", scores: { partner: 3 } },
+        { label: "プロに二人三脚で伴走してほしい", scores: { partner: 3 }, showBookingGuide: true },
         { label: "自分のペースで気軽に探したい", scores: { marrish: 2 } },
         { label: "直接会えるリアルな出会いがいい", scores: { otona: 3 } },
         { label: "まず情報収集・比較から始めたい", scores: { hikaku: 3 } }
@@ -348,15 +348,25 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var useAreaGuide = hasConsultationResult && state.answers.some(function (answer) {
       return answer.showConsultationByArea;
     });
+    var showBookingGuide = hasConsultationResult && !useAreaGuide && state.answers.some(function (answer) {
+      return answer.showBookingGuide;
+    });
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
-    if (hasConsultationResult) {
-      actionHref = useAreaGuide ? LINKS.dai40 + "#consultation-by-area" : LINKS.consultation;
-      actionText = useAreaGuide ? "地域別の資料請求・相談先を見る →" : "料金・無料相談の候補を見る →";
+    if (useAreaGuide) {
+      actionHref = LINKS.dai40 + "#consultation-by-area";
+      actionText = "地域別の資料請求・相談先を見る →";
+    } else if (showBookingGuide) {
+      actionHref = LINKS.hikaku + "#fiore-consultation";
+      actionText = "フィオーレの無料相談の手順を見る（PR） →";
+      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">先に相談所の料金・サポートを比べる</a></p>';
+    } else if (hasConsultationResult) {
+      actionHref = LINKS.consultation;
+      actionText = "料金・無料相談の候補を見る →";
     }
     if (prefersConsultation) {
-      readingLink = '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
+      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
     }
     if (hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.hikaku + '#fiore-twenties">20代の料金と割引条件を確認する（PRを含む）</a></p>';
@@ -409,6 +419,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var consultation = document.getElementById("shindan-consultation");
     if (consultation) consultation.addEventListener("click", function () {
       track("shindan_consultation_click");
+      if (showBookingGuide) track("shindan_booking_guide_click");
     });
     var planGuide = document.getElementById("shindan-plan-guide");
     if (planGuide) planGuide.addEventListener("click", function () {
