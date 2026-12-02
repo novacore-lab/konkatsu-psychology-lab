@@ -2,6 +2,7 @@
 title: 結婚相談所の資料請求・一括比較でわかる婚活の心理学的な進め方
 description: 結婚相談所選びで最初の一歩が踏み出せない婚活初心者向けに、資料請求・比較サービスを使う心理的なメリットを「決定回避の法則」「一貫性の原理」という行動心理学の視点から解説します。
 date: 2026-08-24
+last_modified_at: 2026-12-02
 categories:
 - 結婚相談所
 psychology_principle: 決定回避の法則・一貫性の原理
@@ -103,16 +104,21 @@ faq:
 
 <h2 id="consultation-options">料金やサポートを無料相談で確認する</h2>
 
+{% assign p_40dai = site.posts | where_exp: "post", "post.path contains '40dai-konkatsu-kekkonsodanjo'" | first %}
+
 | 確認したいこと | 無料相談の候補 |
 |---|---|
 | 来店とオンラインから相談方法を選びたい | この下のフィオーレ |
 | 川崎・武蔵小杉で地域に詳しい担当者と話したい | [シーネット結婚相談所の案内](#cnet-consultation) |
+| 40歳以上で、同世代が活動する相談所を探したい | [40代の相談先と対象地域を確認する]({{ p_40dai.url | relative_url }}#consultation-by-area) |
 
-来店かオンラインを選びたい方は、下のフィオーレの公式案内から進めます。無料カウンセリングでは、活動に合うプランや費用の詳細を相談できます。 [フィオーレ「活動の流れ」](https://www.total-marriage.com/service/process/)
+<h3 id="fiore-consultation">フィオーレで来店・オンラインの相談を選ぶ</h3>
+
+無料カウンセリングは、希望の相談方法と日時を選んで申し込みます。フォーム送信後に、フィオーレから電話またはメールで確認の連絡があります。相談では、自分に合う活動プランや費用の詳細を聞けます。入会するかは、相談後に自分で決められます。 [フィオーレ「無料カウンセリング予約」](https://ssl.total-marriage.com/reservation/)
 
 {% include affiliate-cta.html
   name="結婚相談所フィオーレ"
-  tagline="「日本で一番成婚にこだわったサービス」を掲げる結婚相談所。資料請求のほか、オンライン・来店の無料相談も公式サイトから申し込めます。"
+  tagline="来店とオンラインの無料カウンセリングを案内しています。自分に合う活動プランと費用を相談できます。"
   url="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&id1=web&id2=article&id3=marriagecompare&id4=fioretext"
   img="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE"
   banner_href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+C0QPD&id1=web&id2=article&id3=marriagecompare&id4=fiorebanner"
