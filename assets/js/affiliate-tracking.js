@@ -6,6 +6,8 @@
     '/konkatsu-psychology-lab/index.html': 'home',
     '/konkatsu-psychology-lab/shindan/': 'quiz',
     '/konkatsu-psychology-lab/shindan/index.html': 'quiz',
+    '/konkatsu-psychology-lab/結婚相談所/マッチングアプリ/matching-app-vs-kekkonsodanjo/': 'appcompare',
+    '/konkatsu-psychology-lab/結婚相談所/マッチングアプリ/matching-app-vs-kekkonsodanjo/index.html': 'appcompare',
     '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/': 'compare',
     '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/index.html': 'compare',
     '/konkatsu-psychology-lab/結婚相談所/40dai-konkatsu-kekkonsodanjo/': 'forties',
@@ -27,7 +29,7 @@
   }
 
   function isStartingPage(page) {
-    return page === 'home' || page === 'quiz';
+    return page === 'home' || page === 'quiz' || page === 'appcompare';
   }
 
   function startingPage(previous) {
