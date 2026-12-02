@@ -1,6 +1,28 @@
 /* No SDK or network request is created here. GA4 must be configured separately. */
 (function () {
   'use strict';
+  // Attribute only known site entries, keeping the issued material and its beacons intact.
+  function labelFioreEntry() {
+    if (!document.referrer) return;
+    var referrer;
+    try { referrer = new URL(document.referrer); } catch (e) { return; }
+    if (referrer.origin !== window.location.origin) return;
+    var paths = {
+      '/konkatsu-psychology-lab/': 'home',
+      '/konkatsu-psychology-lab/index.html': 'home',
+      '/konkatsu-psychology-lab/shindan/': 'quiz',
+      '/konkatsu-psychology-lab/shindan/index.html': 'quiz'
+    };
+    var entry = paths[referrer.pathname];
+    if (!entry) return;
+    document.querySelectorAll('a[href*="&id3=marriagecompare&"]').forEach(function (link) {
+      var original = link.getAttribute('href');
+      if (!original.startsWith('https://px.a8.net/svt/ejp?')) return;
+      link.setAttribute('href', original.replace('&id2=article&', '&id2=' + entry + '&'));
+    });
+  }
+  labelFioreEntry();
+
   function record(event) {
     if (event.type === 'auxclick' && event.button !== 1) return;
     var link = event.target.closest && event.target.closest('a[href]');
