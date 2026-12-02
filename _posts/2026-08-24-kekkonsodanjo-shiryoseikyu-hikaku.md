@@ -18,16 +18,16 @@ faq:
 
 気になる結婚相談所を見つけたら、初期費用・月会費・成婚料と、活動中にどこまで相談できるかを比べましょう。最初に相談しやすい方法と地域から候補を選べます。
 
-<h2 id="consultation-options">料金やサポートを無料相談で確認する</h2>
+<h2 id="consultation-options">無料相談を受けるか、先に資料を読むか選ぶ</h2>
 
 {% assign p_40dai = site.posts | where_exp: "post", "post.path contains '40dai-konkatsu-kekkonsodanjo'" | first %}
 
-| 確認したいこと | 無料相談の候補 |
+| 確認したいこと | 相談・資料請求の候補 |
 |---|---|
 | 来店とオンラインから相談方法を選びたい | [フィオーレの案内](#fiore-consultation) |
 | 20代で初期費用の割引条件を見たい | [フィオーレの20代応援プラン](#fiore-twenties) |
 | 川崎・武蔵小杉で地域に詳しい担当者と話したい | [シーネット結婚相談所の案内](#cnet-consultation) |
-| 40歳以上で、同世代が活動する相談所を探したい | [40代の相談先と対象地域を確認する]({{ p_40dai.url | relative_url }}#consultation-by-area) |
+| 40歳以上で、まず資料で料金やサポートを読みたい | [茜会の対象地域と無料資料請求の手順]({{ p_40dai.url | relative_url }}#consultation-by-area) |
 
 <h3 id="six-month-costs">月会費を6回支払う場合の料金比較</h3>
 

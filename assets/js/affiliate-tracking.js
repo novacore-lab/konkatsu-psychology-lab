@@ -1,39 +1,68 @@
 /* No SDK or network request is created here. GA4 must be configured separately. */
 (function () {
   'use strict';
-  // Use only published internal paths when labeling A8 results.
-  function readInternalEntry() {
-    if (!document.referrer) return 'article';
-    var referrer;
+  var pages = {
+    '/konkatsu-psychology-lab/': 'home',
+    '/konkatsu-psychology-lab/index.html': 'home',
+    '/konkatsu-psychology-lab/shindan/': 'quiz',
+    '/konkatsu-psychology-lab/shindan/index.html': 'quiz',
+    '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/': 'compare',
+    '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/index.html': 'compare',
+    '/konkatsu-psychology-lab/結婚相談所/40dai-konkatsu-kekkonsodanjo/': 'forties',
+    '/konkatsu-psychology-lab/結婚相談所/40dai-konkatsu-kekkonsodanjo/index.html': 'forties'
+  };
+
+  function pageName(url) {
     var path;
     try {
-      referrer = new URL(document.referrer);
-      path = decodeURI(referrer.pathname);
+      var parsed = new URL(url, window.location.href);
+      if (parsed.origin !== window.location.origin) return 'article';
+      path = decodeURI(parsed.pathname);
     } catch (e) { return 'article'; }
-    if (referrer.origin !== window.location.origin) return 'article';
-    var paths = {
-      '/konkatsu-psychology-lab/': 'home',
-      '/konkatsu-psychology-lab/index.html': 'home',
-      '/konkatsu-psychology-lab/shindan/': 'quiz',
-      '/konkatsu-psychology-lab/shindan/index.html': 'quiz',
-      '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/': 'compare',
-      '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/index.html': 'compare',
-      '/konkatsu-psychology-lab/結婚相談所/40dai-konkatsu-kekkonsodanjo/': 'forties',
-      '/konkatsu-psychology-lab/結婚相談所/40dai-konkatsu-kekkonsodanjo/index.html': 'forties'
-    };
-    return paths[path] || 'article';
+    return pages[path] || 'article';
   }
 
-  function labelFioreEntry(entry) {
-    if (entry === 'article' || entry === 'compare') return;
-    document.querySelectorAll('a[href*="&id3=marriagecompare&"]').forEach(function (link) {
-      var original = link.getAttribute('href');
-      if (!original.startsWith('https://px.a8.net/svt/ejp?')) return;
-      link.setAttribute('href', original.replace('&id2=article&', '&id2=' + entry + '&'));
+  function isGuide(page) {
+    return page === 'compare' || page === 'forties';
+  }
+
+  function isStartingPage(page) {
+    return page === 'home' || page === 'quiz';
+  }
+
+  function startingPage(previous) {
+    if (isStartingPage(previous)) return previous;
+    if (!isGuide(previous)) return '';
+    var routes = new URL(window.location.href).searchParams.getAll('via');
+    return routes.length === 1 && isStartingPage(routes[0]) ? routes[0] : '';
+  }
+
+  // Keep the starting page when readers go from one comparison guide to the other.
+  // Only the fixed page labels are carried. Diagnostic answers are never used here.
+  function carryStartingPage(start) {
+    var current = pageName(window.location.href);
+    if (!start || !isGuide(current)) return;
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var target;
+      try { target = new URL(link.getAttribute('href'), window.location.href); } catch (e) { return; }
+      var next = pageName(target.href);
+      if (!isGuide(next) || next === current) return;
+      target.searchParams.set('via', start);
+      link.setAttribute('href', target.pathname + target.search + target.hash);
     });
   }
 
-  function labelAkanekaiEntry(entry) {
+  function labelFioreEntry(entry, start) {
+    if (!start && (entry === 'article' || entry === 'compare')) return;
+    document.querySelectorAll('a[href*="&id3=marriagecompare&"]').forEach(function (link) {
+      var original = link.getAttribute('href');
+      if (!original.startsWith('https://px.a8.net/svt/ejp?')) return;
+      var tagged = entry === 'compare' ? original : original.replace('&id2=article&', '&id2=' + entry + '&');
+      link.setAttribute('href', tagged + (start ? '&id5=' + start : ''));
+    });
+  }
+
+  function labelAkanekaiEntry(entry, start) {
     var trackingMaterial = {
       'https://px.a8.net/svt/ejp?a8mat=4BA7XB+6QX082+3GU6+5YJRM': 'akanekaitext',
       'https://px.a8.net/svt/ejp?a8mat=4BA7XB+6QX082+3GU6+61Z81': 'akanekaibanner'
@@ -42,13 +71,15 @@
     document.querySelectorAll('[data-affiliate-service="akanekai"][data-affiliate-placement="40plus-area"] a[href]').forEach(function (link) {
       var original = link.getAttribute('href');
       if (!Object.prototype.hasOwnProperty.call(trackingMaterial, original)) return;
-      link.setAttribute('href', original + '&id1=web&id2=' + entry + '&id3=akanekai40plus&id4=' + trackingMaterial[original]);
+      link.setAttribute('href', original + '&id1=web&id2=' + entry + '&id3=akanekai40plus&id4=' + trackingMaterial[original] + (start ? '&id5=' + start : ''));
     });
   }
 
-  var entry = readInternalEntry();
-  labelFioreEntry(entry);
-  labelAkanekaiEntry(entry);
+  var entry = document.referrer ? pageName(document.referrer) : 'article';
+  var start = startingPage(entry);
+  labelFioreEntry(entry, start);
+  labelAkanekaiEntry(entry, start);
+  carryStartingPage(start);
 
   function record(event) {
     if (event.type === 'auxclick' && event.button !== 1) return;
