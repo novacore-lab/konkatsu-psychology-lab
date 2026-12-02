@@ -125,9 +125,9 @@ faq:
 {% include affiliate-cta.html
   name="リトマリ"
   tagline="月会費は税込8,800円。自分で相手を探し、困ったときにチャットで相談できるオンライン婚活サービスです。"
-  url="https://t.afi-b.com/visit.php?a=p16810N-M536678f&p=i990685A"
+  url="https://t.afi-b.com/visit.php?a=p16810N-M536678f&p=i990685A&id1=appcompare&id2=ritomari&id3=text"
   img="https://t.afi-b.com/lead/p16810N/i990685A/M536678f"
-  banner_href="https://t.afi-b.com/visit.php?a=p16810N-U536749J&p=i990685A"
+  banner_href="https://t.afi-b.com/visit.php?a=p16810N-U536749J&p=i990685A&id1=appcompare&id2=ritomari&id3=banner"
   banner_src="https://www.afi-b.com/upload_image/16810-1790337874-3.png"
   banner_beacon="https://t.afi-b.com/lead/p16810N/i990685A/U536749J"
   banner_alt="リトマリ"
