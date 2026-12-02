@@ -2,6 +2,7 @@
 アフィリエイトCTAボックス
 params: name(必須) / url(必須・アフィリエイトリンク) / img(トラッキングピクセルURL) /
         tagline(1行説明) / button(ボタン文言・省略時デフォルト) /
+        button_first(指定時のみ、ボタンをバナーの前に表示) /
         banner_href(バナー用リンク) / banner_src(バナー画像URL) /
         banner_beacon(バナー用1x1ビーコン) / banner_alt(バナーalt・省略時name)
 ※バナーはASP発行の公式原稿のコードをそのまま分解して渡すこと（自作画像は不可）
@@ -12,11 +13,13 @@ params: name(必須) / url(必須・アフィリエイトリンク) / img(トラ
     <p class="aff-cta-name">{{ include.name }}</p>
   </div>
   {% if include.tagline %}<p class="aff-cta-tagline">{{ include.tagline }}</p>{% endif %}
+  {% capture text_cta %}<a class="aff-cta-btn" href="{{ include.url }}" rel="nofollow sponsored noopener" target="_blank">{{ include.button | default: "公式サイトで詳細を見る →" }}</a>{% endcapture %}
+  {% if include.button_first %}{{ text_cta }}{% endif %}
   {% if include.banner_src %}
   <a class="aff-cta-banner" href="{{ include.banner_href | default: include.url }}" rel="nofollow sponsored noopener" target="_blank"><img src="{{ include.banner_src }}" width="300" height="250" alt="{{ include.banner_alt | default: include.name }}" loading="lazy"></a>
   {% if include.banner_beacon %}<img class="aff-cta-pixel" src="{{ include.banner_beacon }}" height="1" width="1" alt="">{% endif %}
   {% endif %}
-  <a class="aff-cta-btn" href="{{ include.url }}" rel="nofollow sponsored noopener" target="_blank">{{ include.button | default: "公式サイトで詳細を見る →" }}</a>
+  {% unless include.button_first %}{{ text_cta }}{% endunless %}
   <p class="aff-cta-note">※最新の料金・サービス内容は公式サイトでご確認ください</p>
   {% if include.img %}<img class="aff-cta-pixel" src="{{ include.img }}" height="1" width="1" alt="">{% endif %}
 </div>

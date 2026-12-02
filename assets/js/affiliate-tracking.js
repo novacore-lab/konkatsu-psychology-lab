@@ -5,15 +5,21 @@
   function labelFioreEntry() {
     if (!document.referrer) return;
     var referrer;
-    try { referrer = new URL(document.referrer); } catch (e) { return; }
+    var path;
+    try {
+      referrer = new URL(document.referrer);
+      path = decodeURI(referrer.pathname);
+    } catch (e) { return; }
     if (referrer.origin !== window.location.origin) return;
     var paths = {
       '/konkatsu-psychology-lab/': 'home',
       '/konkatsu-psychology-lab/index.html': 'home',
       '/konkatsu-psychology-lab/shindan/': 'quiz',
-      '/konkatsu-psychology-lab/shindan/index.html': 'quiz'
+      '/konkatsu-psychology-lab/shindan/index.html': 'quiz',
+      '/konkatsu-psychology-lab/結婚相談所/40dai-konkatsu-kekkonsodanjo/': 'forties',
+      '/konkatsu-psychology-lab/結婚相談所/40dai-konkatsu-kekkonsodanjo/index.html': 'forties'
     };
-    var entry = paths[referrer.pathname];
+    var entry = paths[path];
     if (!entry) return;
     document.querySelectorAll('a[href*="&id3=marriagecompare&"]').forEach(function (link) {
       var original = link.getAttribute('href');

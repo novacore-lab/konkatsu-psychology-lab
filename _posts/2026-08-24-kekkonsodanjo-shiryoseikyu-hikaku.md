@@ -108,7 +108,7 @@ faq:
 
 | 確認したいこと | 無料相談の候補 |
 |---|---|
-| 来店とオンラインから相談方法を選びたい | この下のフィオーレ |
+| 来店とオンラインから相談方法を選びたい | [フィオーレの案内](#fiore-consultation) |
 | 川崎・武蔵小杉で地域に詳しい担当者と話したい | [シーネット結婚相談所の案内](#cnet-consultation) |
 | 40歳以上で、同世代が活動する相談所を探したい | [40代の相談先と対象地域を確認する]({{ p_40dai.url | relative_url }}#consultation-by-area) |
 
@@ -125,7 +125,8 @@ faq:
   banner_src="https://www25.a8.net/svt/bgt?aid=260817311413&wid=007&eno=01&mid=s00000012898002019000&mc=1"
   banner_beacon="https://www19.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+C0QPD"
   banner_alt="結婚相談所フィオーレ"
-  button="公式サイトで詳細を確認する →"
+  button_first=true
+  button="フィオーレの無料相談の案内を見る"
 %}
 
 ### 無料相談で聞いておきたい3つのこと
