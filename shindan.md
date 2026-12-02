@@ -198,7 +198,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     {
       text: "年齢層は？",
       options: [
-        { label: "20代", scores: { marrish: 1 } },
+        { label: "20代", scores: { marrish: 1 }, showPlanGuide: true },
         { label: "30代前半", scores: { marrish: 1, otona: 1 } },
         { label: "30代後半", scores: { partner: 2 } },
         { label: "40歳以上", scores: { partner: 2, hikaku: 1 }, showConsultationByArea: true }
@@ -358,6 +358,9 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (prefersConsultation) {
       readingLink = '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
     }
+    if (hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
+      readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.hikaku + '#fiore-twenties">20代の料金と割引条件を確認する（PRを含む）</a></p>';
+    }
     var consultationId = hasConsultationResult ? ' id="shindan-consultation"' : '';
 
     var html =
@@ -406,6 +409,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var consultation = document.getElementById("shindan-consultation");
     if (consultation) consultation.addEventListener("click", function () {
       track("shindan_consultation_click");
+    });
+    var planGuide = document.getElementById("shindan-plan-guide");
+    if (planGuide) planGuide.addEventListener("click", function () {
+      track("shindan_plan_guide_click");
     });
     document.getElementById("shindan-retry").addEventListener("click", function () {
       state = { step: -1, answers: [], totals: {} };
