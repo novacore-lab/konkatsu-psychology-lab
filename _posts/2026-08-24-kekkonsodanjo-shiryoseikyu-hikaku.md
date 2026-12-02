@@ -1,6 +1,6 @@
 ---
-title: 結婚相談所の資料請求・一括比較でわかる婚活の心理学的な進め方
-description: 結婚相談所選びで最初の一歩が踏み出せない婚活初心者向けに、資料請求・比較サービスを使う心理的なメリットを「決定回避の法則」「一貫性の原理」という行動心理学の視点から解説します。
+title: 結婚相談所の料金と無料相談を比較｜資料請求前に確認したいこと
+description: 結婚相談所の初期費用・月会費・成婚料を半年分で比較。フィオーレの来店・オンライン相談、川崎・武蔵小杉のシーネット、40歳以上の地域別相談先を紹介します。
 date: 2026-08-24
 last_modified_at: 2026-12-03
 categories:
@@ -16,7 +16,73 @@ faq:
   a: 明確な正解はありませんが、比較検討を行いやすくするために、複数社の資料を横並びで見比べてみることが一つの目安になります。多すぎても比較が大変になるため、自分が無理なく検討できる範囲で候補を絞ることが現実的です。
 ---
 
-気になる結婚相談所を見つけたら、初期費用・月会費・成婚料と、活動中にどこまで相談できるかを比べましょう。具体的な候補を先に見たい方は、[料金・無料相談の候補へ進めます](#consultation-options)。
+気になる結婚相談所を見つけたら、初期費用・月会費・成婚料と、活動中にどこまで相談できるかを比べましょう。最初に相談しやすい方法と地域から候補を選べます。
+
+<h2 id="consultation-options">料金やサポートを無料相談で確認する</h2>
+
+{% assign p_40dai = site.posts | where_exp: "post", "post.path contains '40dai-konkatsu-kekkonsodanjo'" | first %}
+
+| 確認したいこと | 無料相談の候補 |
+|---|---|
+| 来店とオンラインから相談方法を選びたい | [フィオーレの案内](#fiore-consultation) |
+| 川崎・武蔵小杉で地域に詳しい担当者と話したい | [シーネット結婚相談所の案内](#cnet-consultation) |
+| 40歳以上で、同世代が活動する相談所を探したい | [40代の相談先と対象地域を確認する]({{ p_40dai.url | relative_url }}#consultation-by-area) |
+
+<h3 id="six-month-costs">月会費を6回支払う場合の料金比較</h3>
+
+2026年12月3日に確認した通常料金で試算しました。表示は税込です。お見合い費、割引、休会や途中退会にかかる費用は試算から除いています。
+
+| 相談所・コース | 初期費用＋月会費6回 | 6か月目に成婚退会した場合 |
+|---|---:|---:|
+| [フィオーレ・スマートコース](#fiore-consultation) | 232,100円 | 452,100円 |
+| [シーネット・入会金ありコース](#cnet-consultation) | 148,000円 | 348,000円 |
+
+フィオーレは初期費用126,500円・月会費17,600円・成婚料220,000円です。お見合い費は店舗によって1件0円または3,300円です。公式サイト割の適用条件は予約時に確認してください。 [フィオーレの公式料金表](https://www.total-marriage.com/pricing/)
+
+シーネットは入会金100,000円・月会費8,000円で、お見合い費は月会費に含まれます。12か月目までに成婚退会する場合の成婚料は200,000円です。 [シーネットの公式料金表](https://1122.yokohama/services/pricelist/)
+
+<h3 id="cnet-consultation">川崎・武蔵小杉で相談したい場合</h3>
+
+シーネット結婚相談所では、個別の無料婚活相談やオンライン相談を案内しています。地域での活動の進め方や、担当者との相談方法を聞いてから、ほかの候補と比べられます。 [シーネット結婚相談所「婚活カウンセラーとは」](https://1122.yokohama/services/role-of-marriage-counselor/)
+
+公式サイトから直接無料相談を申し込むと、入会した月の月会費が無料になる特典があります。下のPRリンクなど、紹介サイト経由で申し込む場合はこの特典の対象外です。 [シーネット結婚相談所の公式料金表](https://1122.yokohama/services/pricelist/)
+
+{% include affiliate-cta.html
+  name="シーネット結婚相談所"
+  tagline="東京・神奈川（川崎・武蔵小杉）エリアの結婚相談所。比較検討の基準点となる1社として、料金・サポート内容を公式サイトで確認できます。"
+  url="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.8717.12349&dna=145435"
+  img="https://www.rentracks.jp/adx/p.gifx?idx=0.57954.386058.8717.12349&dna=145435"
+  banner_href="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.8717.12349&dna=153494"
+  banner_src="https://www.image-rentracks.com/12349/300_250.png"
+  banner_beacon="https://www.rentracks.jp/adx/p.gifx?idx=0.57954.386058.8717.12349&dna=153494"
+  banner_alt="シーネット結婚相談所"
+  button="公式サイトで詳細を確認する →"
+%}
+
+<h3 id="fiore-consultation">フィオーレで来店・オンラインの相談を選ぶ</h3>
+
+無料カウンセリングは、店舗への来店かZoomを選び、希望日時を入力します。フォーム送信後に、フィオーレから電話またはメールで確認の連絡があります。相談では、自分に合う活動プランや費用の詳細を聞けます。入会するかは、相談後に自分で決められます。 [フィオーレ「無料カウンセリング予約」](https://ssl.total-marriage.com/reservation/)
+
+{% include affiliate-cta.html
+  name="結婚相談所フィオーレ"
+  tagline="来店とオンラインの無料カウンセリングを案内しています。自分に合う活動プランと費用を相談できます。"
+  url="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&id1=web&id2=article&id3=marriagecompare&id4=fioretext"
+  img="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE"
+  banner_href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+C0QPD&id1=web&id2=article&id3=marriagecompare&id4=fiorebanner"
+  banner_src="https://www25.a8.net/svt/bgt?aid=260817311413&wid=007&eno=01&mid=s00000012898002019000&mc=1"
+  banner_beacon="https://www19.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+C0QPD"
+  banner_alt="結婚相談所フィオーレ"
+  button_first=true
+  button="フィオーレの無料相談の案内を見る"
+%}
+
+### 無料相談で聞いておきたい3つのこと
+
+[半年の料金比較](#six-month-costs)を目安に、どの相談所にも同じ質問をすると整理しやすくなります。
+
+- 「半年活動すると、初期費用・月会費・成婚料を含めていくらですか？」
+- 「プロフィール作成からお見合い後まで、担当者にはいつ相談できますか？」
+- 「休会や途中退会をするときの手続きと費用はどうなりますか？」
 
 ## 結婚相談所選びで「最初の一歩」が重く感じるのは自然なこと
 
@@ -85,69 +151,3 @@ faq:
 結婚相談所選びの最初の一歩が重く感じられるのは、選択肢の多さそのものが行動を止めてしまう決定回避の法則によるところが大きいと考えられます。一方で、最初にきちんと比較検討というプロセスを踏んでおくことは、一貫性の原理を通じて、後の意思決定への納得感につながる可能性があります。
 
 一括資料請求・比較サービスは、こうした比較の入り口の負担を減らす選択肢の一つとして知られています。もちろん、こうしたサービスを使ったからといって特定の結果が約束されるわけではありません。大切なのは、焦って1社に絞り込むのではなく、自分に合ったペースで複数の情報を比較し、納得したうえで次の一歩を踏み出すことです。
-
-<h3 id="cnet-consultation">川崎・武蔵小杉で相談したい場合</h3>
-
-シーネット結婚相談所では、個別の無料婚活相談やオンライン相談を案内しています。地域での活動の進め方や、担当者との相談方法を聞いてから、ほかの候補と比べられます。 [シーネット結婚相談所「婚活カウンセラーとは」](https://1122.yokohama/services/role-of-marriage-counselor/)
-
-公式サイトから直接無料相談を申し込むと、入会した月の月会費が無料になる特典があります。下のPRリンクなど、紹介サイト経由で申し込む場合はこの特典の対象外です。 [シーネット結婚相談所の公式料金表](https://1122.yokohama/services/pricelist/)
-
-{% include affiliate-cta.html
-  name="シーネット結婚相談所"
-  tagline="東京・神奈川（川崎・武蔵小杉）エリアの結婚相談所。比較検討の基準点となる1社として、料金・サポート内容を公式サイトで確認できます。"
-  url="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.8717.12349&dna=145435"
-  img="https://www.rentracks.jp/adx/p.gifx?idx=0.57954.386058.8717.12349&dna=145435"
-  banner_href="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.8717.12349&dna=153494"
-  banner_src="https://www.image-rentracks.com/12349/300_250.png"
-  banner_beacon="https://www.rentracks.jp/adx/p.gifx?idx=0.57954.386058.8717.12349&dna=153494"
-  banner_alt="シーネット結婚相談所"
-  button="公式サイトで詳細を確認する →"
-%}
-
-<h2 id="consultation-options">料金やサポートを無料相談で確認する</h2>
-
-{% assign p_40dai = site.posts | where_exp: "post", "post.path contains '40dai-konkatsu-kekkonsodanjo'" | first %}
-
-| 確認したいこと | 無料相談の候補 |
-|---|---|
-| 来店とオンラインから相談方法を選びたい | [フィオーレの案内](#fiore-consultation) |
-| 川崎・武蔵小杉で地域に詳しい担当者と話したい | [シーネット結婚相談所の案内](#cnet-consultation) |
-| 40歳以上で、同世代が活動する相談所を探したい | [40代の相談先と対象地域を確認する]({{ p_40dai.url | relative_url }}#consultation-by-area) |
-
-<h3 id="six-month-costs">月会費を6回支払う場合の料金比較</h3>
-
-2026年12月3日に確認した通常料金で試算しました。表示は税込です。お見合い費、割引、休会や途中退会にかかる費用は試算から除いています。
-
-| 相談所・コース | 初期費用＋月会費6回 | 6か月目に成婚退会した場合 |
-|---|---:|---:|
-| [フィオーレ・スマートコース](#fiore-consultation) | 232,100円 | 452,100円 |
-| [シーネット・入会金ありコース](#cnet-consultation) | 148,000円 | 348,000円 |
-
-フィオーレは初期費用126,500円・月会費17,600円・成婚料220,000円です。お見合い費は店舗によって1件0円または3,300円です。公式サイト割の適用条件は予約時に確認してください。 [フィオーレの公式料金表](https://www.total-marriage.com/pricing/)
-
-シーネットは入会金100,000円・月会費8,000円で、お見合い費は月会費に含まれます。12か月目までに成婚退会する場合の成婚料は200,000円です。 [シーネットの公式料金表](https://1122.yokohama/services/pricelist/)
-
-<h3 id="fiore-consultation">フィオーレで来店・オンラインの相談を選ぶ</h3>
-
-無料カウンセリングは、希望の相談方法と日時を選んで申し込みます。フォーム送信後に、フィオーレから電話またはメールで確認の連絡があります。相談では、自分に合う活動プランや費用の詳細を聞けます。入会するかは、相談後に自分で決められます。 [フィオーレ「無料カウンセリング予約」](https://ssl.total-marriage.com/reservation/)
-
-{% include affiliate-cta.html
-  name="結婚相談所フィオーレ"
-  tagline="来店とオンラインの無料カウンセリングを案内しています。自分に合う活動プランと費用を相談できます。"
-  url="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&id1=web&id2=article&id3=marriagecompare&id4=fioretext"
-  img="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE"
-  banner_href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+C0QPD&id1=web&id2=article&id3=marriagecompare&id4=fiorebanner"
-  banner_src="https://www25.a8.net/svt/bgt?aid=260817311413&wid=007&eno=01&mid=s00000012898002019000&mc=1"
-  banner_beacon="https://www19.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+C0QPD"
-  banner_alt="結婚相談所フィオーレ"
-  button_first=true
-  button="フィオーレの無料相談の案内を見る"
-%}
-
-### 無料相談で聞いておきたい3つのこと
-
-[半年の料金比較](#six-month-costs)を目安に、どの相談所にも同じ質問をすると整理しやすくなります。
-
-- 「半年活動すると、初期費用・月会費・成婚料を含めていくらですか？」
-- 「プロフィール作成からお見合い後まで、担当者にはいつ相談できますか？」
-- 「休会や途中退会をするときの手続きと費用はどうなりますか？」
