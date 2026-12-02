@@ -24,13 +24,17 @@ faq:
 
 {% assign p_hikaku = site.posts | where_exp: "post", "post.path contains 'kekkonsodanjo-shiryoseikyu-hikaku'" | first %}
 
-対象地域の外にお住まいの方や、まずオンラインで話したい方は、[来店とオンラインを選べる相談先]({{ p_hikaku.url | relative_url }}#fiore-consultation)も確認できます。入会後に活動できる地域は相談時にお確かめください。
+茜会に入会できる年齢は地域で異なります。**西日本は男性50歳以上・女性45歳以上**と公式FAQに記載されています。 [茜会公式の入会条件](https://www.akanekai.co.jp/faq/)
+
+西日本で年齢条件に当てはまらない方、対象地域の外にお住まいの方、オンラインで相談したい方は、[フィオーレの来店・オンライン相談]({{ p_hikaku.url | relative_url }}#fiore-consultation)も確認できます。入会後に活動できる地域は相談時にお確かめください。
 
 <h3 id="akanekai-request-flow">茜会の無料資料を取り寄せる</h3>
 
 茜会のページを開き、「資料請求」へ進むと、東日本・西日本と、郵送またはメールの受け取り方法を選べます。郵送の封筒に社名は入りません。フォームでは住所・電話番号・メールアドレスなどの入力が必要です。資料請求後に内容確認の電話があります。資料請求は無料で、入会には別の手続きが必要です。
 
-{% include a8-verified-cta.html offer="akanekai" placement="40plus-area" description="40歳以上で対象地域にお住まいの方へ。茜会のページから無料の資料請求に進めます。" %}
+<p data-show-before="2027-01-05T10:00:00+09:00">年末年始の案内。茜会は2026年12月28日まで営業し、西日本の店舗は同日17時までです。年始は東京・横浜が2027年1月4日、大阪の店舗は1月5日10時からです。休業中の問い合わせには、年始の営業開始後に順次対応します。 <a href="https://www.akanekai.co.jp/info/%E5%B9%B4%E6%9C%AB%E5%B9%B4%E5%A7%8B%E5%96%B6%E6%A5%AD%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B-5/">茜会の年末年始営業のお知らせ</a></p>
+
+{% include a8-verified-cta.html offer="akanekai" placement="40plus-area" description="お住まいの地域と年齢条件を確認した方は、茜会のページから無料の資料請求に進めます。" %}
 
 <h3 id="akanekai-costs">茜会の料金は、相談する地域とプランで確認する</h3>
 

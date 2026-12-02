@@ -1,4 +1,9 @@
 document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('[data-show-before]').forEach(function (notice) {
+    var cutoff = Date.parse(notice.getAttribute('data-show-before'));
+    if (Number.isFinite(cutoff) && Date.now() >= cutoff) notice.hidden = true;
+  });
+
   /* ---- Mobile navigation toggle ---- */
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.querySelector('.site-nav');
