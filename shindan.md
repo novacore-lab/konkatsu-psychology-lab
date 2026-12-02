@@ -344,18 +344,21 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var primary = RESULTS[primaryKey];
     var secondary = secondaryKey ? RESULTS[secondaryKey] : null;
     var prefersConsultation = primaryKey === "partner" || primaryKey === "r35";
-    var useAreaGuide = prefersConsultation && state.answers.some(function (answer) {
+    var hasConsultationResult = prefersConsultation || primary.link === "consultation";
+    var useAreaGuide = hasConsultationResult && state.answers.some(function (answer) {
       return answer.showConsultationByArea;
     });
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
-    if (prefersConsultation) {
+    if (hasConsultationResult) {
       actionHref = useAreaGuide ? LINKS.dai40 + "#consultation-by-area" : LINKS.consultation;
-      actionText = useAreaGuide ? "地域別の相談先を見る →" : "料金・無料相談の候補を見る →";
+      actionText = useAreaGuide ? "地域別の資料請求・相談先を見る →" : "料金・無料相談の候補を見る →";
+    }
+    if (prefersConsultation) {
       readingLink = '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
     }
-    var consultationId = prefersConsultation || primary.link === "consultation" ? ' id="shindan-consultation"' : '';
+    var consultationId = hasConsultationResult ? ' id="shindan-consultation"' : '';
 
     var html =
       '<div class="shindan-result">' +
