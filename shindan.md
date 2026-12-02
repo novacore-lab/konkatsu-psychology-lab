@@ -200,8 +200,8 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       options: [
         { label: "20代", scores: { marrish: 1 } },
         { label: "30代前半", scores: { marrish: 1, otona: 1 } },
-        { label: "30代後半〜40代", scores: { partner: 2 } },
-        { label: "40代以上", scores: { partner: 2, hikaku: 1 } }
+        { label: "30代後半", scores: { partner: 2 } },
+        { label: "40歳以上", scores: { partner: 2, hikaku: 1 }, showConsultationByArea: true }
       ]
     },
     {
@@ -343,6 +343,19 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var secondaryKey = keys[1];
     var primary = RESULTS[primaryKey];
     var secondary = secondaryKey ? RESULTS[secondaryKey] : null;
+    var prefersConsultation = primaryKey === "partner" || primaryKey === "r35";
+    var useAreaGuide = prefersConsultation && state.answers.some(function (answer) {
+      return answer.showConsultationByArea;
+    });
+    var actionHref = LINKS[primary.link];
+    var actionText = primary.action || "詳しく見る →";
+    var readingLink = "";
+    if (prefersConsultation) {
+      actionHref = useAreaGuide ? LINKS.dai40 + "#consultation-by-area" : LINKS.consultation;
+      actionText = useAreaGuide ? "地域別の相談先を見る →" : "料金・無料相談の候補を見る →";
+      readingLink = '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
+    }
+    var consultationId = prefersConsultation || primary.link === "consultation" ? ' id="shindan-consultation"' : '';
 
     var html =
       '<div class="shindan-result">' +
@@ -354,7 +367,8 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       '<p class="shindan-reco-label">おすすめの傾向 ①</p>' +
       '<p class="shindan-reco-title">' + primary.reco + '</p>' +
       '<p class="shindan-reco-desc">心理学キーワード：' + primary.principle + '</p>' +
-      '<a class="shindan-reco-btn" href="' + LINKS[primary.link] + '">' + (primary.action || "詳しく見る →") + '</a>' +
+      '<a class="shindan-reco-btn"' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>' +
+      readingLink +
       '</div>';
 
     if (secondary) {
@@ -386,6 +400,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     app.innerHTML = html;
     track("shindan_complete");
 
+    var consultation = document.getElementById("shindan-consultation");
+    if (consultation) consultation.addEventListener("click", function () {
+      track("shindan_consultation_click");
+    });
     document.getElementById("shindan-retry").addEventListener("click", function () {
       state = { step: -1, answers: [], totals: {} };
       render();
