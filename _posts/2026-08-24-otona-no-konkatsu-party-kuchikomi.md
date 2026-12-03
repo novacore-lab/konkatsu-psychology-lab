@@ -2,7 +2,7 @@
 title: おとなの婚活パーティー口コミの見方と選び方のコツ
 description: おとなの婚活パーティーの口コミをどう読み解けばよいか、社会的証明と決定回避の法則という心理学の視点から、後悔しない婚活サービスの選び方を解説します。
 date: 2026-08-24
-last_modified_at: 2026-12-03
+last_modified_at: 2026-12-04
 categories:
 - 属性特化型婚活
 psychology_principle: 社会的証明・決定回避の法則
@@ -30,8 +30,14 @@ faq:
 
 | サービス | 参加前に確かめること |
 |---|---|
-| オトコン | 1対1で話す企画が中心。予約する回の対象年齢と支払い方法を確認し、当日は本人確認書類を用意します。 [オトコンの参加ガイド](https://www.otocon.jp/guide)・[当日の流れ](https://www.otocon.jp/about/flow) |
-| IBJ Matching | 会場や企画によって進め方が異なります。公式アプリのQRコードで受付する案内があるので、予約した回の受付方法と持ち物を確認します。 [IBJ Matchingのよくある質問](https://www.partyparty.jp/qa) |
+| オトコン | 1対1で話す企画が中心。予約する回の対象年齢と支払い方法を確認し、当日は本人確認書類を用意します。会員登録をしなくても申込みができます。 [オトコンの参加ガイド](https://www.otocon.jp/guide)・[当日の流れ](https://www.otocon.jp/about/flow) |
+| IBJ Matching | 会場や企画によって進め方が異なります。公式アプリの参加予定ページにあるQRコードで受付する案内があります。本人確認書類を事前に提出できるか、予約した回の案内を確認します。 [IBJ Matchingの参加手順](https://www.partyparty.jp/info/sanka.html) |
+
+### 予約ボタンを押す前に、費用と取消条件を確認する
+
+1. **参加できる日を選ぶ。** 日付と開始時刻に加え、受付時刻、会場の最寄り駅、対象年齢を確認します。
+2. **当日までに払う金額を確認する。** 参加費を見て、予約時の支払いか当日払いかを各回の案内で確かめます。
+3. **予定が変わった場合の条件を読む。** オトコンは予約する回の案内で、いつからいくらかかるかを確認します。IBJ Matchingは無料表示で申し込んだ場合も、自己都合のキャンセル料が設定されています。 [オトコンのFAQ](https://www.otocon.jp/guide/faq)・[IBJ MatchingのFAQ](https://www.partyparty.jp/qa)
 
 ### 一人ずつ話す回を探す
 
@@ -52,9 +58,9 @@ faq:
 {% include affiliate-cta.html
   name="IBJ Matching（旧PARTY☆PARTY）"
   tagline="株式会社IBJが運営するお見合い・婚活パーティー。20代後半〜30代中心のイベントを含め、開催予定を公式サイトで検索できます。"
-  url="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6M5JDU+FOG+3H5J2Q"
+  url="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6M5JDU+FOG+3H5J2Q&id1=web&id2=article&id3=partyguide&id4=text"
   img="https://www17.a8.net/0.gif?a8mat=4BA7XB+6M5JDU+FOG+3H5J2Q"
-  banner_href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6M5JDU+FOG+3HB3OX"
+  banner_href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6M5JDU+FOG+3HB3OX&id1=web&id2=article&id3=partyguide&id4=banner"
   banner_src="https://www26.a8.net/svt/bgt?aid=260817311400&wid=007&eno=01&mid=s00000002032021047000&mc=1"
   banner_beacon="https://www12.a8.net/0.gif?a8mat=4BA7XB+6M5JDU+FOG+3HB3OX"
   banner_alt="IBJ Matching（旧PARTY☆PARTY）"

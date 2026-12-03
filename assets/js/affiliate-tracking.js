@@ -10,6 +10,8 @@
     '/konkatsu-psychology-lab/結婚相談所/マッチングアプリ/matching-app-vs-kekkonsodanjo/index.html': 'appcompare',
     '/konkatsu-psychology-lab/属性特化型婚活/35sai-ijou-konkatsu/': '35plus',
     '/konkatsu-psychology-lab/属性特化型婚活/35sai-ijou-konkatsu/index.html': '35plus',
+    '/konkatsu-psychology-lab/属性特化型婚活/otona-no-konkatsu-party-kuchikomi/': 'partyguide',
+    '/konkatsu-psychology-lab/属性特化型婚活/otona-no-konkatsu-party-kuchikomi/index.html': 'partyguide',
     '/konkatsu-psychology-lab/bridalnet-plan-guide/': 'bridalnetplan',
     '/konkatsu-psychology-lab/bridalnet-plan-guide/index.html': 'bridalnetplan',
     '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/': 'compare',
@@ -176,11 +178,20 @@
     return fromX;
   }
 
+  function labelPartyEntry(previous) {
+    if ((previous !== 'quiz' && previous !== '35plus') || pageName(window.location.href) !== 'partyguide') return;
+    document.querySelectorAll('a[href*="&id3=partyguide&"]').forEach(function (link) {
+      var original = link.getAttribute('href');
+      if (!/^https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=4BA7XB\+6M5JDU\+FOG\+(?:3H5J2Q&id1=web&id2=article&id3=partyguide&id4=text|3HB3OX&id1=web&id2=article&id3=partyguide&id4=banner)$/.test(original)) return;
+      link.setAttribute('href', original.replace('&id2=article&', '&id2=' + previous + '&'));
+    });
+  }
+
   function labelA8XSource() {
     if (!arrivedFromX()) return;
     document.querySelectorAll('a[href*="&id1=web&"][href*="&id3="]').forEach(function (link) {
       var href = link.getAttribute('href');
-      if (!/^https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=[a-z0-9+]+&id1=web&id2=[a-z0-9]+&id3=(?:marriagecompare|akanekai40plus|bridalnetplan)(?:&|$)/i.test(href)) return;
+      if (!/^https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=[a-z0-9+]+&id1=web&id2=[a-z0-9]+&id3=(?:marriagecompare|akanekai40plus|bridalnetplan|partyguide)(?:&|$)/i.test(href)) return;
       link.setAttribute('href', href.replace('&id1=web&', '&id1=x&'));
     });
   }
@@ -192,6 +203,7 @@
   labelRitomariEntry(!document.referrer && start === 'quiz' ? start : entry);
   labelPartnerEqEntry(start);
   labelBridalnetEntry(entry);
+  labelPartyEntry(entry);
   labelA8XSource();
   carryStartingPage(start);
 
