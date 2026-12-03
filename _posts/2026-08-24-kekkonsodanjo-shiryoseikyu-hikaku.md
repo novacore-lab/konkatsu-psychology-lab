@@ -28,7 +28,7 @@ faq:
 | まず郵送やWEBパンフレットで読みたい | [フィオーレの資料請求の手順](#fiore-materials) |
 | 20代で初期費用の割引条件を見たい | [フィオーレの20代応援プラン](#fiore-twenties) |
 | 川崎・武蔵小杉・横浜周辺で担当者と話したい | [シーネットの無料相談の予約手順](#cnet-consultation) |
-| 40歳以上で、まず資料で料金やサポートを読みたい | [茜会の地域・年齢条件と無料資料請求の手順]({{ p_40dai.url | relative_url }}#consultation-by-area) |
+| 40歳以上で、まず資料で料金やサポートを読みたい | [茜会の地域・年齢条件と無料資料請求の手順]({{ p_40dai.url | relative_url }}?entry=compare#akanekai-request-flow) |
 
 <h3 id="six-month-costs">月会費を6回支払う場合の料金比較</h3>
 

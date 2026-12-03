@@ -38,6 +38,12 @@
     return page === 'home' || page === 'quiz' || page === 'appcompare';
   }
 
+  function isAkanekaiComparisonLink(target) {
+    if (document.referrer || pageName(target.href) !== 'forties' || target.hash !== '#akanekai-request-flow') return false;
+    var entries = target.searchParams.getAll('entry');
+    return entries.length === 1 && entries[0] === 'compare';
+  }
+
   function startingPage(previous) {
     if (isStartingPage(previous)) return previous;
     var target = new URL(window.location.href);
@@ -50,7 +56,7 @@
       if (current === 'compare' && target.hash === '#consultation-options' && entries.length === 1 &&
           (entries[0] === 'home' || entries[0] === 'appcompare')) return entries[0];
     }
-    if (!isGuide(previous)) return '';
+    if (!isGuide(previous) && !isAkanekaiComparisonLink(target)) return '';
     var routes = target.searchParams.getAll('via');
     return routes.length === 1 && isStartingPage(routes[0]) ? routes[0] : '';
   }
@@ -100,7 +106,9 @@
     };
     if (entry === 'forties') entry = 'article';
     var current = new URL(window.location.href);
-    if (start === 'quiz' && (entry === 'quiz' || !document.referrer) &&
+    if (isAkanekaiComparisonLink(current)) {
+      entry = 'compare';
+    } else if (start === 'quiz' && (entry === 'quiz' || !document.referrer) &&
         pageName(current.href) === 'forties' && current.hash === '#akanekai-request-flow') {
       entry = 'quizdocs';
     }
