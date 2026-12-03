@@ -61,7 +61,7 @@ faq:
 | 大手マッチングアプリの検索・こだわり条件機能 | 会員数が多く、条件検索で価値観の近い相手を探しやすい | 選択肢の広さを重視したい人 |
 | ぽっちゃり系婚活パーティー・イベント | 対面での交流を通じて、同じ体型の参加者と直接出会える | オンラインより対面が合う人 |
 
-{% include affiliate-cta-mini.html name="ぽちゃ婚" url="https://t.afi-b.com/visit.php?a=Y10346X-S347777B&p=i990685A" button="公式サイトで詳細を見る →" %}
+{% include affiliate-cta-mini.html name="ぽちゃ婚" url="https://t.afi-b.com/visit.php?a=Y10346X-S347777B&p=i990685A&id1=pochakonkatsu&id2=pochakon&id3=earlytext" button="ぽちゃ婚の登録条件を見る" %}
 
 
 どのタイプが合うかは、性格や活動スタイルによって異なります。「心理的に安心して活動できるか」「同じ価値観の人がいると実感できるか」を基準に、複数のサービスを比較検討することをおすすめします。
@@ -93,11 +93,11 @@ faq:
 {% include affiliate-cta.html
   name="ぽちゃ婚"
   tagline="ぽっちゃり女性専門の結婚相談所・お見合い・婚活応援サービス。体型への理解を前提とした環境かどうか、公式サイトで確認できます。"
-  url="https://t.afi-b.com/visit.php?a=Y10346X-S347777B&p=i990685A"
+  url="https://t.afi-b.com/visit.php?a=Y10346X-S347777B&p=i990685A&id1=pochakonkatsu&id2=pochakon&id3=text"
   img="https://t.afi-b.com/lead/Y10346X/i990685A/S347777B"
-  banner_href="https://t.afi-b.com/visit.php?a=Y10346X-m350395x&p=i990685A"
+  banner_href="https://t.afi-b.com/visit.php?a=Y10346X-m350395x&p=i990685A&id1=pochakonkatsu&id2=pochakon&id3=banner"
   banner_src="https://www.afi-b.com/upload_image/10346-1548874639-3.jpg"
   banner_beacon="https://t.afi-b.com/lead/Y10346X/i990685A/m350395x"
   banner_alt="ぽちゃ婚"
-  button="公式サイトで詳細を確認する →"
+  button="ぽちゃ婚の登録条件を見る"
 %}

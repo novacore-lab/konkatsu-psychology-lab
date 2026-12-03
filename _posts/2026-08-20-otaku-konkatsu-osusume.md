@@ -68,7 +68,7 @@ faq:
 | オタク向け婚活パーティー・オフ会型 | コスプレ可・特定ジャンル限定など、テーマを絞ったイベントが開催されることがある | 対面で相性を確かめたい人、まず友人関係から始めたい人 |
 | 総合マッチングアプリの趣味コミュニティ機能 | 大手アプリ内に趣味別のコミュニティ機能が用意されている場合がある | 母数の多さと趣味の合致、両方を重視したい人 |
 
-{% include affiliate-cta-mini.html name="ヲタ婚" url="https://t.afi-b.com/visit.php?a=110347Q-c347779N&p=i990685A" button="公式サイトで詳細を見る →" %}
+{% include affiliate-cta-mini.html name="ヲタ婚" url="https://t.afi-b.com/visit.php?a=110347Q-c347779N&p=i990685A&id1=otakukonkatsu&id2=otakon&id3=earlytext" button="ヲタ婚の登録条件を見る" %}
 
 
 いずれのタイプも一長一短があり、「これを選べば必ずうまくいく」というものではありません。自分がどんな場で心理的な安心感を得やすいかを基準に、比較検討することをおすすめします。
@@ -104,11 +104,11 @@ A. 併用している人も少なくありません。属性特化型で心理�
 {% include affiliate-cta.html
   name="ヲタ婚"
   tagline="アニメ・マンガ・ゲーム好きのヲタク（オタク）男女専門の結婚相談所・お見合い・婚活応援サービス。「趣味を隠さない婚活」を前提にした環境を公式サイトで確認できます。"
-  url="https://t.afi-b.com/visit.php?a=110347Q-c347779N&p=i990685A"
+  url="https://t.afi-b.com/visit.php?a=110347Q-c347779N&p=i990685A&id1=otakukonkatsu&id2=otakon&id3=text"
   img="https://t.afi-b.com/lead/110347Q/i990685A/c347779N"
-  banner_href="https://t.afi-b.com/visit.php?a=110347Q-T350400G&p=i990685A"
+  banner_href="https://t.afi-b.com/visit.php?a=110347Q-T350400G&p=i990685A&id1=otakukonkatsu&id2=otakon&id3=banner"
   banner_src="https://www.afi-b.com/upload_image/10347-1541048476-3.png"
   banner_beacon="https://t.afi-b.com/lead/110347Q/i990685A/T350400G"
   banner_alt="ヲタ婚"
-  button="公式サイトで詳細を確認する →"
+  button="ヲタ婚の登録条件を見る"
 %}
