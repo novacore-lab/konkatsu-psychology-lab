@@ -161,6 +161,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     otona: "{{ p_otona.url | relative_url }}#party-booking",
     consultation: "{{ p_hikaku.url | relative_url }}?entry=quiz#consultation-options",
     booking: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-consultation",
+    localBooking: "{{ p_hikaku.url | relative_url }}?entry=quiz#cnet-consultation",
     pricing: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-twenties",
     compare: "{{ p_compare.url | relative_url }}",
     online: "{{ p_compare.url | relative_url }}?entry=quiz#online-support",
@@ -363,6 +364,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (useOnlineGuide) {
       actionHref = LINKS.online;
       actionText = "オンライン婚活の料金・相談方法を比べる（PRを含む） →";
+      readingLink += '<p class="shindan-shortcut">まず担当者と話してみたい方は、<a id="shindan-online-booking" href="' + LINKS.booking + '">フィオーレの無料Zoom相談の手順を見る（PR）</a>。</p>';
       if (useAreaGuide) {
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">地域別の資料請求・相談先も見る</a></p>';
       } else if (hasConsultationResult) {
@@ -371,6 +373,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     } else if (useAreaGuide) {
       actionHref = LINKS.dai40;
       actionText = "地域別の資料請求・相談先を見る →";
+      readingLink += '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' + LINKS.localBooking + '">シーネットの無料相談の手順を見る（PR）</a>。</p>';
       if (wantsBookingGuide) {
         readingLink += '<p class="shindan-shortcut">40〜64歳で、担当者にまず話を聞きたい方は、<a id="shindan-area-booking-guide" href="' + LINKS.booking + '">フィオーレの無料相談の手順を見る（PR）</a>。</p>';
       }
@@ -453,6 +456,14 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var onlineGuide = document.getElementById("shindan-online-guide");
     if (onlineGuide) onlineGuide.addEventListener("click", function () {
       track("shindan_online_guide_click");
+    });
+    var onlineBooking = document.getElementById("shindan-online-booking");
+    if (onlineBooking) onlineBooking.addEventListener("click", function () {
+      track("shindan_online_booking_click");
+    });
+    var localBooking = document.getElementById("shindan-local-booking");
+    if (localBooking) localBooking.addEventListener("click", function () {
+      track("shindan_local_booking_click");
     });
     document.getElementById("shindan-retry").addEventListener("click", function () {
       state = { step: -1, answers: [], totals: {} };
