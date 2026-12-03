@@ -4,6 +4,7 @@ main_class: home-main
 description: "婚活サービス選びを心理学の視点で整理。無料の婚活タイプ診断と、目的別の記事から、自分に合う進め方を見つけましょう。"
 ---
 {% assign consultation_guide = site.posts | where_exp: "post", "post.path contains 'kekkonsodanjo-shiryoseikyu-hikaku'" | first %}
+{% assign partner_guide = site.posts | where_exp: "post", "post.path contains 'partner-agent-kuchikomi-hyouban'" | first %}
 <div class="editorial-home">
   <div class="home-disclosure">【PR】当サイトにはアフィリエイト広告が含まれます。</div>
   <section class="editorial-hero">
@@ -31,6 +32,13 @@ description: "婚活サービス選びを心理学の視点で整理。無料の
     {% endfor %}
     </ul>
   </section>
-  <section class="editorial-diagnosis"><div><p class="eyebrow">FIND YOUR OWN WAY</p><h2>まずは、自分を知るところから。</h2><p>5つの質問で、婚活スタイルの傾向を整理。<br>あなたに合う進め方を考えるヒントが見つかります。</p></div><div><a class="primary-link" href="{{ '/shindan/' | relative_url }}">無料タイプ診断をはじめる <span aria-hidden="true">↗</span></a><p class="hero-caption">登録不要・約30秒</p></div></section>
+  <section class="editorial-diagnosis">
+    <div><p class="eyebrow">FIND YOUR OWN WAY</p><h2>まずは、自分を知るところから。</h2><p>5つの質問で、婚活スタイルの傾向を整理。<br>あなたに合う進め方を考えるヒントが見つかります。</p></div>
+    <div>
+      <a class="primary-link" href="{{ '/shindan/' | relative_url }}">無料タイプ診断をはじめる <span aria-hidden="true">↗</span></a>
+      <p class="hero-caption">登録不要・約30秒</p>
+      {% if partner_guide %}<p class="hero-caption"><a class="text-link" href="{{ partner_guide.url | relative_url }}?entry=home#partner-eq">20問の婚活EQ診断の対象と申込手順（PR）</a></p>{% endif %}
+    </div>
+  </section>
   <section class="editorial-about"><p class="eyebrow">ABOUT THE LAB</p><h2>納得して選ぶ、そのためのメディア。</h2><p>料金や評判だけで決める前に、「なぜ気になるのか」を考える。<br>婚活心理ラボは、心理学の視点を手がかりに、あなた自身の判断を支えます。</p><a class="text-link" href="{{ '/about/' | relative_url }}">私たちの考え方 <span aria-hidden="true">↗</span></a></section>
 </div>

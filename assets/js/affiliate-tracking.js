@@ -42,6 +42,7 @@
     if (!document.referrer && (isGuide(current) || current === 'appcompare' || current === 'partnerguide')) {
       var entries = target.searchParams.getAll('entry');
       if (entries.length === 1 && entries[0] === 'quiz') return 'quiz';
+      if (current === 'partnerguide' && entries.length === 1 && entries[0] === 'home') return 'home';
     }
     if (!isGuide(previous)) return '';
     var routes = target.searchParams.getAll('via');
@@ -102,12 +103,12 @@
   }
 
   function labelPartnerEqEntry(start) {
-    if (start !== 'quiz' || pageName(window.location.href) !== 'partnerguide') return;
+    if ((start !== 'quiz' && start !== 'home') || pageName(window.location.href) !== 'partnerguide') return;
     document.querySelectorAll('a[href*="&id1=partnerguide&id2=partnereq&"]').forEach(function (link) {
       var original = link.getAttribute('href');
       var material = /^https:\/\/t\.afi-b\.com\/visit\.php\?a=(u3989s-r82993g|u3989s-v829908)&p=i990685A&id1=partnerguide&id2=partnereq&id3=(text|banner)$/.exec(original);
       if (!material || (material[1] === 'u3989s-r82993g' ? 'text' : 'banner') !== material[2]) return;
-      link.setAttribute('href', original + '&id4=quiz');
+      link.setAttribute('href', original + '&id4=' + start);
     });
   }
 
