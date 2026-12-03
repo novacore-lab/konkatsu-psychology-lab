@@ -157,7 +157,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     inaka: "{{ p_inaka.url | relative_url }}",
     pocha: "{{ p_pocha.url | relative_url }}",
     r35: "{{ p_r35.url | relative_url }}",
-    otona: "{{ p_otona.url | relative_url }}",
+    otona: "{{ p_otona.url | relative_url }}#party-booking",
     hikaku: "{{ p_hikaku.url | relative_url }}",
     consultation: "{{ p_hikaku.url | relative_url }}#consultation-options",
     compare: "{{ p_compare.url | relative_url }}",
@@ -244,7 +244,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       link: "marrish", reco: "自分のペースで探しやすいとされるマッチングサービス" },
     otona: { title: "一歩踏み出すきっかけ重視タイプ", principle: "社会的証明",
       desc: "「同じように行動している人がいる」という場に身を置くこと自体が、行動の後押しになるとされています（社会的証明）。イベント型のサービスとの相性が良い傾向があります。",
-      link: "otona", reco: "直接出会えるイベント型のサービス" },
+      link: "otona", reco: "直接出会えるイベント型のサービス", action: "会場・対象年齢と開催予定を比べる（PRを含む） →" },
     hikaku: { title: "情報収集・比較検討タイプ", principle: "アンカリング",
       desc: "最初に見た情報が基準点になってしまう「アンカリング」を避けるには、複数の情報を横断的に比較することが有効とされています。まず資料や情報を比較できるサービスとの相性が良い傾向があります。",
       link: "consultation", reco: "料金やサポートを比べてから始められる結婚相談所", action: "料金・無料相談の候補を見る →" }
