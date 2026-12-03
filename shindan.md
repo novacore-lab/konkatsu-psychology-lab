@@ -164,6 +164,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     onlineBooking: "{{ p_hikaku.url | relative_url }}?entry=quiz&route=zoom#fiore-consultation",
     localBooking: "{{ p_hikaku.url | relative_url }}?entry=quiz#cnet-consultation",
     pricing: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-twenties",
+    fioreMaterials: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-materials",
     compare: "{{ p_compare.url | relative_url }}",
     online: "{{ p_compare.url | relative_url }}?entry=quiz#online-support",
     dai40: "{{ p_40dai.url | relative_url }}?entry=quiz#consultation-by-area",
@@ -368,9 +369,11 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var useFioreOnline = bookingAgeGroup === "60to64" && useOnlineGuide;
     var useAreaBooking = useAreaGuide && wantsBookingGuide && !useSeniorConsultation;
     var showBookingGuide = wantsBookingGuide && !useAreaGuide;
-    var useMaterialsGuide = useAreaGuide && !useOnlineGuide && state.answers.some(function (answer) {
+    var asksForMaterials = state.answers.some(function (answer) {
       return answer.showMaterialsGuide;
     });
+    var useMaterialsGuide = useAreaGuide && asksForMaterials;
+    var useFioreMaterials = hasConsultationResult && !useAreaGuide && asksForMaterials;
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
@@ -396,6 +399,9 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
         actionHref = LINKS.materials;
         actionText = "茜会の資料請求の対象と手順を見る（PR） →";
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">ほかの相談先を地域別に見る</a></p>';
+        if (bookingAgeGroup !== "65plus") {
+          readingLink += '<p class="shindan-shortcut"><a id="shindan-fiore-materials" href="' + LINKS.fioreMaterials + '">茜会の対象地域・年齢に当てはまらない方は、フィオーレの資料条件を確認する（PR）</a></p>';
+        }
       } else if (useAreaBooking) {
         actionHref = LINKS.booking;
         actionText = "フィオーレの来店・Zoom相談の手順を見る（PR） →";
@@ -408,6 +414,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     } else if (showBookingGuide) {
       actionHref = LINKS.booking;
       actionText = "フィオーレの無料相談の手順を見る（PR） →";
+      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">先に相談所の料金・サポートを比べる</a></p>';
+    } else if (useFioreMaterials) {
+      actionHref = LINKS.fioreMaterials;
+      actionText = "フィオーレの資料請求の手順を見る（PR） →";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">先に相談所の料金・サポートを比べる</a></p>';
     } else if (hasConsultationResult) {
       actionHref = LINKS.consultation;
@@ -425,6 +435,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var consultationId = useSeniorConsultation ? ' id="shindan-consultation"' :
       useFioreOnline ? ' id="shindan-online-booking"' :
       useMaterialsGuide ? ' id="shindan-materials-guide"' :
+      useFioreMaterials ? ' id="shindan-fiore-materials"' :
       useOnlineGuide ? ' id="shindan-online-guide"' :
       useAreaBooking ? ' id="shindan-area-booking-guide"' :
       hasConsultationResult ? ' id="shindan-consultation"' : '';
@@ -480,6 +491,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var materialsGuide = document.getElementById("shindan-materials-guide");
     if (materialsGuide) materialsGuide.addEventListener("click", function () {
       track("shindan_materials_guide_click");
+    });
+    var fioreMaterials = document.getElementById("shindan-fiore-materials");
+    if (fioreMaterials) fioreMaterials.addEventListener("click", function () {
+      track("shindan_fiore_materials_guide_click");
     });
     var areaBooking = document.getElementById("shindan-area-booking-guide");
     if (areaBooking) areaBooking.addEventListener("click", function () {

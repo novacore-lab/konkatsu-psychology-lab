@@ -1,6 +1,6 @@
 ---
 title: 結婚相談所の料金と無料相談を比較｜資料請求前に確認したいこと
-description: 結婚相談所の初期費用・月会費・成婚料を半年分で比較。フィオーレの来店・オンライン相談、川崎・武蔵小杉のシーネット、40歳以上の地域別相談先を紹介します。
+description: 結婚相談所の初期費用・月会費・成婚料を半年分で比較。フィオーレの来店・オンライン相談と資料請求、シーネットの予約手順、40歳以上の地域別相談先を紹介します。
 date: 2026-08-24
 last_modified_at: 2026-12-03
 categories:
@@ -25,6 +25,7 @@ faq:
 | 確認したいこと | 相談・資料請求の候補 |
 |---|---|
 | 来店とオンラインから相談方法を選びたい | [フィオーレの案内](#fiore-consultation) |
+| まず郵送やWEBパンフレットで読みたい | [フィオーレの資料請求の手順](#fiore-materials) |
 | 20代で初期費用の割引条件を見たい | [フィオーレの20代応援プラン](#fiore-twenties) |
 | 川崎・武蔵小杉・横浜周辺で担当者と話したい | [シーネットの無料相談の予約手順](#cnet-consultation) |
 | 40歳以上で、まず資料で料金やサポートを読みたい | [茜会の地域・年齢条件と無料資料請求の手順]({{ p_40dai.url | relative_url }}#consultation-by-area) |
@@ -53,6 +54,18 @@ faq:
 <p><a class="aff-cta-btn" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=article&amp;id3=marriagecompare&amp;id4=fiorepricing" rel="nofollow sponsored noopener" target="_blank">フィオーレの無料相談の案内を見る（PR）</a><img class="aff-cta-pixel" src="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE" height="1" width="1" alt=""></p>
 
 [来店・オンラインでの予約手順を読む](#fiore-consultation)
+
+<h3 id="fiore-materials">フィオーレの資料請求。WEBパンフレットか郵送を選ぶ</h3>
+
+婚活の進め方を自分で読んでから決めたい方は、先にパンフレットを取り寄せられます。この紹介は、20〜64歳で、入会資格と対象地域の条件に合う初めての方向けです。
+
+1. 下の案内ボタンで公式トップを開き、「WEBパンフレット」または「資料請求」の入口を選びます。
+2. フォームで郵送かWEBパンフレットを選びます。電話番号やメールアドレスなど、画面で必須と表示される項目を入力します。
+3. WEBパンフレットを選ぶと、入力したメールアドレスに閲覧用URLが届きます。届いた資料の料金と活動の流れを、[半年の料金比較](#six-month-costs)と照らし合わせてください。
+
+<p><a class="aff-cta-btn" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=article&amp;id3=marriagecompare&amp;id4=fioredocs" rel="nofollow sponsored noopener" target="_blank">フィオーレの資料請求の案内を開く（PR）</a><img class="aff-cta-pixel" src="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE" height="1" width="1" alt=""></p>
+
+届き方や入力項目は[フィオーレ公式の資料請求フォーム](https://ssl.total-marriage.com/require/)で確認できます。担当者と話したい方は、[来店・Zoomでの無料相談](#fiore-consultation)へ。
 
 <h3 id="cnet-consultation">川崎・武蔵小杉・横浜周辺でシーネットに相談する</h3>
 
