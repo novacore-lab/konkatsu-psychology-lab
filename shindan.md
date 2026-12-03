@@ -366,6 +366,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var wantsBookingGuide = hasConsultationResult && asksToTalk;
     var useSeniorConsultation = bookingAgeGroup === "65plus" && (useOnlineGuide || asksToTalk);
     var useFioreOnline = bookingAgeGroup === "60to64" && useOnlineGuide;
+    var useAreaBooking = useAreaGuide && wantsBookingGuide && !useSeniorConsultation;
     var showBookingGuide = wantsBookingGuide && !useAreaGuide;
     var useMaterialsGuide = useAreaGuide && !useOnlineGuide && state.answers.some(function (answer) {
       return answer.showMaterialsGuide;
@@ -395,14 +396,15 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
         actionHref = LINKS.materials;
         actionText = "茜会の資料請求の対象と手順を見る（PR） →";
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">ほかの相談先を地域別に見る</a></p>';
+      } else if (useAreaBooking) {
+        actionHref = LINKS.booking;
+        actionText = "フィオーレの来店・Zoom相談の手順を見る（PR） →";
+        readingLink += '<p class="shindan-shortcut"><a id="shindan-consultation" href="' + LINKS.dai40 + '">地域別の資料請求・相談先を見る</a></p>';
       } else {
         actionHref = LINKS.dai40;
         actionText = "地域別の資料請求・相談先を見る →";
       }
       readingLink += '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' + LINKS.localBooking + '">シーネットの無料相談の手順を見る（PR）</a>。</p>';
-      if (wantsBookingGuide) {
-        readingLink += '<p class="shindan-shortcut">40〜64歳で、担当者にまず話を聞きたい方は、<a id="shindan-area-booking-guide" href="' + LINKS.booking + '">フィオーレの無料相談の手順を見る（PR）</a>。</p>';
-      }
     } else if (showBookingGuide) {
       actionHref = LINKS.booking;
       actionText = "フィオーレの無料相談の手順を見る（PR） →";
@@ -424,6 +426,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       useFioreOnline ? ' id="shindan-online-booking"' :
       useMaterialsGuide ? ' id="shindan-materials-guide"' :
       useOnlineGuide ? ' id="shindan-online-guide"' :
+      useAreaBooking ? ' id="shindan-area-booking-guide"' :
       hasConsultationResult ? ' id="shindan-consultation"' : '';
 
     var html =
