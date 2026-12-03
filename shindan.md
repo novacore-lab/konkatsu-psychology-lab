@@ -150,6 +150,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 (function () {
   var LINKS = {
     partner: "{{ p_partner.url | relative_url }}",
+    partnerEq: "{{ p_partner.url | relative_url }}?entry=quiz#partner-eq",
     marrish: "{{ p_marrish.url | relative_url }}",
     otaku: "{{ p_otaku.url | relative_url }}",
     pet: "{{ p_pet.url | relative_url }}",
@@ -383,6 +384,9 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     }
     if (prefersConsultation) {
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
+    }
+    if (primaryKey === "partner") {
+      readingLink += '<p class="shindan-shortcut"><a id="shindan-partner-eq" href="' + LINKS.partnerEq + '">無料婚活EQ診断の対象条件と申込手順を見る（PRを含む）</a></p>';
     }
     if (hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.pricing + '">20代の料金と割引条件を確認する（PRを含む）</a></p>';

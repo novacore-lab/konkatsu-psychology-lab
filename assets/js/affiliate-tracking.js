@@ -10,6 +10,8 @@
     '/konkatsu-psychology-lab/結婚相談所/マッチングアプリ/matching-app-vs-kekkonsodanjo/index.html': 'appcompare',
     '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/': 'compare',
     '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/index.html': 'compare',
+    '/konkatsu-psychology-lab/結婚相談所/partner-agent-kuchikomi-hyouban/': 'partnerguide',
+    '/konkatsu-psychology-lab/結婚相談所/partner-agent-kuchikomi-hyouban/index.html': 'partnerguide',
     '/konkatsu-psychology-lab/結婚相談所/40dai-konkatsu-kekkonsodanjo/': 'forties',
     '/konkatsu-psychology-lab/結婚相談所/40dai-konkatsu-kekkonsodanjo/index.html': 'forties'
   };
@@ -37,7 +39,7 @@
     var target = new URL(window.location.href);
     var current = pageName(target.href);
     // A fixed label on links from the quiz page survives when the browser omits its referrer.
-    if (!document.referrer && (isGuide(current) || current === 'appcompare')) {
+    if (!document.referrer && (isGuide(current) || current === 'appcompare' || current === 'partnerguide')) {
       var entries = target.searchParams.getAll('entry');
       if (entries.length === 1 && entries[0] === 'quiz') return 'quiz';
     }
@@ -93,11 +95,22 @@
     });
   }
 
+  function labelPartnerEqEntry(start) {
+    if (start !== 'quiz' || pageName(window.location.href) !== 'partnerguide') return;
+    document.querySelectorAll('a[href*="&id1=partnerguide&id2=partnereq&"]').forEach(function (link) {
+      var original = link.getAttribute('href');
+      var material = /^https:\/\/t\.afi-b\.com\/visit\.php\?a=(u3989s-r82993g|u3989s-v829908)&p=i990685A&id1=partnerguide&id2=partnereq&id3=(text|banner)$/.exec(original);
+      if (!material || (material[1] === 'u3989s-r82993g' ? 'text' : 'banner') !== material[2]) return;
+      link.setAttribute('href', original + '&id4=quiz');
+    });
+  }
+
   var entry = document.referrer ? pageName(document.referrer) : 'article';
   var start = startingPage(entry);
   labelFioreEntry(entry, start);
   labelAkanekaiEntry(entry, start);
   labelRitomariEntry(!document.referrer && start === 'quiz' ? start : entry);
+  labelPartnerEqEntry(start);
   carryStartingPage(start);
 
   function record(event) {
