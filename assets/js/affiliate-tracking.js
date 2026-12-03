@@ -159,6 +159,32 @@
     });
   }
 
+  function arrivedFromX() {
+    var referrer;
+    try { referrer = new URL(document.referrer); } catch (e) { /* The referrer can be unavailable. */ }
+    var xOrigins = ['https://t.co', 'https://x.com', 'https://www.x.com', 'https://twitter.com', 'https://www.twitter.com', 'https://mobile.twitter.com'];
+    var fromX = Boolean(referrer && xOrigins.indexOf(referrer.origin) !== -1);
+    var internal = referrer && referrer.origin === window.location.origin && referrer.pathname.startsWith('/konkatsu-psychology-lab/');
+    var key = 'konkatsu-x-arrival-expires';
+    var now = Date.now();
+    try {
+      var storage = window.sessionStorage;
+      if (fromX) storage.setItem(key, String(now + 30 * 60 * 1000));
+      else if (internal && Number(storage.getItem(key)) > now) return true;
+      else storage.removeItem(key);
+    } catch (e) { /* A visible X referrer is sufficient for the current page. */ }
+    return fromX;
+  }
+
+  function labelA8XSource() {
+    if (!arrivedFromX()) return;
+    document.querySelectorAll('a[href*="&id1=web&"][href*="&id3="]').forEach(function (link) {
+      var href = link.getAttribute('href');
+      if (!/^https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=[a-z0-9+]+&id1=web&id2=[a-z0-9]+&id3=(?:marriagecompare|akanekai40plus|bridalnetplan)(?:&|$)/i.test(href)) return;
+      link.setAttribute('href', href.replace('&id1=web&', '&id1=x&'));
+    });
+  }
+
   var entry = document.referrer ? pageName(document.referrer) : 'article';
   var start = startingPage(entry);
   labelFioreEntry(entry, start);
@@ -166,6 +192,7 @@
   labelRitomariEntry(!document.referrer && start === 'quiz' ? start : entry);
   labelPartnerEqEntry(start);
   labelBridalnetEntry(entry);
+  labelA8XSource();
   carryStartingPage(start);
 
   function record(event) {
