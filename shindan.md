@@ -161,6 +161,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     hikaku: "{{ p_hikaku.url | relative_url }}",
     consultation: "{{ p_hikaku.url | relative_url }}#consultation-options",
     compare: "{{ p_compare.url | relative_url }}",
+    online: "{{ p_compare.url | relative_url }}#online-support",
     dai40: "{{ p_40dai.url | relative_url }}",
     shinri: "{{ p_shinri.url | relative_url }}"
   };
@@ -210,7 +211,8 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
         { label: "プロに二人三脚で伴走してほしい", scores: { partner: 3 }, showBookingGuide: true },
         { label: "自分のペースで気軽に探したい", scores: { marrish: 2 } },
         { label: "直接会えるリアルな出会いがいい", scores: { otona: 3 } },
-        { label: "まず情報収集・比較から始めたい", scores: { hikaku: 3 } }
+        { label: "まず情報収集・比較から始めたい", scores: { hikaku: 3 } },
+        { label: "店舗へ通わず、必要なときに相談したい", scores: { hikaku: 2 }, showOnlineGuide: true }
       ]
     }
   ];
@@ -345,6 +347,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var secondary = secondaryKey ? RESULTS[secondaryKey] : null;
     var prefersConsultation = primaryKey === "partner" || primaryKey === "r35";
     var hasConsultationResult = prefersConsultation || primary.link === "consultation";
+    var useOnlineGuide = state.answers.some(function (answer) { return answer.showOnlineGuide; });
     var useAreaGuide = hasConsultationResult && state.answers.some(function (answer) {
       return answer.showConsultationByArea;
     });
@@ -354,7 +357,15 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
-    if (useAreaGuide) {
+    if (useOnlineGuide) {
+      actionHref = LINKS.online;
+      actionText = "オンライン婚活の料金・相談方法を比べる（PRを含む） →";
+      if (useAreaGuide) {
+        readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '#consultation-by-area">地域別の資料請求・相談先も見る</a></p>';
+      } else if (hasConsultationResult) {
+        readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">結婚相談所の料金・無料相談の候補も見る</a></p>';
+      }
+    } else if (useAreaGuide) {
       actionHref = LINKS.dai40 + "#consultation-by-area";
       actionText = "地域別の資料請求・相談先を見る →";
     } else if (showBookingGuide) {
@@ -371,7 +382,8 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.hikaku + '#fiore-twenties">20代の料金と割引条件を確認する（PRを含む）</a></p>';
     }
-    var consultationId = hasConsultationResult ? ' id="shindan-consultation"' : '';
+    var consultationId = useOnlineGuide ? ' id="shindan-online-guide"' :
+      hasConsultationResult ? ' id="shindan-consultation"' : '';
 
     var html =
       '<div class="shindan-result">' +
@@ -424,6 +436,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var planGuide = document.getElementById("shindan-plan-guide");
     if (planGuide) planGuide.addEventListener("click", function () {
       track("shindan_plan_guide_click");
+    });
+    var onlineGuide = document.getElementById("shindan-online-guide");
+    if (onlineGuide) onlineGuide.addEventListener("click", function () {
+      track("shindan_online_guide_click");
     });
     document.getElementById("shindan-retry").addEventListener("click", function () {
       state = { step: -1, answers: [], totals: {} };

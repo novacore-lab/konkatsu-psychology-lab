@@ -77,10 +77,20 @@
     });
   }
 
+  function labelRitomariEntry(entry) {
+    if (entry !== 'quiz' || pageName(window.location.href) !== 'appcompare') return;
+    document.querySelectorAll('a[href*="&id1=appcompare&id2=ritomari&"]').forEach(function (link) {
+      var original = link.getAttribute('href');
+      if (!/^https:\/\/t\.afi-b\.com\/visit\.php\?a=[\w-]+&p=[\w-]+&id1=appcompare&id2=ritomari&id3=(text|banner)$/.test(original)) return;
+      link.setAttribute('href', original + '&id4=quiz');
+    });
+  }
+
   var entry = document.referrer ? pageName(document.referrer) : 'article';
   var start = startingPage(entry);
   labelFioreEntry(entry, start);
   labelAkanekaiEntry(entry, start);
+  labelRitomariEntry(entry);
   carryStartingPage(start);
 
   function record(event) {
