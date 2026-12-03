@@ -85,6 +85,11 @@
         entries.length === 1 && entries[0] === '35plus') {
       entry = '35plus';
     }
+    if ((!document.referrer || entry === 'forties') && pageName(current.href) === 'compare' &&
+        current.hash === '#fiore-consultation' && entries.length === 1 &&
+        (entries[0] === 'forties' || entries[0] === 'fortieswest')) {
+      entry = entries[0];
+    }
     if (!start && (entry === 'article' || entry === 'compare')) return;
     var routes = current.searchParams.getAll('route');
     if (start === 'quiz' && pageName(current.href) === 'compare' &&
