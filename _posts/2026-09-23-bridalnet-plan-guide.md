@@ -31,7 +31,9 @@ image: /assets/img/hero/phone-review.jpg
 
 <h2 id="bridalnet-registration">無料トライアルから始める</h2>
 
-下のリンクで公式サイトを開き、0円のトライアルで始められることを確認します。Web版の新規登録ではメールアドレスを入力し、届いた認証コードで手続きを進めます。対象は20歳以上の独身の方です。 [Web版の公式登録画面](https://www.bridalnet.co.jp/members/course_platinum/new_email/)
+トライアルの対象は、結婚や交際を真剣に考えている20歳以上の独身の方です。男性は定職に就いていることが条件で、学生・フリーター・パート・アルバイトの方は対象外です。写真はぼかして表示され、本人確認の承認後に使えるメッセージは3往復までです。 [公式の入会資格](https://www.bridalnet.co.jp/questions/regist/1/) · [無料と有料で使える機能](https://www.bridalnet.co.jp/price/)
+
+下のリンクで公式サイトを開き、0円のトライアルが選べることを確認します。Web版はメールアドレスを入力し、届いた認証コードで登録を進めます。 [Web版の公式登録画面](https://www.bridalnet.co.jp/members/course_platinum/new_email/)
 
 {% include a8-verified-cta.html offer="bridalnet" placement="plan-guide" description="公式サイトで、無料トライアルと有料プランの条件を確認できます。" %}
 

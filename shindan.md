@@ -152,6 +152,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     partner: "{{ p_partner.url | relative_url }}",
     partnerEq: "{{ p_partner.url | relative_url }}?entry=quiz#partner-eq",
     marrish: "{{ p_marrish.url | relative_url }}",
+    bridalnetTrial: "{{ '/bridalnet-plan-guide/' | relative_url }}?entry=quiz#bridalnet-registration",
     otaku: "{{ p_otaku.url | relative_url }}",
     pet: "{{ p_pet.url | relative_url }}",
     osake: "{{ p_osake.url | relative_url }}",
@@ -198,7 +199,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     {
       text: "婚活にかけられる本気度・予算は？",
       options: [
-        { label: "まずは無料で気軽に試したい", scores: { marrish: 1, hikaku: 1 } },
+        { label: "まずは無料で気軽に試したい", scores: { marrish: 1, hikaku: 1 }, prefersFreeTrial: true },
         { label: "結果が出るなら費用は惜しまない", scores: { partner: 2 } },
         { label: "ちょうどいいバランスで始めたい", scores: { marrish: 1 } }
       ]
@@ -218,7 +219,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       text: "求めるサポートのスタイルは？",
       options: [
         { label: "プロに二人三脚で伴走してほしい", scores: { partner: 3 }, showBookingGuide: true },
-        { label: "自分のペースで気軽に探したい", scores: { marrish: 2 } },
+        { label: "自分のペースで気軽に探したい", scores: { marrish: 2 }, prefersSelfPaced: true },
         { label: "直接会えるリアルな出会いがいい", scores: { otona: 3 } },
         { label: "まず情報収集・比較から始めたい", scores: { hikaku: 3 }, showMaterialsGuide: true },
         { label: "店舗へ通わず、必要なときに相談したい", scores: { hikaku: 2 }, showOnlineGuide: true }
@@ -374,6 +375,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     });
     var useMaterialsGuide = useAreaGuide && asksForMaterials;
     var useFioreMaterials = hasConsultationResult && !useAreaGuide && asksForMaterials;
+    var useFreeTrial = primaryKey === "marrish" && state.answers[2].prefersFreeTrial && state.answers[4].prefersSelfPaced;
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
@@ -422,6 +424,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     } else if (hasConsultationResult) {
       actionHref = LINKS.consultation;
       actionText = "料金・無料相談の候補を見る →";
+    } else if (useFreeTrial) {
+      actionHref = LINKS.bridalnetTrial;
+      actionText = "ブライダルネットで無料でできることを見る（PR） →";
+      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.marrish + '">マリッシュの使い方・会員層も確認する</a></p>';
     }
     if (prefersConsultation && !bookingAgeGroup) {
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
@@ -433,6 +439,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.pricing + '">20代の料金と割引条件を確認する（PRを含む）</a></p>';
     }
     var consultationId = useSeniorConsultation ? ' id="shindan-consultation"' :
+      useFreeTrial ? ' id="shindan-bridalnet-trial"' :
       useFioreOnline ? ' id="shindan-online-booking"' :
       useMaterialsGuide ? ' id="shindan-materials-guide"' :
       useFioreMaterials ? ' id="shindan-fiore-materials"' :
@@ -503,6 +510,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var planGuide = document.getElementById("shindan-plan-guide");
     if (planGuide) planGuide.addEventListener("click", function () {
       track("shindan_plan_guide_click");
+    });
+    var bridalnetTrial = document.getElementById("shindan-bridalnet-trial");
+    if (bridalnetTrial) bridalnetTrial.addEventListener("click", function () {
+      track("shindan_bridalnet_trial_guide_click");
     });
     var onlineGuide = document.getElementById("shindan-online-guide");
     if (onlineGuide) onlineGuide.addEventListener("click", function () {

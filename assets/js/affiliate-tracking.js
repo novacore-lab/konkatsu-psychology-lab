@@ -142,10 +142,11 @@
     if (pageName(window.location.href) !== 'bridalnetplan') return;
     var entry = previous;
     if (!document.referrer) {
-      var entries = new URL(window.location.href).searchParams.getAll('entry');
-      if (entries.length === 1) entry = entries[0];
+      var current = new URL(window.location.href);
+      var entries = current.searchParams.getAll('entry');
+      if (entries.length === 1 && (entries[0] !== 'quiz' || current.hash === '#bridalnet-registration')) entry = entries[0];
     }
-    if (entry !== 'appcompare' && entry !== '35plus') return;
+    if (entry !== 'appcompare' && entry !== '35plus' && entry !== 'quiz') return;
     document.querySelectorAll('[data-affiliate-service="bridalnet"][data-affiliate-placement="plan-guide"] a[href]').forEach(function (link) {
       var original = link.getAttribute('href');
       if (!/^https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=4BA7XB\+6P4PEQ\+FOG\+(?:62MDE&id1=web&id2=article&id3=bridalnetplan&id4=text|6PJZL&id1=web&id2=article&id3=bridalnetplan&id4=banner)$/.test(original)) return;
