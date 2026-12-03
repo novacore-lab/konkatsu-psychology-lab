@@ -42,11 +42,13 @@
     if (isStartingPage(previous)) return previous;
     var target = new URL(window.location.href);
     var current = pageName(target.href);
-    // A fixed label on links from the quiz page survives when the browser omits its referrer.
+    // Fixed labels on internal guide links survive when the browser omits its referrer.
     if (!document.referrer && (isGuide(current) || current === 'appcompare' || current === 'partnerguide')) {
       var entries = target.searchParams.getAll('entry');
       if (entries.length === 1 && entries[0] === 'quiz') return 'quiz';
       if (current === 'partnerguide' && entries.length === 1 && entries[0] === 'home') return 'home';
+      if (current === 'compare' && target.hash === '#consultation-options' && entries.length === 1 &&
+          (entries[0] === 'home' || entries[0] === 'appcompare')) return entries[0];
     }
     if (!isGuide(previous)) return '';
     var routes = target.searchParams.getAll('via');
@@ -71,6 +73,7 @@
   function labelFioreEntry(entry, start) {
     var current = new URL(window.location.href);
     var entries = current.searchParams.getAll('entry');
+    if (!document.referrer && (start === 'home' || start === 'appcompare')) entry = start;
     if (!document.referrer && pageName(current.href) === 'compare' &&
         (current.hash === '#fiore-materials' || current.hash === '#fiore-consultation') &&
         entries.length === 1 && entries[0] === '35plus') {

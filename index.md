@@ -14,7 +14,7 @@ description: "婚活サービス選びを心理学の視点で整理。無料の
       <p class="hero-description">迷いや焦りを、選ぶためのヒントに。<br>心理学の視点から、自分らしい婚活の進め方を<br class="desktop-break">一緒に整理していきましょう。</p>
       <div class="hero-actions"><a class="primary-link" href="{{ '/shindan/' | relative_url }}">自分の婚活タイプを知る <span aria-hidden="true">↗</span></a><a class="text-link" href="#latest-articles">記事から探す <span aria-hidden="true">↓</span></a></div>
       <p class="hero-caption">無料・登録不要 ／ 5つの質問・約30秒</p>
-      {% if consultation_guide %}<p class="hero-caption"><a class="text-link" href="{{ consultation_guide.url | relative_url }}#consultation-options">結婚相談所の料金と無料相談を確認する</a></p>{% endif %}
+      {% if consultation_guide %}<p class="hero-caption"><a class="text-link" href="{{ consultation_guide.url | relative_url }}?entry=home#consultation-options">結婚相談所の料金と無料相談を確認する</a></p>{% endif %}
     </div>
     <figure class="editorial-hero-visual"><img src="{{ '/assets/img/hero/editorial-couple.jpg' | relative_url }}" alt="カフェで落ち着いて会話する二人のイメージ" width="1536" height="1024" fetchpriority="high"><figcaption><span>OUR POINT OF VIEW</span>出会いの数より、選び方を大切に。</figcaption></figure>
   </section>
