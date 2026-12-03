@@ -33,11 +33,13 @@ image: /assets/img/hero/phone-review.jpg
 
 トライアルの対象は、結婚や交際を真剣に考えている20歳以上の独身の方です。男性は定職に就いていることが条件で、学生・フリーター・パート・アルバイトの方は対象外です。写真はぼかして表示され、本人確認の承認後に使えるメッセージは3往復までです。 [公式の入会資格](https://www.bridalnet.co.jp/questions/regist/1/) · [無料と有料で使える機能](https://www.bridalnet.co.jp/price/)
 
-下のリンクで公式サイトを開き、0円のトライアルが選べることを確認します。Web版はメールアドレスを入力し、届いた認証コードで登録を進めます。 [Web版の公式登録画面](https://www.bridalnet.co.jp/members/course_platinum/new_email/)
+下のPR欄から公式サイトを開き、0円のトライアルを選びます。Web版の登録には受信できるメールアドレスを用意し、届いた認証コードを公式画面に入力します。メールアドレスは会員に公開されません。
 
 {% include a8-verified-cta.html offer="bridalnet" placement="plan-guide" description="公式サイトで、無料トライアルと有料プランの条件を確認できます。" %}
 
-無料トライアルは期限がなく、自分で有料会員へ変更するまでは無料で使えます。マッチング後にメッセージを送るには、本人確認書類の提出と承認が必要です。書類は公式のマイページの「プロフィール編集」から提出します。 [無料トライアルの公式FAQ](https://www.bridalnet.co.jp/questions/price/137/) · [公式の本人証明の手順](https://www.bridalnet.co.jp/questions/certificate/22/)
+無料トライアルは期限がなく、自分で有料会員へ変更するまでは無料で使えます。マッチング後にメッセージを送るには、本人確認書類の提出と承認が必要です。運転免許証など対象の書類を、公式のマイページの「プロフィール編集」から提出します。 [無料トライアルの公式FAQ](https://www.bridalnet.co.jp/questions/price/137/) · [公式の本人証明の手順](https://www.bridalnet.co.jp/questions/certificate/22/)
+
+[Web版のメール入力画面で公開範囲を確認する](https://www.bridalnet.co.jp/members/course_platinum/new_email/)
 
 <h2 id="bridalnet-renewal">有料プランの終了日と手続きを確認する</h2>
 

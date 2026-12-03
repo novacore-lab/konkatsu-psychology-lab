@@ -105,7 +105,7 @@ faq:
 
 **入会を決める前に、どこまで進めたいですか？**
 
-- **アプリを無料で試したい** → [ブライダルネットの無料トライアルの条件と登録手順（PRを含む）]({{ '/bridalnet-plan-guide/' | relative_url }}?entry=appcompare#bridalnet-registration)。
+- **まず無料で相手探しを試したい** → [ブライダルネットのWebトライアルの条件と登録手順（PRを含む）]({{ '/bridalnet-plan-guide/' | relative_url }}?entry=appcompare#bridalnet-registration)。
 - **費用や必要書類を人に聞きたい** → [ベルロードの入会前の無料電話相談](#bellroad-online-consultation)。
 - **月払いで活動を始めたい** → [リトマリの初回支払いと入会の流れ](#ritomari-online-enrollment)。入会フォームを送ると初回の月会費がかかります。
 
