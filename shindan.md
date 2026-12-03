@@ -220,7 +220,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       options: [
         { label: "プロに二人三脚で伴走してほしい", scores: { partner: 3 }, showBookingGuide: true },
         { label: "自分のペースで気軽に探したい", scores: { marrish: 2 }, prefersSelfPaced: true },
-        { label: "直接会えるリアルな出会いがいい", scores: { otona: 3 } },
+        { label: "直接会えるリアルな出会いがいい", scores: { otona: 3 }, showPartyGuide: true },
         { label: "まず情報収集・比較から始めたい", scores: { hikaku: 3 }, showMaterialsGuide: true },
         { label: "店舗へ通わず、必要なときに相談したい", scores: { hikaku: 2 }, showOnlineGuide: true }
       ]
@@ -376,6 +376,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var useMaterialsGuide = useAreaGuide && asksForMaterials;
     var useFioreMaterials = hasConsultationResult && !useAreaGuide && asksForMaterials;
     var useFreeTrial = primaryKey === "marrish" && state.answers[2].prefersFreeTrial && state.answers[4].prefersSelfPaced;
+    var usePartyGuide = state.answers[4].showPartyGuide;
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
@@ -395,6 +396,16 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">地域別の資料請求・相談先も見る</a></p>';
       } else if (hasConsultationResult) {
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">結婚相談所の料金・無料相談の候補も見る</a></p>';
+      }
+    } else if (usePartyGuide) {
+      actionHref = LINKS.otona;
+      actionText = "対面の婚活パーティーの選び方を見る（PRを含む） →";
+      readingLink += '<p class="shindan-shortcut">直接会いたいという回答に合わせています。対象年齢・会場・参加費を見て、参加できる開催回を探せます。</p>';
+      if (state.answers[2].prefersFreeTrial) {
+        readingLink += '<p class="shindan-shortcut">無料表示の回も、申込み前にキャンセル条件をご確認ください。</p>';
+      }
+      if (primary.link !== "otona") {
+        readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">診断で出た傾向に合うサービスの解説も読む</a></p>';
       }
     } else if (useAreaGuide) {
       if (useMaterialsGuide) {
@@ -429,16 +440,17 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       actionText = "ブライダルネットで無料でできることを見る（PR） →";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.marrish + '">マリッシュの使い方・会員層も確認する</a></p>';
     }
-    if (prefersConsultation && !bookingAgeGroup) {
+    if (prefersConsultation && !bookingAgeGroup && !usePartyGuide) {
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
     }
-    if (primaryKey === "partner" && !bookingAgeGroup) {
+    if (primaryKey === "partner" && !bookingAgeGroup && !usePartyGuide) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-partner-eq" href="' + LINKS.partnerEq + '">無料婚活EQ診断の対象条件と申込手順を見る（PRを含む）</a>。外部の診断で、結果の送付先を入力します。</p>';
     }
-    if (hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
+    if (!usePartyGuide && hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.pricing + '">20代の料金と割引条件を確認する（PRを含む）</a></p>';
     }
-    var consultationId = useSeniorConsultation ? ' id="shindan-consultation"' :
+    var consultationId = usePartyGuide ? ' id="shindan-party-guide"' :
+      useSeniorConsultation ? ' id="shindan-consultation"' :
       useFreeTrial ? ' id="shindan-bridalnet-trial"' :
       useFioreOnline ? ' id="shindan-online-booking"' :
       useMaterialsGuide ? ' id="shindan-materials-guide"' :
@@ -455,13 +467,13 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 
       '<div class="shindan-reco is-primary">' +
       '<p class="shindan-reco-label">おすすめの傾向 ①</p>' +
-      '<p class="shindan-reco-title">' + primary.reco + '</p>' +
+      '<p class="shindan-reco-title">' + (usePartyGuide ? "対面で話せる婚活イベント" : primary.reco) + '</p>' +
       '<p class="shindan-reco-desc">心理学キーワード：' + primary.principle + '</p>' +
       '<a class="shindan-reco-btn"' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>' +
       readingLink +
       '</div>';
 
-    if (secondary) {
+    if (secondary && (!usePartyGuide || secondary.link !== "otona")) {
       html +=
         '<div class="shindan-reco">' +
         '<p class="shindan-reco-label">おすすめの傾向 ②</p>' +
@@ -518,6 +530,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var onlineGuide = document.getElementById("shindan-online-guide");
     if (onlineGuide) onlineGuide.addEventListener("click", function () {
       track("shindan_online_guide_click");
+    });
+    var partyGuide = document.getElementById("shindan-party-guide");
+    if (partyGuide) partyGuide.addEventListener("click", function () {
+      track("shindan_party_guide_click");
     });
     var onlineBooking = document.getElementById("shindan-online-booking");
     if (onlineBooking) onlineBooking.addEventListener("click", function () {
