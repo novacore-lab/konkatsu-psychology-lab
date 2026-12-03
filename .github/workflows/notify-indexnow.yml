@@ -1,0 +1,24 @@
+name: Notify IndexNow of matchmaking site updates
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.md'
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    if: github.repository == 'novacore-lab/konkatsu-psychology-lab' && github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: novacore-lab/restaurant-diagnosis/.github/actions/notify-indexnow@e147dc2efe0484fd50b74c66c6a58773cb8327bc
+        with:
+          before-commit: ${{ github.event.before }}

@@ -1,0 +1,13 @@
+---
+layout: null
+sitemap: false
+---
+{
+  "revision": {{ site.github.build_revision | jsonify }},
+  "pages": [
+    {% assign contents = site.pages | concat: site.posts %}
+    {% for item in contents %}
+      {"source": {{ item.path | jsonify }}, "url": {{ item.url | absolute_url | jsonify }}}{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
