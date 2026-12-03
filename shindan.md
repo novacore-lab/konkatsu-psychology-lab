@@ -168,6 +168,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     online: "{{ p_compare.url | relative_url }}?entry=quiz#online-support",
     dai40: "{{ p_40dai.url | relative_url }}?entry=quiz#consultation-by-area",
     materials: "{{ p_40dai.url | relative_url }}?entry=quiz#akanekai-request-flow",
+    seniorConsultation: "{{ p_40dai.url | relative_url }}?entry=quiz#akanekai-senior-consultation",
     shinri: "{{ p_shinri.url | relative_url }}"
   };
 
@@ -207,7 +208,9 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
         { label: "20代", scores: { marrish: 1 }, showPlanGuide: true },
         { label: "30代前半", scores: { marrish: 1, otona: 1 } },
         { label: "30代後半", scores: { partner: 2 } },
-        { label: "40歳以上", scores: { partner: 2, hikaku: 1 }, showConsultationByArea: true }
+        { label: "40〜59歳", scores: { partner: 2, hikaku: 1 }, showConsultationByArea: true },
+        { label: "60〜64歳", scores: { partner: 2, hikaku: 1 }, showConsultationByArea: true, bookingAgeGroup: "60to64" },
+        { label: "65歳以上", scores: { partner: 2, hikaku: 1 }, showConsultationByArea: true, bookingAgeGroup: "65plus" }
       ]
     },
     {
@@ -352,13 +355,17 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var secondary = secondaryKey ? RESULTS[secondaryKey] : null;
     var prefersConsultation = primaryKey === "partner" || primaryKey === "r35";
     var hasConsultationResult = prefersConsultation || primary.link === "consultation";
+    var bookingAgeGroup = state.answers[3].bookingAgeGroup;
     var useOnlineGuide = state.answers.some(function (answer) { return answer.showOnlineGuide; });
     var useAreaGuide = hasConsultationResult && state.answers.some(function (answer) {
       return answer.showConsultationByArea;
     });
-    var wantsBookingGuide = hasConsultationResult && state.answers.some(function (answer) {
+    var asksToTalk = state.answers.some(function (answer) {
       return answer.showBookingGuide;
     });
+    var wantsBookingGuide = hasConsultationResult && asksToTalk;
+    var useSeniorConsultation = bookingAgeGroup === "65plus" && (useOnlineGuide || asksToTalk);
+    var useFioreOnline = bookingAgeGroup === "60to64" && useOnlineGuide;
     var showBookingGuide = wantsBookingGuide && !useAreaGuide;
     var useMaterialsGuide = useAreaGuide && !useOnlineGuide && state.answers.some(function (answer) {
       return answer.showMaterialsGuide;
@@ -366,7 +373,15 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
-    if (useOnlineGuide) {
+    if (useSeniorConsultation) {
+      actionHref = LINKS.seniorConsultation;
+      actionText = "茜会の来店・オンライン相談の手順を見る →";
+      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.materials + '">先に茜会の資料請求の対象と手順を見る（PR）</a></p>';
+    } else if (useFioreOnline) {
+      actionHref = LINKS.onlineBooking.replace("&", "&amp;");
+      actionText = "フィオーレの無料Zoom相談の手順を見る（PR） →";
+      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">地域別に来店や資料請求の案内も見る</a></p>';
+    } else if (useOnlineGuide) {
       actionHref = LINKS.online;
       actionText = "オンライン婚活の料金・相談方法を比べる（PRを含む） →";
       readingLink += '<p class="shindan-shortcut">まず担当者と話してみたい方は、<a id="shindan-online-booking" href="' + LINKS.onlineBooking.replace("&", "&amp;") + '">フィオーレの無料Zoom相談の手順を見る（PR）</a>。</p>';
@@ -396,16 +411,18 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       actionHref = LINKS.consultation;
       actionText = "料金・無料相談の候補を見る →";
     }
-    if (prefersConsultation) {
+    if (prefersConsultation && !bookingAgeGroup) {
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
     }
-    if (primaryKey === "partner") {
+    if (primaryKey === "partner" && !bookingAgeGroup) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-partner-eq" href="' + LINKS.partnerEq + '">無料婚活EQ診断の対象条件と申込手順を見る（PRを含む）</a>。外部の診断で、結果の送付先を入力します。</p>';
     }
     if (hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.pricing + '">20代の料金と割引条件を確認する（PRを含む）</a></p>';
     }
-    var consultationId = useMaterialsGuide ? ' id="shindan-materials-guide"' :
+    var consultationId = useSeniorConsultation ? ' id="shindan-consultation"' :
+      useFioreOnline ? ' id="shindan-online-booking"' :
+      useMaterialsGuide ? ' id="shindan-materials-guide"' :
       useOnlineGuide ? ' id="shindan-online-guide"' :
       hasConsultationResult ? ' id="shindan-consultation"' : '';
 
