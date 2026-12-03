@@ -65,6 +65,12 @@
 
   function labelFioreEntry(entry, start) {
     if (!start && (entry === 'article' || entry === 'compare')) return;
+    var current = new URL(window.location.href);
+    var routes = current.searchParams.getAll('route');
+    if (start === 'quiz' && pageName(current.href) === 'compare' &&
+        current.hash === '#fiore-consultation' && routes.length === 1 && routes[0] === 'zoom') {
+      entry = 'quizzoom';
+    }
     document.querySelectorAll('a[href*="&id3=marriagecompare&"]').forEach(function (link) {
       var original = link.getAttribute('href');
       if (!original.startsWith('https://px.a8.net/svt/ejp?')) return;
