@@ -34,8 +34,15 @@
 
   function startingPage(previous) {
     if (isStartingPage(previous)) return previous;
+    var target = new URL(window.location.href);
+    var current = pageName(target.href);
+    // A fixed label on links from the quiz page survives when the browser omits its referrer.
+    if (!document.referrer && (isGuide(current) || current === 'appcompare')) {
+      var entries = target.searchParams.getAll('entry');
+      if (entries.length === 1 && entries[0] === 'quiz') return 'quiz';
+    }
     if (!isGuide(previous)) return '';
-    var routes = new URL(window.location.href).searchParams.getAll('via');
+    var routes = target.searchParams.getAll('via');
     return routes.length === 1 && isStartingPage(routes[0]) ? routes[0] : '';
   }
 
@@ -90,7 +97,7 @@
   var start = startingPage(entry);
   labelFioreEntry(entry, start);
   labelAkanekaiEntry(entry, start);
-  labelRitomariEntry(entry);
+  labelRitomariEntry(!document.referrer && start === 'quiz' ? start : entry);
   carryStartingPage(start);
 
   function record(event) {

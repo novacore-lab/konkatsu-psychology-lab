@@ -37,7 +37,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       <p>診断のご利用にはJavaScriptを有効にしてください。気になる方は、まず下記の記事から探すこともできます。</p>
       <ul class="post-list">
         <li><div class="post-list-body"><a class="title" href="{{ p_compare.url | relative_url }}">{{ p_compare.title }}</a></div></li>
-        <li><div class="post-list-body"><a class="title" href="{{ p_hikaku.url | relative_url }}#consultation-options">結婚相談所の料金・無料相談の候補を見る</a></div></li>
+        <li><div class="post-list-body"><a class="title" href="{{ p_hikaku.url | relative_url }}?entry=quiz#consultation-options">結婚相談所の料金・無料相談の候補を見る</a></div></li>
       </ul>
     </noscript>
   </div>
@@ -158,11 +158,12 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     pocha: "{{ p_pocha.url | relative_url }}",
     r35: "{{ p_r35.url | relative_url }}",
     otona: "{{ p_otona.url | relative_url }}#party-booking",
-    hikaku: "{{ p_hikaku.url | relative_url }}",
-    consultation: "{{ p_hikaku.url | relative_url }}#consultation-options",
+    consultation: "{{ p_hikaku.url | relative_url }}?entry=quiz#consultation-options",
+    booking: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-consultation",
+    pricing: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-twenties",
     compare: "{{ p_compare.url | relative_url }}",
-    online: "{{ p_compare.url | relative_url }}#online-support",
-    dai40: "{{ p_40dai.url | relative_url }}",
+    online: "{{ p_compare.url | relative_url }}?entry=quiz#online-support",
+    dai40: "{{ p_40dai.url | relative_url }}?entry=quiz#consultation-by-area",
     shinri: "{{ p_shinri.url | relative_url }}"
   };
 
@@ -362,18 +363,18 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       actionHref = LINKS.online;
       actionText = "オンライン婚活の料金・相談方法を比べる（PRを含む） →";
       if (useAreaGuide) {
-        readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '#consultation-by-area">地域別の資料請求・相談先も見る</a></p>';
+        readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">地域別の資料請求・相談先も見る</a></p>';
       } else if (hasConsultationResult) {
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">結婚相談所の料金・無料相談の候補も見る</a></p>';
       }
     } else if (useAreaGuide) {
-      actionHref = LINKS.dai40 + "#consultation-by-area";
+      actionHref = LINKS.dai40;
       actionText = "地域別の資料請求・相談先を見る →";
       if (wantsBookingGuide) {
-        readingLink += '<p class="shindan-shortcut">40〜64歳で、担当者にまず話を聞きたい方は、<a id="shindan-area-booking-guide" href="' + LINKS.hikaku + '#fiore-consultation">フィオーレの無料相談の手順を見る（PR）</a>。</p>';
+        readingLink += '<p class="shindan-shortcut">40〜64歳で、担当者にまず話を聞きたい方は、<a id="shindan-area-booking-guide" href="' + LINKS.booking + '">フィオーレの無料相談の手順を見る（PR）</a>。</p>';
       }
     } else if (showBookingGuide) {
-      actionHref = LINKS.hikaku + "#fiore-consultation";
+      actionHref = LINKS.booking;
       actionText = "フィオーレの無料相談の手順を見る（PR） →";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">先に相談所の料金・サポートを比べる</a></p>';
     } else if (hasConsultationResult) {
@@ -384,7 +385,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
     }
     if (hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
-      readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.hikaku + '#fiore-twenties">20代の料金と割引条件を確認する（PRを含む）</a></p>';
+      readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.pricing + '">20代の料金と割引条件を確認する（PRを含む）</a></p>';
     }
     var consultationId = useOnlineGuide ? ' id="shindan-online-guide"' :
       hasConsultationResult ? ' id="shindan-consultation"' : '';
