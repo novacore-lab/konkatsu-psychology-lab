@@ -28,6 +28,7 @@ faq:
 
 - **まず資料を読みたい方。** お住まいの地域と年齢の条件を確かめ、[茜会の資料請求の手順へ](#akanekai-request-flow)。
 - **担当者に話を聞きたい方。** 40〜64歳の方は、[フィオーレの無料相談を予約する手順へ（PR）]({{ p_hikaku.url | relative_url }}#fiore-consultation)。来店とZoomを選べます。茜会の地域や年齢の条件から外れる場合も、活動できる地域を相談できます。
+- **川崎・武蔵小杉・横浜周辺で相談したい方。** [シーネットの来店先・Zoom相談と予約手順を見る（PRを含みます）]({{ p_hikaku.url | relative_url }}#cnet-consultation)。
 
 <h3 id="akanekai-request-flow">茜会の無料資料を取り寄せる</h3>
 

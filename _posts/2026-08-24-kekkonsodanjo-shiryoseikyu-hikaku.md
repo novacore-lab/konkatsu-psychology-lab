@@ -26,7 +26,7 @@ faq:
 |---|---|
 | 来店とオンラインから相談方法を選びたい | [フィオーレの案内](#fiore-consultation) |
 | 20代で初期費用の割引条件を見たい | [フィオーレの20代応援プラン](#fiore-twenties) |
-| 川崎・武蔵小杉で地域に詳しい担当者と話したい | [シーネット結婚相談所の案内](#cnet-consultation) |
+| 川崎・武蔵小杉・横浜周辺で担当者と話したい | [シーネットの無料相談の予約手順](#cnet-consultation) |
 | 40歳以上で、まず資料で料金やサポートを読みたい | [茜会の地域・年齢条件と無料資料請求の手順]({{ p_40dai.url | relative_url }}#consultation-by-area) |
 
 <h3 id="six-month-costs">月会費を6回支払う場合の料金比較</h3>
@@ -54,22 +54,27 @@ faq:
 
 [来店・オンラインでの予約手順を読む](#fiore-consultation)
 
-<h3 id="cnet-consultation">川崎・武蔵小杉で相談したい場合</h3>
+<h3 id="cnet-consultation">川崎・武蔵小杉・横浜周辺でシーネットに相談する</h3>
 
-シーネット結婚相談所では、個別の無料婚活相談やオンライン相談を案内しています。地域での活動の進め方や、担当者との相談方法を聞いてから、ほかの候補と比べられます。 [シーネット結婚相談所「婚活カウンセラーとは」](https://1122.yokohama/services/role-of-marriage-counselor/)
+シーネット結婚相談所の来店先は横浜市鶴見区矢向です。来店のほか、Zoomでの無料相談も案内しています。来店する場合は、希望日時を3つ用意するとフォームを入力しやすくなります。
 
-公式サイトから直接無料相談を申し込むと、入会した月の月会費が無料になる特典があります。下のPRリンクなど、紹介サイト経由で申し込む場合はこの特典の対象外です。 [シーネット結婚相談所の公式料金表](https://1122.yokohama/services/pricelist/)
+1. 来店予約フォームに希望日時と連絡先を入力し、送信後に自動返信を確認します。
+2. 別に届く日程調整のメールに返信します。オンライン相談を希望する場合は、相談方法も確認してください。
+3. 相談所から日時の確定メールが届いたら予約完了です。 [シーネットの公式予約手順](https://1122.yokohama/contact-form/)
+
+公式サイトから直接無料相談を申し込むと、入会月の月額支払額が無料になる特典があります。下のPRリンクなど、紹介サイト経由で申し込む場合はこの特典の対象外です。入会金ありコースでは8,000円、入会金分割払いコースでは15,000円に相当します。 [シーネット結婚相談所の公式料金表](https://1122.yokohama/services/pricelist/)
 
 {% include affiliate-cta.html
   name="シーネット結婚相談所"
-  tagline="東京・神奈川（川崎・武蔵小杉）エリアの結婚相談所。比較検討の基準点となる1社として、料金・サポート内容を公式サイトで確認できます。"
+  tagline="横浜市鶴見区矢向での来店相談と、Zoomでの無料相談を案内しています。"
   url="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.8717.12349&dna=145435"
   img="https://www.rentracks.jp/adx/p.gifx?idx=0.57954.386058.8717.12349&dna=145435"
   banner_href="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.8717.12349&dna=153494"
   banner_src="https://www.image-rentracks.com/12349/300_250.png"
   banner_beacon="https://www.rentracks.jp/adx/p.gifx?idx=0.57954.386058.8717.12349&dna=153494"
   banner_alt="シーネット結婚相談所"
-  button="公式サイトで詳細を確認する →"
+  button_first=true
+  button="シーネットの無料相談の案内を見る"
 %}
 
 <h3 id="fiore-consultation">フィオーレで来店・オンラインの相談を選ぶ</h3>
