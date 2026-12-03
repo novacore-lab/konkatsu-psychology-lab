@@ -8,6 +8,10 @@
     '/konkatsu-psychology-lab/shindan/index.html': 'quiz',
     '/konkatsu-psychology-lab/結婚相談所/マッチングアプリ/matching-app-vs-kekkonsodanjo/': 'appcompare',
     '/konkatsu-psychology-lab/結婚相談所/マッチングアプリ/matching-app-vs-kekkonsodanjo/index.html': 'appcompare',
+    '/konkatsu-psychology-lab/属性特化型婚活/35sai-ijou-konkatsu/': '35plus',
+    '/konkatsu-psychology-lab/属性特化型婚活/35sai-ijou-konkatsu/index.html': '35plus',
+    '/konkatsu-psychology-lab/bridalnet-plan-guide/': 'bridalnetplan',
+    '/konkatsu-psychology-lab/bridalnet-plan-guide/index.html': 'bridalnetplan',
     '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/': 'compare',
     '/konkatsu-psychology-lab/結婚相談所/kekkonsodanjo-shiryoseikyu-hikaku/index.html': 'compare',
     '/konkatsu-psychology-lab/結婚相談所/partner-agent-kuchikomi-hyouban/': 'partnerguide',
@@ -117,12 +121,28 @@
     });
   }
 
+  function labelBridalnetEntry(previous) {
+    if (pageName(window.location.href) !== 'bridalnetplan') return;
+    var entry = previous;
+    if (!document.referrer) {
+      var entries = new URL(window.location.href).searchParams.getAll('entry');
+      if (entries.length === 1) entry = entries[0];
+    }
+    if (entry !== 'appcompare' && entry !== '35plus') return;
+    document.querySelectorAll('[data-affiliate-service="bridalnet"][data-affiliate-placement="plan-guide"] a[href]').forEach(function (link) {
+      var original = link.getAttribute('href');
+      if (!/^https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=4BA7XB\+6P4PEQ\+FOG\+(?:62MDE&id1=web&id2=article&id3=bridalnetplan&id4=text|6PJZL&id1=web&id2=article&id3=bridalnetplan&id4=banner)$/.test(original)) return;
+      link.setAttribute('href', original.replace('&id2=article&', '&id2=' + entry + '&'));
+    });
+  }
+
   var entry = document.referrer ? pageName(document.referrer) : 'article';
   var start = startingPage(entry);
   labelFioreEntry(entry, start);
   labelAkanekaiEntry(entry, start);
   labelRitomariEntry(!document.referrer && start === 'quiz' ? start : entry);
   labelPartnerEqEntry(start);
+  labelBridalnetEntry(entry);
   carryStartingPage(start);
 
   function record(event) {

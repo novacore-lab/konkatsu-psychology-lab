@@ -1,4 +1,4 @@
-{% comment %}A8通常広告用テキスト原稿。2026-09-23取得。原稿内の文言・URL・計測画像を変更しない。装飾・計測属性は外側の要素に置く。{% endcomment %}
+{% comment %}A8通常広告用テキスト原稿。2026-09-23取得。文言・素材ID・計測画像を維持する。必要な掲載位置にはA8公式仕様の計測パラメータを付ける。{% endcomment %}
 {% case include.offer %}
 {% when 'bachelor-web' %}
 <div class="aff-cta" data-affiliate-service="bachelor-web" data-affiliate-program="s00000027012002" data-affiliate-placement="{{ include.placement | default: 'article' | escape }}">
@@ -26,9 +26,9 @@
 <div class="aff-cta" data-affiliate-service="bridalnet" data-affiliate-program="s00000002032001" data-affiliate-placement="{{ include.placement | default: 'article' | escape }}">
   <div class="aff-cta-head"><span class="aff-cta-pr">PR</span><p class="aff-cta-name">ブライダルネット</p></div>
   {% if include.description %}<p class="aff-cta-tagline">{{ include.description | escape }}</p>{% endif %}
-  {% include verified-banner.html offer=include.offer name=include.offer %}
+  {% include verified-banner.html offer=include.offer name=include.offer placement=include.placement %}
 <div class="a8-creative">
-<A href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6P4PEQ+FOG+62MDE" rel="nofollow">ブライダルネット</A> 
+<A href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6P4PEQ+FOG+62MDE{% if include.placement == 'plan-guide' %}&amp;id1=web&amp;id2=article&amp;id3=bridalnetplan&amp;id4=text{% endif %}" rel="nofollow">ブライダルネット</A>
 
 <img border="0" width="1" height="1" src="https://www13.a8.net/0.gif?a8mat=4BA7XB+6P4PEQ+FOG+62MDE" alt="">
   </div>

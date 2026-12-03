@@ -63,6 +63,8 @@ faq:
 相談所も候補に入れたいなら、まず半年分の費用を見て、資料だけ取り寄せるか、無料相談で活動の流れを聞くか決めてみましょう。[結婚相談所の半年分の料金と無料相談を比較する]({{ p_consultation.url | relative_url }}#consultation-options)
 {% endif %}
 
+自分で検索して相手を探す方法が合いそうなら、[ブライダルネットの無料範囲とWeb・アプリの料金を見る（PRを含む）]({{ '/bridalnet-plan-guide/' | relative_url }}?entry=appcompare#bridalnet-fees)。
+
 [店舗へ通わずに活動できる2社の料金とサポートを見る](#online-support)
 
 {% include affiliate-cta-mini.html name="ベルロード縁結びサポート" url="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.10710.15311&dna=174421" button="公式サイトで詳細を見る →" %}
