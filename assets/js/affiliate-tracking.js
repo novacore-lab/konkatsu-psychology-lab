@@ -69,8 +69,14 @@
   }
 
   function labelFioreEntry(entry, start) {
-    if (!start && (entry === 'article' || entry === 'compare')) return;
     var current = new URL(window.location.href);
+    var entries = current.searchParams.getAll('entry');
+    if (!document.referrer && pageName(current.href) === 'compare' &&
+        (current.hash === '#fiore-materials' || current.hash === '#fiore-consultation') &&
+        entries.length === 1 && entries[0] === '35plus') {
+      entry = '35plus';
+    }
+    if (!start && (entry === 'article' || entry === 'compare')) return;
     var routes = current.searchParams.getAll('route');
     if (start === 'quiz' && pageName(current.href) === 'compare' &&
         current.hash === '#fiore-consultation' && routes.length === 1 && routes[0] === 'zoom') {

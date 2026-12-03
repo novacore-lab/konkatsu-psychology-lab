@@ -26,8 +26,8 @@ faq:
 {% if consultation_guide %}
 ### 先に料金を読みたい方と、担当者に質問したい方へ
 
-- **資料を自分のペースで読みたい方。** [フィオーレのWEBパンフレット・郵送資料の請求手順（PR）]({{ consultation_guide.url | relative_url }}#fiore-materials)で、届き方と入力項目を確認できます。
-- **自分の条件なら、活動費がいくらかかるか聞きたい方。** [フィオーレの来店・オンライン無料相談の手順（PR）]({{ consultation_guide.url | relative_url }}#fiore-consultation)から、希望する方法を選べます。初期費用・月会費・成婚料をまとめて聞いておくと、他社とも比べやすくなります。
+- **資料を自分のペースで読みたい方。** [フィオーレのWEBパンフレット・郵送資料の請求手順（PR）]({{ consultation_guide.url | relative_url }}?entry=35plus#fiore-materials)で、届き方と入力項目を確認できます。
+- **自分の条件なら、活動費がいくらかかるか聞きたい方。** [フィオーレの来店・オンライン無料相談の手順（PR）]({{ consultation_guide.url | relative_url }}?entry=35plus#fiore-consultation)から、希望する方法を選べます。初期費用・月会費・成婚料をまとめて聞いておくと、他社とも比べやすくなります。
 
 フィオーレの紹介は、対象地域と入会資格に合う64歳以下の新規利用者向けです。希望する店舗の案内をご確認ください。
 {% endif %}
