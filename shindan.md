@@ -351,9 +351,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var useAreaGuide = hasConsultationResult && state.answers.some(function (answer) {
       return answer.showConsultationByArea;
     });
-    var showBookingGuide = hasConsultationResult && !useAreaGuide && state.answers.some(function (answer) {
+    var wantsBookingGuide = hasConsultationResult && state.answers.some(function (answer) {
       return answer.showBookingGuide;
     });
+    var showBookingGuide = wantsBookingGuide && !useAreaGuide;
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
@@ -368,6 +369,9 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     } else if (useAreaGuide) {
       actionHref = LINKS.dai40 + "#consultation-by-area";
       actionText = "地域別の資料請求・相談先を見る →";
+      if (wantsBookingGuide) {
+        readingLink += '<p class="shindan-shortcut">40〜64歳で、担当者にまず話を聞きたい方は、<a id="shindan-area-booking-guide" href="' + LINKS.hikaku + '#fiore-consultation">フィオーレの無料相談の手順を見る（PR）</a>。</p>';
+      }
     } else if (showBookingGuide) {
       actionHref = LINKS.hikaku + "#fiore-consultation";
       actionText = "フィオーレの無料相談の手順を見る（PR） →";
@@ -432,6 +436,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (consultation) consultation.addEventListener("click", function () {
       track("shindan_consultation_click");
       if (showBookingGuide) track("shindan_booking_guide_click");
+    });
+    var areaBooking = document.getElementById("shindan-area-booking-guide");
+    if (areaBooking) areaBooking.addEventListener("click", function () {
+      track("shindan_area_booking_guide_click");
     });
     var planGuide = document.getElementById("shindan-plan-guide");
     if (planGuide) planGuide.addEventListener("click", function () {
