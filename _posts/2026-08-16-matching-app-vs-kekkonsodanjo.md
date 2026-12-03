@@ -65,6 +65,8 @@ faq:
 
 自分で検索して相手を探す方法が合いそうなら、[ブライダルネットの無料範囲とWeb・アプリの料金を見る（PRを含む）]({{ '/bridalnet-plan-guide/' | relative_url }}?entry=appcompare#bridalnet-fees)。
 
+メッセージを続けるより先に会って話したい方は、[コンコイの合コン・おみコンの参加費を確認する（PRを含む）]({{ '/マッチングアプリ/concoi-hyouban/' | relative_url }}#concoi-fees)。
+
 [オンライン婚活2社の3か月・6か月料金を比べる](#online-support)
 
 {% include affiliate-cta-mini.html name="ベルロード縁結びサポート" url="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.10710.15311&dna=174421" button="公式サイトで詳細を見る →" %}

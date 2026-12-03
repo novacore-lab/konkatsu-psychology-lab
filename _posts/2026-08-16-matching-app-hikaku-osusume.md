@@ -84,6 +84,8 @@ faq:
 
 {% include a8-verified-cta.html offer="bachelor-web" placement="app-comparison" description="やり取りや日程調整の手順を減らしたい20〜40代の方へ。WEB版の利用条件を確認できます。" %}
 
+自分で相手を探しつつ、会食の日程を決めやすいサービスを選びたい方は、[コンコイの合コン・おみコンの参加費を確認する（PRを含む）]({{ '/マッチングアプリ/concoi-hyouban/' | relative_url }}#concoi-fees)。
+
 ## よくある質問
 
 **Q1. 結局、どのアプリが一番おすすめですか？**
