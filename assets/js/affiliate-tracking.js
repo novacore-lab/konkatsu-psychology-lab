@@ -86,6 +86,11 @@
       'https://px.a8.net/svt/ejp?a8mat=4BA7XB+6QX082+3GU6+61Z81': 'akanekaibanner'
     };
     if (entry === 'forties') entry = 'article';
+    var current = new URL(window.location.href);
+    if (start === 'quiz' && (entry === 'quiz' || !document.referrer) &&
+        pageName(current.href) === 'forties' && current.hash === '#akanekai-request-flow') {
+      entry = 'quizdocs';
+    }
     document.querySelectorAll('[data-affiliate-service="akanekai"][data-affiliate-placement="40plus-area"] a[href]').forEach(function (link) {
       var original = link.getAttribute('href');
       if (!Object.prototype.hasOwnProperty.call(trackingMaterial, original)) return;

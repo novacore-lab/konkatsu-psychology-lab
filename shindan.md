@@ -167,6 +167,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     compare: "{{ p_compare.url | relative_url }}",
     online: "{{ p_compare.url | relative_url }}?entry=quiz#online-support",
     dai40: "{{ p_40dai.url | relative_url }}?entry=quiz#consultation-by-area",
+    materials: "{{ p_40dai.url | relative_url }}?entry=quiz#akanekai-request-flow",
     shinri: "{{ p_shinri.url | relative_url }}"
   };
 
@@ -215,7 +216,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
         { label: "プロに二人三脚で伴走してほしい", scores: { partner: 3 }, showBookingGuide: true },
         { label: "自分のペースで気軽に探したい", scores: { marrish: 2 } },
         { label: "直接会えるリアルな出会いがいい", scores: { otona: 3 } },
-        { label: "まず情報収集・比較から始めたい", scores: { hikaku: 3 } },
+        { label: "まず情報収集・比較から始めたい", scores: { hikaku: 3 }, showMaterialsGuide: true },
         { label: "店舗へ通わず、必要なときに相談したい", scores: { hikaku: 2 }, showOnlineGuide: true }
       ]
     }
@@ -359,6 +360,9 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       return answer.showBookingGuide;
     });
     var showBookingGuide = wantsBookingGuide && !useAreaGuide;
+    var useMaterialsGuide = useAreaGuide && !useOnlineGuide && state.answers.some(function (answer) {
+      return answer.showMaterialsGuide;
+    });
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
@@ -372,8 +376,14 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">結婚相談所の料金・無料相談の候補も見る</a></p>';
       }
     } else if (useAreaGuide) {
-      actionHref = LINKS.dai40;
-      actionText = "地域別の資料請求・相談先を見る →";
+      if (useMaterialsGuide) {
+        actionHref = LINKS.materials;
+        actionText = "茜会の資料請求の対象と手順を見る（PR） →";
+        readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">ほかの相談先を地域別に見る</a></p>';
+      } else {
+        actionHref = LINKS.dai40;
+        actionText = "地域別の資料請求・相談先を見る →";
+      }
       readingLink += '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' + LINKS.localBooking + '">シーネットの無料相談の手順を見る（PR）</a>。</p>';
       if (wantsBookingGuide) {
         readingLink += '<p class="shindan-shortcut">40〜64歳で、担当者にまず話を聞きたい方は、<a id="shindan-area-booking-guide" href="' + LINKS.booking + '">フィオーレの無料相談の手順を見る（PR）</a>。</p>';
@@ -395,7 +405,8 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.pricing + '">20代の料金と割引条件を確認する（PRを含む）</a></p>';
     }
-    var consultationId = useOnlineGuide ? ' id="shindan-online-guide"' :
+    var consultationId = useMaterialsGuide ? ' id="shindan-materials-guide"' :
+      useOnlineGuide ? ' id="shindan-online-guide"' :
       hasConsultationResult ? ' id="shindan-consultation"' : '';
 
     var html =
@@ -445,6 +456,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (consultation) consultation.addEventListener("click", function () {
       track("shindan_consultation_click");
       if (showBookingGuide) track("shindan_booking_guide_click");
+    });
+    var materialsGuide = document.getElementById("shindan-materials-guide");
+    if (materialsGuide) materialsGuide.addEventListener("click", function () {
+      track("shindan_materials_guide_click");
     });
     var areaBooking = document.getElementById("shindan-area-booking-guide");
     if (areaBooking) areaBooking.addEventListener("click", function () {
