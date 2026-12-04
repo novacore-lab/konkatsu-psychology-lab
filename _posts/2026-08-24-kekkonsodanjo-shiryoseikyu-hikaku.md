@@ -18,16 +18,22 @@ faq:
 
 気になる結婚相談所を見つけたら、初期費用・月会費・成婚料と、活動中にどこまで相談できるかを比べましょう。最初に相談しやすい方法と地域から候補を選べます。
 
-<h2 id="consultation-options">無料相談を受けるか、先に資料を読むか選ぶ</h2>
+<h2 id="consultation-options">無料相談・資料請求・費用から選ぶ</h2>
 
 {% assign p_40dai = site.posts | where_exp: "post", "post.path contains '40dai-konkatsu-kekkonsodanjo'" | first %}
 
-<ul class="consultation-actions" role="list" aria-labelledby="consultation-options">
-  <li><a href="#fiore-consultation"><strong>無料相談で話を聞く</strong><span>フィオーレの来店・Zoom相談</span></a></li>
-  <li><a href="#fiore-materials"><strong>先に資料を読む</strong><span>フィオーレのWEBパンフレット・郵送</span></a></li>
+<h3 id="consultation-by-eligibility">年齢と地域から無料相談を選ぶ</h3>
+<ul class="consultation-actions" role="list" aria-labelledby="consultation-by-eligibility">
+  <li><a href="#fiore-consultation"><strong>20〜64歳で初めての方</strong><span>フィオーレの来店・Zoom相談の紹介条件</span></a></li>
+  <li><a href="{{ p_40dai.url | relative_url }}?entry=compare#akanekai-senior-consultation"><strong>65歳以上で相談したい方</strong><span>茜会の来店・オンライン相談</span></a></li>
+  <li><a href="#cnet-consultation"><strong>川崎・武蔵小杉・横浜周辺の方</strong><span>シーネットの来店・Zoom相談。入会は20歳以上</span></a></li>
+</ul>
+
+<h3 id="consultation-research">先に料金や資料を確認したい方</h3>
+<ul class="consultation-actions" role="list" aria-labelledby="consultation-research">
+  <li><a href="#fiore-materials"><strong>フィオーレの資料請求を調べる</strong><span>20〜64歳の初めての方。WEBパンフレット・郵送</span></a></li>
   <li><a href="#six-month-costs"><strong>活動費を比べる</strong><span>3か月・6か月・12か月で試算</span></a></li>
   <li><a href="#fiore-twenties"><strong>20代の初期費用を見る</strong><span>フィオーレの割引条件</span></a></li>
-  <li><a href="#cnet-consultation"><strong>川崎・横浜周辺で相談する</strong><span>シーネットの来店・Zoom相談</span></a></li>
   <li><a href="{{ p_40dai.url | relative_url }}?entry=compare#akanekai-request-flow"><strong>40代以降の資料請求を調べる</strong><span>茜会の地域・年齢条件</span></a></li>
 </ul>
 
