@@ -5,6 +5,11 @@ permalink: /shindan/
 body_class: page-shindan
 main_class: shindan-main
 description: "5つの質問で、今の希望に合う婚活の始め方を整理します。結果からマッチングアプリ・結婚相談所・婚活パーティーの特徴や費用を比較できます。無料・登録不要です。"
+image:
+  path: /assets/img/shindan-share.jpg
+  width: 1200
+  height: 630
+  alt: "婚活心理ラボの婚活タイプ診断。無料・5問・登録不要。"
 ---
 
 {% assign p_partner = site.posts | where_exp: "post", "post.path contains 'partner-agent-kuchikomi-hyouban'" | first %}
@@ -633,7 +638,8 @@ description: "5つの質問で、今の希望に合う婚活の始め方を整�
     });
     document.getElementById("shindan-share").addEventListener("click", function () {
       var text = "私の婚活タイプは「" + primary.title + "」でした🧠\n行動心理学でわかる婚活タイプ診断はこちら→";
-      var url = window.location.href;
+      var canonical = document.querySelector('link[rel="canonical"]');
+      var url = canonical ? canonical.href : window.location.origin + window.location.pathname;
       var shareUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
       window.open(shareUrl, "_blank", "noopener");
     });
