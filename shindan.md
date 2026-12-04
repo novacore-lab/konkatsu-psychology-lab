@@ -359,14 +359,14 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var hasConsultationResult = prefersConsultation || primary.link === "consultation";
     var bookingAgeGroup = state.answers[3].bookingAgeGroup;
     var useOnlineGuide = state.answers.some(function (answer) { return answer.showOnlineGuide; });
-    var useAreaGuide = hasConsultationResult && state.answers.some(function (answer) {
-      return answer.showConsultationByArea;
-    });
-    var asksToTalk = state.answers.some(function (answer) {
+    var wantsBookingGuide = state.answers.some(function (answer) {
       return answer.showBookingGuide;
     });
-    var wantsBookingGuide = hasConsultationResult && asksToTalk;
-    var useSeniorConsultation = bookingAgeGroup === "65plus" && (useOnlineGuide || asksToTalk);
+    var showConsultationOptions = hasConsultationResult || wantsBookingGuide;
+    var useAreaGuide = showConsultationOptions && state.answers.some(function (answer) {
+      return answer.showConsultationByArea;
+    });
+    var useSeniorConsultation = bookingAgeGroup === "65plus" && (useOnlineGuide || wantsBookingGuide);
     var useFioreOnline = bookingAgeGroup === "60to64" && useOnlineGuide;
     var useAreaBooking = useAreaGuide && wantsBookingGuide && !useSeniorConsultation;
     var showBookingGuide = wantsBookingGuide && !useAreaGuide;
@@ -379,6 +379,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var usePartyGuide = state.answers[4].showPartyGuide;
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
+    var recommendation = primary.reco;
     var readingLink = "";
     var localBookingLink = '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' + LINKS.localBooking + '">シーネットの無料相談の手順を見る（PR）</a>。</p>';
     if (useSeniorConsultation) {
@@ -402,6 +403,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     } else if (usePartyGuide) {
       actionHref = LINKS.otona;
       actionText = "対面の婚活パーティーの選び方を見る（PRを含む） →";
+      recommendation = "対面で話せる婚活イベント";
       readingLink += '<p class="shindan-shortcut">直接会いたいという回答に合わせています。対象年齢・会場・参加費を見て、参加できる開催回を探せます。</p>';
       if (state.answers[2].prefersFreeTrial) {
         readingLink += '<p class="shindan-shortcut">無料表示の回も、申込み前にキャンセル条件をご確認ください。</p>';
@@ -429,6 +431,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     } else if (showBookingGuide) {
       actionHref = LINKS.booking;
       actionText = "フィオーレの無料相談の手順を見る（PR） →";
+      if (!hasConsultationResult) recommendation = "担当者と話してから選べる無料相談";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">先に相談所の料金・サポートを比べる</a></p>';
     } else if (useFioreMaterials) {
       actionHref = LINKS.fioreMaterials;
@@ -442,13 +445,13 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       actionText = "ブライダルネットで無料でできることを見る（PR） →";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.marrish + '">マリッシュの使い方・会員層も確認する</a></p>';
     }
-    if (prefersConsultation && !bookingAgeGroup && !usePartyGuide) {
+    if ((prefersConsultation || showBookingGuide && !hasConsultationResult) && !bookingAgeGroup && !usePartyGuide) {
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
     }
     if (primaryKey === "partner" && !bookingAgeGroup && !usePartyGuide) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-partner-eq" href="' + LINKS.partnerEq + '">無料婚活EQ診断の対象条件と申込手順を見る（PRを含む）</a>。外部の診断で、結果の送付先を入力します。</p>';
     }
-    if (!usePartyGuide && hasConsultationResult && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
+    if (!usePartyGuide && showConsultationOptions && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-plan-guide" href="' + LINKS.pricing + '">20代の料金と割引条件を確認する（PRを含む）</a></p>';
     }
     var consultationId = usePartyGuide ? ' id="shindan-party-guide"' :
@@ -459,7 +462,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       useFioreMaterials ? ' id="shindan-fiore-materials"' :
       useOnlineGuide ? ' id="shindan-online-guide"' :
       useAreaBooking ? ' id="shindan-area-booking-guide"' :
-      hasConsultationResult ? ' id="shindan-consultation"' : '';
+      showConsultationOptions ? ' id="shindan-consultation"' : '';
 
     var html =
       '<div class="shindan-result">' +
@@ -469,7 +472,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 
       '<div class="shindan-reco is-primary">' +
       '<p class="shindan-reco-label">おすすめの傾向 ①</p>' +
-      '<p class="shindan-reco-title">' + (usePartyGuide ? "対面で話せる婚活イベント" : primary.reco) + '</p>' +
+      '<p class="shindan-reco-title">' + recommendation + '</p>' +
       '<p class="shindan-reco-desc">心理学キーワード：' + primary.principle + '</p>' +
       '<a class="shindan-reco-btn"' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>' +
       readingLink +
