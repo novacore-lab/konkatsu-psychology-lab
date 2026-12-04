@@ -384,8 +384,8 @@ image:
     var tracking = online ? "quizonline" : "quizdirect";
     var title = online ? "フィオーレの無料Zoom相談の案内を見る（PR）" : "フィオーレの無料相談の案内を見る（PR）";
     var qualification = online
-      ? "この紹介は20〜64歳の初めての方向けです。公式サイトの「来店予約」から「オンライン相談」を選びます。"
-      : "この紹介は20〜64歳の初めての方向けです。来店またはZoomを選べます。";
+      ? "この紹介は20〜64歳で初めての方向けです。ボタンからフィオーレ公式サイトを開き、「来店予約」で「オンライン相談」を選びます。"
+      : "この紹介は20〜64歳で初めての方向けです。ボタンからフィオーレ公式サイトを開き、「来店予約」で来店かZoomを選びます。";
     var schedule = document.getElementById("shindan-fiore-schedule");
     var notice = schedule && schedule.content.querySelector("[data-show-before]");
     var currentNotice = notice && Date.now() < Date.parse(notice.getAttribute("data-show-before"))
@@ -432,6 +432,7 @@ image:
     var actionText = primary.action || "詳しく見る →";
     var recommendation = primary.reco;
     var readingLink = "";
+    var fioreGuideText = "予約前にフィオーレの対象条件と流れを読む（PRを含む）";
     var localBookingLink = '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' +
       (useOnlineGuide ? LINKS.localOnlineBooking : LINKS.localBooking) + '">' +
       (useOnlineGuide ? 'シーネットのZoom相談の希望日時を準備する（PR）' : 'シーネットの無料相談の手順を見る（PR）') +
@@ -444,14 +445,14 @@ image:
       readingLink += localBookingLink;
     } else if (useFioreOnline) {
       actionHref = LINKS.onlineBooking.replace("&", "&amp;");
-      actionText = "フィオーレの無料Zoom相談の手順を見る（PR） →";
+      actionText = fioreGuideText;
       recommendation = "自宅から担当者と話せる無料Zoom相談";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">地域別に来店や資料請求の案内も見る</a></p>';
     } else if (useOnlineGuide) {
       actionHref = LINKS.online;
       actionText = "オンライン婚活の料金・相談方法を比べる（PRを含む） →";
       recommendation = "店舗へ通わず利用できる婚活サービス";
-      readingLink += '<p class="shindan-shortcut">まず担当者と話してみたい方は、<a id="shindan-online-booking" href="' + LINKS.onlineBooking.replace("&", "&amp;") + '">フィオーレの無料Zoom相談の手順を見る（PR）</a>。</p>';
+      readingLink += '<p class="shindan-shortcut"><a id="shindan-online-booking" href="' + LINKS.onlineBooking.replace("&", "&amp;") + '">' + fioreGuideText + '</a></p>';
       if (useAreaGuide) {
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">地域別の資料請求・相談先も見る</a></p>';
       } else if (hasConsultationResult) {
@@ -479,7 +480,7 @@ image:
         }
       } else if (useAreaBooking) {
         actionHref = LINKS.booking;
-        actionText = "フィオーレの来店・Zoom相談の手順を見る（PR） →";
+        actionText = fioreGuideText;
         recommendation = "来店かZoomを選べる無料相談";
         readingLink += '<p class="shindan-shortcut"><a id="shindan-consultation" href="' + LINKS.dai40 + '">地域別の資料請求・相談先を見る</a></p>';
       } else {
@@ -490,7 +491,7 @@ image:
       readingLink += localBookingLink;
     } else if (showBookingGuide) {
       actionHref = LINKS.booking;
-      actionText = "フィオーレの無料相談の手順を見る（PR） →";
+      actionText = fioreGuideText;
       recommendation = "来店かZoomを選べる無料相談";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">先に相談所の料金・サポートを比べる</a></p>';
     } else if (useFioreMaterials) {
@@ -530,9 +531,7 @@ image:
     var guideLink = '<a' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>';
     var nextStep = '<a class="shindan-reco-btn"' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>';
     if (canOpenFioreDirectly) {
-      nextStep = fioreBookingLink(useFioreOnline, true) + '<p class="shindan-shortcut">' +
-        (useFioreOnline ? '希望日時を送信後、フィオーレから確認の連絡があります。' : '公式ページで「来店予約」を開き、希望日時を選びます。') +
-        guideLink + '</p>';
+      nextStep = fioreBookingLink(useFioreOnline, true) + '<p class="shindan-shortcut">' + guideLink + '</p>';
     } else if (useOnlineGuide && !useSeniorConsultation) {
       nextStep += fioreBookingLink(true, false);
     }
