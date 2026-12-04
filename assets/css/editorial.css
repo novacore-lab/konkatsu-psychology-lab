@@ -194,8 +194,10 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
 .cnet-note-mode legend { font-weight: 700; }
 .cnet-note-choice { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 4px 12px; cursor: pointer; }
 #cnet-note-text { display: block; margin-block: 4px 10px; resize: vertical; }
+.cnet-note-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+.cnet-note-next { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 12px; border: 1px solid #9eb5bf; border-radius: 6px; background: #fff; font-weight: 700; }
 #cnet-note-copy { min-height: 44px; padding: 7px 13px; border: 1px solid #235e77; border-radius: 6px; background: #235e77; color: #fff; font: inherit; cursor: pointer; }
-.cnet-booking-note :is(summary, input, textarea, button):focus-visible { outline: 2px solid #235e77; outline-offset: 3px; }
+.cnet-booking-note :is(summary, input, textarea, button, a):focus-visible, #cnet-booking-routes:focus-visible { outline: 2px solid #235e77; outline-offset: 3px; }
 @media (max-width: 520px) {
   .marriage-cost-comparison th, .marriage-cost-comparison td { padding: 8px 5px; font-size: 13px; }
 }

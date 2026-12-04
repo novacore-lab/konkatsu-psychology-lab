@@ -139,14 +139,17 @@ faq:
   <div id="cnet-note-result" hidden>
     <label for="cnet-note-text">予約フォームに貼る文面</label>
     <textarea id="cnet-note-text" rows="6" readonly></textarea>
-    <button type="button" id="cnet-note-copy">文面をコピー</button>
-    <p><a href="#cnet-booking-routes">予約先を選び</a>、公式サイトの「ご来店予約」にある「ご予約希望日時」に貼り付けます。</p>
+    <div class="cnet-note-actions">
+      <button type="button" id="cnet-note-copy">文面をコピー</button>
+      <a class="cnet-note-next" href="#cnet-booking-routes">予約先へ進む</a>
+    </div>
+    <p>コピーした文面は、シーネットの「ご予約希望日時」に貼り付けます。</p>
   </div>
   <p id="cnet-note-status" role="status"></p>
 </details>
 <script defer src="{{ '/assets/js/cnet-booking-note.js' | relative_url }}?v=20261205-zoom-choice"></script>
 
-<h4 id="cnet-booking-routes">シーネットの予約先</h4>
+<h4 id="cnet-booking-routes" tabindex="-1">シーネットの予約先</h4>
 
 <p><a href="https://1122.yokohama/contact-form/" data-official-consultation="cnet">公式の予約フォームを開く</a> · <a href="https://1122.yokohama/services/pricelist/">公式サイトの特典の条件</a></p>
 
