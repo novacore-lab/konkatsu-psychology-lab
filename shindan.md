@@ -186,6 +186,7 @@ description: "5つの質問で、今の希望に合う婚活の始め方を整�
     booking: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-consultation",
     onlineBooking: "{{ p_hikaku.url | relative_url }}?entry=quiz&route=zoom#fiore-consultation",
     localBooking: "{{ p_hikaku.url | relative_url }}?entry=quiz#cnet-consultation",
+    localOnlineBooking: "{{ p_hikaku.url | relative_url }}?entry=quiz#cnet-zoom-request",
     pricing: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-twenties",
     fioreMaterials: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-materials",
     compare: "{{ p_compare.url | relative_url }}",
@@ -426,7 +427,10 @@ description: "5つの質問で、今の希望に合う婚活の始め方を整�
     var actionText = primary.action || "詳しく見る →";
     var recommendation = primary.reco;
     var readingLink = "";
-    var localBookingLink = '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' + LINKS.localBooking + '">シーネットの無料相談の手順を見る（PR）</a>。</p>';
+    var localBookingLink = '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' +
+      (useOnlineGuide ? LINKS.localOnlineBooking : LINKS.localBooking) + '">' +
+      (useOnlineGuide ? 'シーネットのZoom相談の希望日時を準備する（PR）' : 'シーネットの無料相談の手順を見る（PR）') +
+      '</a>。</p>';
     if (useSeniorConsultation) {
       actionHref = LINKS.seniorConsultation;
       actionText = "茜会の来店・オンライン相談の手順を見る →";
@@ -608,6 +612,7 @@ description: "5つの質問で、今の希望に合う婚活の始め方を整�
     var localBooking = document.getElementById("shindan-local-booking");
     if (localBooking) localBooking.addEventListener("click", function () {
       track("shindan_local_booking_click");
+      if (useOnlineGuide) track("shindan_local_zoom_guide_click");
     });
     document.getElementById("shindan-review").addEventListener("click", function () {
       state.step = QUESTIONS.length - 1;

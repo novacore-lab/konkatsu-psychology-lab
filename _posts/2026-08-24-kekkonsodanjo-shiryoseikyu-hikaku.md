@@ -111,29 +111,34 @@ faq:
 
 シーネット結婚相談所の来店先は横浜市鶴見区矢向です。来店のほか、Zoomでの無料相談も案内しています。どちらも、できれば別々の日から希望日時を3つ用意します。
 
-<p id="cnet-zoom-request">Zoomを希望する場合も、同じ予約フォームを使います。希望日時の欄に候補と「Zoomでの無料相談を希望します」と書き添えてください。Zoomで相談するときは、顔を映して話します。 <a href="https://1122.yokohama/event/">シーネット公式の来店・Zoom相談の案内</a></p>
-
 1. 来店予約フォームに希望日時、氏名、メールアドレス、電話番号、件名を入力します。希望日時の欄には「つぎの日時を希望します」など、ひらがなを含む一文を添えてください。日付や数字だけだと迷惑メールに振り分けられる場合があります。2か所の確認欄を読んでから送信します。
 2. 自動返信を確認し、別に届く日程調整のメールに返信します。Zoomを希望した場合は、参加方法も確認してください。
 3. 相談所から日時の確定メールが届いたら予約完了です。 [シーネットの公式予約手順](https://1122.yokohama/contact-form/)
 
+<p id="cnet-zoom-request">Zoomを希望する場合も、同じ予約フォームを使います。希望日時の欄に候補と「Zoomでの無料相談を希望します」と書き添えてください。Zoomで相談するときは、顔を映して話します。 <a href="https://1122.yokohama/event/">シーネット公式の来店・Zoom相談の案内</a></p>
+
 <details class="cnet-booking-note" id="cnet-booking-note" hidden>
   <summary>希望日時の文面を作る</summary>
-  <p id="cnet-note-help">候補を日本時間で3つ入れます。できれば日にちを分けてください。できた文を、予約フォームの「ご予約希望日時」に貼り付けられます。</p>
+  <fieldset class="cnet-note-mode">
+    <legend>相談方法</legend>
+    <label class="cnet-note-choice"><input type="radio" name="cnet-note-mode" value="visit" checked> 来店</label>
+    <label class="cnet-note-choice"><input type="radio" name="cnet-note-mode" value="zoom" id="cnet-note-zoom"> Zoom</label>
+  </fieldset>
+  <p id="cnet-note-help">日本時間で希望日時を3つ入力します。できれば日にちを分けてください。</p>
   <div class="cnet-note-fields" aria-describedby="cnet-note-help">
     <label>第1希望<input type="datetime-local" data-cnet-time required></label>
     <label>第2希望<input type="datetime-local" data-cnet-time required></label>
     <label>第3希望<input type="datetime-local" data-cnet-time required></label>
   </div>
-  <label class="cnet-note-choice"><input type="checkbox" id="cnet-note-zoom"> Zoomで相談する</label>
   <div id="cnet-note-result" hidden>
     <label for="cnet-note-text">予約フォームに貼る文面</label>
     <textarea id="cnet-note-text" rows="6" readonly></textarea>
     <button type="button" id="cnet-note-copy">文面をコピー</button>
+    <p>下の案内から公式サイトの「ご来店予約」を開き、「ご予約希望日時」に貼り付けます。</p>
   </div>
   <p id="cnet-note-status" role="status"></p>
 </details>
-<script defer src="{{ '/assets/js/cnet-booking-note.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/cnet-booking-note.js' | relative_url }}?v=20261205-zoom-choice"></script>
 
 公式サイトから直接無料相談を申し込むと、入会月の月額支払額が無料になる特典があります。下のPRリンクなど、紹介サイト経由で申し込む場合はこの特典の対象外です。入会金ありコースでは8,000円、入会金分割払いコースでは15,000円に相当します。 [シーネット結婚相談所の公式料金表](https://1122.yokohama/services/pricelist/)
 

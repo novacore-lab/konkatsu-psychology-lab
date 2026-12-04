@@ -52,6 +52,14 @@
       status.textContent = '文面を選択しました。端末のコピー操作でコピーしてください。';
     }
   });
-  updateNote();
+  function openZoomNote() {
+    if (location.hash !== '#cnet-zoom-request') return;
+    zoom.checked = true;
+    note.open = true;
+    updateNote();
+  }
+
   note.hidden = false;
+  window.addEventListener('hashchange', openZoomNote);
+  openZoomNote();
 })();
