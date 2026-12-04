@@ -142,7 +142,10 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
 .marriage-cost-comparison tbody th { background: #f3f7f8; }
 .marriage-cost-comparison th { white-space: normal; line-height: 1.5; overflow-wrap: anywhere; }
 .marriage-cost-comparison td { text-align: right; white-space: nowrap; }
-.cnet-booking-note { margin-block: 14px 18px; padding: 10px 14px; border: 1px solid #cadbe1; border-radius: 10px; background: #f6f9fa; }
+.cnet-booking-note, .fiore-booking-window { margin-block: 14px 18px; padding: 10px 14px; border: 1px solid #cadbe1; border-radius: 10px; background: #f6f9fa; }
+.fiore-booking-window h4 { margin: 0 0 4px; }
+.fiore-booking-window p { margin: 0; }
+.fiore-booking-window p + p { margin-top: 6px; }
 .cnet-booking-note[hidden], #cnet-note-result[hidden], #cnet-note-status:empty { display: none; }
 .cnet-booking-note summary { min-height: 44px; padding-block: 8px; cursor: pointer; font-weight: 700; }
 .cnet-booking-note p { margin-block: 8px; }
