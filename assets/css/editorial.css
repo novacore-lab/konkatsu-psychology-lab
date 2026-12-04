@@ -184,6 +184,9 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
 .cnet-booking-note[hidden], #cnet-note-result[hidden], #cnet-note-status:empty { display: none; }
 .cnet-booking-note summary { min-height: 44px; padding-block: 8px; cursor: pointer; font-weight: 700; }
 .cnet-booking-note p { margin-block: 8px; }
+.cnet-booking-intro h4 { margin: 0 0 4px; }
+.cnet-booking-intro p { margin-block: 6px; line-height: 1.65; }
+.cnet-booking-intro a { text-decoration: underline; text-underline-offset: .2em; }
 .cnet-note-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 9px; }
 .cnet-note-fields label, #cnet-note-result label { display: grid; gap: 4px; }
 .cnet-note-fields input, #cnet-note-text { width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px; border: 1px solid #9eb5bf; border-radius: 5px; background: #fff; font: inherit; color: inherit; }

@@ -74,7 +74,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
   /* ---- Floating shindan CTA (appears after scrolling, dismissible) ---- */
   var floating = document.getElementById('floating-shindan');
-  if (floating) {
+  var cameFromQuiz = new URLSearchParams(window.location.search).get('entry') === 'quiz';
+  if (floating && !cameFromQuiz) {
     var dismissed = false;
     try { dismissed = sessionStorage.getItem('shindanCtaClosed') === '1'; } catch (e) {}
     if (!dismissed) {
