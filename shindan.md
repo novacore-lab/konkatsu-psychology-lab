@@ -26,12 +26,12 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
   <div class="wrap shindan-hero-inner">
     <p class="hero-eyebrow">無料 ・ 約30秒</p>
     <h1>あなたに合う婚活サービス<span class="accent">診断</span></h1>
-    <p class="shindan-hero-lead">5つの質問に答えるだけで、行動心理学の視点からあなたの婚活スタイルの傾向と、相性が良いとされるサービスの方向性がわかります。</p>
+    <p class="shindan-hero-lead">5つの質問で、今の希望に合う婚活の始め方を整理します。</p>
   </div>
 </section>
 
 <div class="wrap shindan-wrap">
-  <div class="shindan-card" id="shindan-app" aria-live="polite">
+  <div class="shindan-card" id="shindan-app">
     <!-- JS が中身を描画します -->
     <noscript>
       <p>診断のご利用にはJavaScriptを有効にしてください。気になる方は、まず下記の記事から探すこともできます。</p>
@@ -65,7 +65,9 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
   box-shadow: var(--shadow-md);
   padding: 32px 26px;
   min-height: 320px;
+  scroll-margin-top: 8px;
 }
+.shindan-card h2:focus-visible { outline: 2px solid var(--navy-700); outline-offset: 4px; border-radius: 3px; }
 
 /* --- intro --- */
 .shindan-intro { text-align: center; }
@@ -93,7 +95,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 .shindan-question h2 { font-size: 17px; line-height: 1.6; margin: 0 0 20px; color: var(--color-text); }
 .shindan-options { display: grid; gap: 10px; }
 .shindan-option {
-  display: block; width: 100%; text-align: left;
+  display: block; width: 100%; min-height: 48px; text-align: left;
   background: var(--color-bg); border: 1.5px solid var(--color-border);
   border-radius: 12px; padding: 14px 16px; font-size: 13.5px; color: var(--color-text);
   cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
@@ -102,19 +104,17 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 .shindan-option:hover { border-color: var(--gold-400); background: var(--gold-tint); }
 .shindan-option.is-selected { border-color: var(--gold-500); background: var(--gold-tint); transform: scale(0.99); }
 .shindan-back-btn {
-  margin-top: 18px; background: none; border: none; color: var(--color-sub);
-  font-size: 12.5px; cursor: pointer; padding: 4px 0; font-family: inherit;
+  margin-top: 10px; background: none; border: none; min-height: 44px; color: var(--navy-700);
+  font-size: 13px; cursor: pointer; padding: 4px 0; font-family: inherit; text-decoration: underline; text-underline-offset: .2em;
 }
 .shindan-back-btn:hover { color: var(--navy-700); text-decoration: underline; }
 
 /* --- result --- */
-.shindan-result-badge {
-  display: inline-block; background: var(--navy-800); color: var(--gold-300);
-  font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em;
-  padding: 6px 14px; border-radius: 999px; margin-bottom: 14px;
-}
+.shindan-result-badge { font-size: 13px; font-weight: 700; color: var(--navy-700); margin: 0 0 4px; }
 .shindan-result h2 { font-size: 21px; margin: 0 0 12px; line-height: 1.5; }
-.shindan-result-desc { font-size: 13.5px; line-height: 1.9; color: var(--color-sub); margin: 0 0 26px; }
+.shindan-result-reason { margin: 0 0 14px; padding: 6px 14px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 12px; }
+.shindan-result-reason summary { min-height: 40px; align-content: center; cursor: pointer; color: var(--navy-700); font-weight: 700; font-size: 14px; }
+.shindan-result-desc { font-size: 14px; line-height: 1.75; color: var(--color-sub); margin: 0 0 12px; }
 
 .shindan-reco { border: 1.5px solid var(--color-border); border-radius: 14px; padding: 18px 18px 20px; margin-bottom: 14px; background: var(--color-bg); }
 .shindan-reco.is-primary { border-color: var(--gold-400); background: var(--gold-tint); box-shadow: var(--shadow-sm); }
@@ -123,16 +123,18 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 .shindan-reco-title { font-size: 15px; font-weight: 700; margin: 0 0 8px; color: var(--color-text); }
 .shindan-reco-desc { font-size: 12.5px; color: var(--color-sub); line-height: 1.8; margin: 0 0 14px; }
 .shindan-reco-btn {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 46px; gap: 6px; font-size: 14px; font-weight: 700;
   padding: 10px 20px; border-radius: 999px; background: var(--navy-800); color: #fdf8ec;
   transition: background 0.2s ease;
 }
 .shindan-reco-btn:hover { background: var(--navy-700); text-decoration: none; }
 .shindan-reco.is-primary .shindan-reco-btn { background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-900); }
+.shindan-reco .shindan-shortcut { margin: 10px 0 0; font-size: 13px; line-height: 1.65; }
+.shindan-reco .shindan-qualification { margin: 0 0 9px; }
 
 .shindan-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .shindan-share-btn, .shindan-retry-btn {
-  flex: 1; min-width: 140px; text-align: center; font-size: 12.5px; font-weight: 700;
+  flex: 1; min-width: 140px; min-height: 44px; text-align: center; font-size: 12.5px; font-weight: 700;
   padding: 11px 16px; border-radius: 999px; cursor: pointer; border: 1.5px solid var(--color-border);
   background: var(--color-surface); color: var(--color-text); font-family: inherit;
 }
@@ -141,8 +143,16 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 .shindan-disclaimer { margin-top: 22px; font-size: 10.5px; color: var(--color-sub); line-height: 1.8; border-top: 1px dashed var(--color-border); padding-top: 14px; }
 
 @media (max-width: 640px) {
-  .shindan-card { padding: 24px 18px; border-radius: 16px; }
-  .shindan-wrap { margin-top: -22px; }
+  .shindan-hero-inner { padding: 28px 14px 32px; }
+  .shindan-hero-inner h1 { margin-bottom: 9px; }
+  .shindan-wrap { width: 100%; margin-top: -14px; padding-inline: 10px; }
+  .shindan-card { padding: 20px 16px; border-radius: 16px; }
+  .shindan-reco { padding: 15px; }
+  .shindan-reco.is-primary .shindan-reco-btn { width: 100%; }
+  .shindan-start-btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shindan-start-btn, .shindan-option, .shindan-progress-bar { transition: none; }
 }
 </style>
 
@@ -260,7 +270,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       link: "consultation", reco: "料金やサポートを比べてから始められる結婚相談所", action: "料金・無料相談の候補を見る →" }
   };
 
-  var state = { step: -1, answers: [], totals: {} };
+  var state = { step: -1, answers: [], completed: false };
   var app = document.getElementById("shindan-app");
   if (!app) return;
 
@@ -268,17 +278,21 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (typeof window.gtag === "function") window.gtag("event", eventName);
   }
 
-  function render() {
-    if (state.step === -1) return renderIntro();
-    if (state.step < QUESTIONS.length) return renderQuestion(state.step);
-    return renderResult();
+  function render(moveFocus) {
+    if (state.step === -1) renderIntro();
+    else if (state.step < QUESTIONS.length) renderQuestion(state.step);
+    else renderResult();
+    if (moveFocus) {
+      document.getElementById("shindan-heading").focus({ preventScroll: true });
+      app.scrollIntoView({ block: "start", behavior: "instant" });
+    }
   }
 
   function renderIntro() {
     app.innerHTML =
       '<div class="shindan-intro">' +
-      '<h2>まずは5つの質問に答えてください</h2>' +
-      '<p>正解・不正解はありません。今の気持ちに近いものを直感で選んでください。所要時間は約30秒です。</p>' +
+      '<h2 id="shindan-heading" tabindex="-1">今の希望に近いものを選んでください</h2>' +
+      '<p>最後に、比較記事や無料相談など、回答に合った候補を表示します。</p>' +
       '<button type="button" class="shindan-start-btn" id="shindan-start">診断をはじめる →</button>' +
       '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">結婚相談所の料金・無料相談の候補を見る →</a></p>' +
       '<p class="shindan-note">※ 診断結果は心理学的な傾向の目安であり、婚活の成功を保証するものではありません。</p>' +
@@ -286,7 +300,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     document.getElementById("shindan-start").addEventListener("click", function () {
       state.step = 0;
       track("shindan_start");
-      render();
+      render(true);
     });
   }
 
@@ -296,13 +310,14 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var answered = false;
     var html =
       '<div class="shindan-progress">' +
-      '<div class="shindan-progress-track"><div class="shindan-progress-bar" style="width:' + pct + '%"></div></div>' +
-      '<div class="shindan-progress-label">' + (i + 1) + ' / ' + QUESTIONS.length + '</div>' +
+      '<div class="shindan-progress-track" aria-hidden="true"><div class="shindan-progress-bar" style="width:' + pct + '%"></div></div>' +
+      '<div class="shindan-progress-label">質問 ' + (i + 1) + ' / ' + QUESTIONS.length + '</div>' +
       '</div>' +
-      '<div class="shindan-question"><h2>' + q.text + '</h2>' +
+      '<div class="shindan-question"><h2 id="shindan-heading" tabindex="-1">' + q.text + '</h2>' +
       '<div class="shindan-options">';
     q.options.forEach(function (opt, idx) {
-      html += '<button type="button" class="shindan-option" data-idx="' + idx + '">' + opt.label + '</button>';
+      var selected = state.answers[i] === opt;
+      html += '<button type="button" class="shindan-option' + (selected ? ' is-selected' : '') + '" data-idx="' + idx + '" aria-pressed="' + selected + '">' + opt.label + '</button>';
     });
     html += '</div></div>';
     if (i > 0) html += '<button type="button" class="shindan-back-btn" id="shindan-back">← ひとつ前の質問に戻る</button>';
@@ -312,16 +327,14 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       btn.addEventListener("click", function () {
         if (answered) return;
         answered = true;
-        Array.prototype.forEach.call(app.querySelectorAll(".shindan-option"), function (b) { b.classList.remove("is-selected"); });
-        btn.classList.add("is-selected");
-        var opt = q.options[parseInt(btn.getAttribute("data-idx"), 10)];
-        state.answers[i] = opt;
-        Object.keys(opt.scores || {}).forEach(function (k) {
-          state.totals[k] = (state.totals[k] || 0) + opt.scores[k];
+        Array.prototype.forEach.call(app.querySelectorAll(".shindan-option"), function (candidate) {
+          candidate.classList.toggle("is-selected", candidate === btn);
+          candidate.setAttribute("aria-pressed", String(candidate === btn));
         });
+        state.answers[i] = q.options[Number(btn.getAttribute("data-idx"))];
         setTimeout(function () {
           state.step = i + 1;
-          render();
+          render(true);
         }, 260);
       });
     });
@@ -330,22 +343,21 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (backBtn) {
       backBtn.addEventListener("click", function () {
         if (answered) return;
-        // ロールバックしてから戻る
-        var prevAnswer = state.answers[i - 1];
-        if (prevAnswer) {
-          Object.keys(prevAnswer.scores || {}).forEach(function (k) {
-            state.totals[k] = (state.totals[k] || 0) - prevAnswer.scores[k];
-          });
-        }
         state.step = i - 1;
-        render();
+        render(true);
       });
     }
   }
 
   function topKeys() {
-    var keys = Object.keys(state.totals).filter(function (k) { return state.totals[k] > 0; });
-    keys.sort(function (a, b) { return state.totals[b] - state.totals[a]; });
+    var totals = {};
+    state.answers.forEach(function (answer) {
+      Object.keys(answer.scores).forEach(function (key) {
+        totals[key] = (totals[key] || 0) + answer.scores[key];
+      });
+    });
+    var keys = Object.keys(totals).filter(function (key) { return totals[key] > 0; });
+    keys.sort(function (a, b) { return totals[b] - totals[a]; });
     return keys;
   }
 
@@ -470,30 +482,31 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (canOpenFioreDirectly) {
       nextStep =
         '<div data-affiliate-service="fiore" data-affiliate-placement="quiz-direct">' +
-        '<p class="shindan-shortcut">この紹介は20〜64歳の方が対象です。フィオーレの公式ページで「来店予約」を開き、来店かZoomと希望日時を選びます。</p>' +
+        '<p class="shindan-shortcut shindan-qualification">対象は20〜64歳です。来店またはZoomを選べます。</p>' +
         '<a class="shindan-reco-btn" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=quizdirect&amp;id3=fiorequiz&amp;id4=fioretext" rel="sponsored nofollow">フィオーレの無料相談の案内を見る（PR）</a>' +
         '<img class="aff-cta-pixel" src="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE" width="1" height="1" alt="">' +
-        '</div><p class="shindan-shortcut">' + guideLink + '</p>';
+        '</div><p class="shindan-shortcut">公式ページで「来店予約」を開き、希望日時を選びます。' + guideLink + '</p>';
     }
 
     var html =
       '<div class="shindan-result">' +
       '<p class="shindan-result-badge">診断結果</p>' +
-      '<h2>' + primary.title + '</h2>' +
-      '<p class="shindan-result-desc">' + primary.desc + '</p>' +
+      '<h2 id="shindan-heading" tabindex="-1">' + primary.title + '</h2>' +
 
       '<div class="shindan-reco is-primary">' +
-      '<p class="shindan-reco-label">おすすめの傾向 ①</p>' +
+      '<p class="shindan-reco-label">次に確認すること</p>' +
       '<p class="shindan-reco-title">' + recommendation + '</p>' +
-      '<p class="shindan-reco-desc">心理学キーワード：' + primary.principle + '</p>' +
       nextStep +
       readingLink +
-      '</div>';
+      '</div>' +
+      '<details class="shindan-result-reason"><summary>この結果になった理由</summary>' +
+      '<p class="shindan-result-desc">' + primary.desc + '</p>' +
+      '<p class="shindan-reco-desc">心理学キーワード：' + primary.principle + '</p></details>';
 
     if (secondary && (!usePartyGuide || secondary.link !== "otona")) {
       html +=
         '<div class="shindan-reco">' +
-        '<p class="shindan-reco-label">おすすめの傾向 ②</p>' +
+        '<p class="shindan-reco-label">別の選択肢</p>' +
         '<p class="shindan-reco-title">' + secondary.reco + '</p>' +
         '<p class="shindan-reco-desc">心理学キーワード：' + secondary.principle + '</p>' +
         '<a class="shindan-reco-btn" href="' + LINKS[secondary.link] + '">' + (secondary.action || "詳しく見る →") + '</a>' +
@@ -510,6 +523,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 
     html +=
       '<div class="shindan-actions">' +
+      '<button type="button" class="shindan-retry-btn" id="shindan-review">回答を見直す</button>' +
       '<button type="button" class="shindan-share-btn" id="shindan-share">Xで結果をシェア</button>' +
       '<button type="button" class="shindan-retry-btn" id="shindan-retry">もう一度診断する</button>' +
       '</div>' +
@@ -518,7 +532,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 
     app.innerHTML = html;
     document.dispatchEvent(new Event('shindan_result_ready'));
-    track("shindan_complete");
+    if (!state.completed) {
+      state.completed = true;
+      track("shindan_complete");
+    }
 
     var consultation = document.getElementById("shindan-consultation");
     if (consultation) consultation.addEventListener("click", function () {
@@ -561,9 +578,13 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     if (localBooking) localBooking.addEventListener("click", function () {
       track("shindan_local_booking_click");
     });
+    document.getElementById("shindan-review").addEventListener("click", function () {
+      state.step = QUESTIONS.length - 1;
+      render(true);
+    });
     document.getElementById("shindan-retry").addEventListener("click", function () {
-      state = { step: -1, answers: [], totals: {} };
-      render();
+      state = { step: -1, answers: [], completed: false };
+      render(true);
     });
     document.getElementById("shindan-share").addEventListener("click", function () {
       var text = "私の婚活タイプは「" + primary.title + "」でした🧠\n行動心理学でわかる婚活タイプ診断はこちら→";
