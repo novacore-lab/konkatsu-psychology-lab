@@ -434,15 +434,18 @@ description: "5つの質問で、今の希望に合う婚活の始め方を整�
     if (useSeniorConsultation) {
       actionHref = LINKS.seniorConsultation;
       actionText = "茜会の来店・オンライン相談の手順を見る →";
+      recommendation = "65歳以上の方が来店・オンラインで相談できる窓口";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.materials + '">先に茜会の資料請求の対象と手順を見る（PR）</a></p>';
       readingLink += localBookingLink;
     } else if (useFioreOnline) {
       actionHref = LINKS.onlineBooking.replace("&", "&amp;");
       actionText = "フィオーレの無料Zoom相談の手順を見る（PR） →";
+      recommendation = "自宅から担当者と話せる無料Zoom相談";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">地域別に来店や資料請求の案内も見る</a></p>';
     } else if (useOnlineGuide) {
       actionHref = LINKS.online;
       actionText = "オンライン婚活の料金・相談方法を比べる（PRを含む） →";
+      recommendation = "店舗へ通わず利用できる婚活サービス";
       readingLink += '<p class="shindan-shortcut">まず担当者と話してみたい方は、<a id="shindan-online-booking" href="' + LINKS.onlineBooking.replace("&", "&amp;") + '">フィオーレの無料Zoom相談の手順を見る（PR）</a>。</p>';
       if (useAreaGuide) {
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">地域別の資料請求・相談先も見る</a></p>';
@@ -464,6 +467,7 @@ description: "5つの質問で、今の希望に合う婚活の始め方を整�
       if (useMaterialsGuide) {
         actionHref = LINKS.materials;
         actionText = "茜会の資料請求の対象と手順を見る（PR） →";
+        recommendation = "料金や活動の流れを相談所の資料で確認する";
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">ほかの相談先を地域別に見る</a></p>';
         if (bookingAgeGroup !== "65plus") {
           readingLink += '<p class="shindan-shortcut"><a id="shindan-fiore-materials" href="' + LINKS.fioreMaterials + '">茜会の対象地域・年齢に当てはまらない方は、フィオーレの資料条件を確認する（PR）</a></p>';
@@ -471,27 +475,32 @@ description: "5つの質問で、今の希望に合う婚活の始め方を整�
       } else if (useAreaBooking) {
         actionHref = LINKS.booking;
         actionText = "フィオーレの来店・Zoom相談の手順を見る（PR） →";
+        recommendation = "来店かZoomを選べる無料相談";
         readingLink += '<p class="shindan-shortcut"><a id="shindan-consultation" href="' + LINKS.dai40 + '">地域別の資料請求・相談先を見る</a></p>';
       } else {
         actionHref = LINKS.dai40;
         actionText = "地域別の資料請求・相談先を見る →";
+        recommendation = "希望する地域から選べる結婚相談所";
       }
       readingLink += localBookingLink;
     } else if (showBookingGuide) {
       actionHref = LINKS.booking;
       actionText = "フィオーレの無料相談の手順を見る（PR） →";
-      if (!hasConsultationResult) recommendation = "担当者と話してから選べる無料相談";
+      recommendation = "来店かZoomを選べる無料相談";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">先に相談所の料金・サポートを比べる</a></p>';
     } else if (useFioreMaterials) {
       actionHref = LINKS.fioreMaterials;
       actionText = "フィオーレの資料請求の手順を見る（PR） →";
+      recommendation = "料金や活動の流れを相談所の資料で確認する";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">先に相談所の料金・サポートを比べる</a></p>';
     } else if (hasConsultationResult) {
       actionHref = LINKS.consultation;
       actionText = "料金・無料相談の候補を見る →";
+      recommendation = "料金やサポートを比べられる結婚相談所";
     } else if (useFreeTrial) {
       actionHref = LINKS.bridalnetTrial;
       actionText = "ブライダルネットで無料でできることを見る（PR） →";
+      recommendation = "プロフィール検索を無料で試せる婚活サービス";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.marrish + '">マリッシュの使い方・会員層も確認する</a></p>';
     }
     if ((prefersConsultation || showBookingGuide && !hasConsultationResult) && !bookingAgeGroup && !usePartyGuide) {
