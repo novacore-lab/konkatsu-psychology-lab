@@ -1,6 +1,7 @@
 ---
 layout: default
 title: マッチングアプリ
+description: マッチングアプリの会員層や料金、結婚相談所との違いを比較。自分のペースで使えるサービスの選び方と、口コミの見方を紹介します。
 permalink: /category/matching-app/
 body_class: cat-matching-app
 ---

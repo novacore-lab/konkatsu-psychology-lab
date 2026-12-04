@@ -1,6 +1,7 @@
 ---
 layout: default
 title: 属性特化型婚活
+description: アニメ・ゲーム、ペット、お酒などの趣味や年代から、婚活サービスや対面イベントの選び方を調べられます。
 permalink: /category/zokusei-tokka/
 body_class: cat-zokusei-tokka
 ---

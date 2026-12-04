@@ -1,6 +1,7 @@
 ---
 layout: default
 title: 運営者情報
+description: 婚活心理ラボの運営者と、行動心理学から婚活サービスの選び方を伝える目的、広告の取り扱いをご案内します。
 permalink: /about/
 main_class: static-page
 ---

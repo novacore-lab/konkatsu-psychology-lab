@@ -1,6 +1,7 @@
 ---
 layout: default
 title: 婚活の悩み・心理
+description: 婚活に疲れたときの休み方や、選択肢が多くて迷うときの考え方を、行動心理学の視点から紹介します。
 permalink: /category/nayami-shinri/
 body_class: cat-nayami-shinri
 ---

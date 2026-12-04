@@ -1,6 +1,7 @@
 ---
 layout: default
 title: プライバシーポリシー
+description: 広告の成果計測、アクセス解析、無料タイプ診断の回答、お問い合わせで提供された個人情報の取り扱いを説明します。
 permalink: /privacy/
 main_class: static-page
 ---

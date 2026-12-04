@@ -1,6 +1,7 @@
 ---
 layout: default
 title: 結婚相談所
+description: 結婚相談所の初期費用・月会費・成婚料を比べ、年齢や地域に合う無料相談と資料請求の進み方を調べられます。
 permalink: /category/kekkon-sodanjo/
 body_class: cat-kekkon-sodanjo
 ---
