@@ -43,6 +43,10 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
   </div>
 </div>
 
+<template id="shindan-fiore-schedule">
+  {% include fiore-booking-window.html compact=true %}
+</template>
+
 <style>
 .shindan-hero { position: relative; overflow: hidden; padding: 0; color: #fdf8ec; background: var(--navy-800); }
 .shindan-hero .hero-bg { opacity: 0.32; background-position: center 30%; }
@@ -131,6 +135,8 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 .shindan-reco.is-primary .shindan-reco-btn { background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-900); }
 .shindan-reco .shindan-shortcut { margin: 10px 0 0; font-size: 13px; line-height: 1.65; }
 .shindan-reco .shindan-qualification { margin: 0 0 9px; }
+.shindan-reco .fiore-booking-window { margin: 0 0 10px; font-size: .875rem; line-height: 1.55; }
+.shindan-reco .fiore-booking-window strong { display: block; margin-bottom: 2px; }
 .shindan-reco-btn + [data-affiliate-placement="quiz-online"] { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-border); }
 .shindan-online-option {
   display: inline-flex; align-items: center; min-height: 44px; padding: 8px 13px;
@@ -373,9 +379,14 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var title = online ? "フィオーレの無料Zoom相談の案内を見る（PR）" : "フィオーレの無料相談の案内を見る（PR）";
     var qualification = online
       ? "この紹介は20〜64歳の初めての方向けです。公式サイトの「来店予約」から「オンライン相談」を選びます。"
-      : "対象は20〜64歳です。来店またはZoomを選べます。";
+      : "この紹介は20〜64歳の初めての方向けです。来店またはZoomを選べます。";
+    var schedule = document.getElementById("shindan-fiore-schedule");
+    var notice = schedule && schedule.content.querySelector("[data-show-before]");
+    var currentNotice = notice && Date.now() < Date.parse(notice.getAttribute("data-show-before"))
+      ? schedule.innerHTML : "";
     return '<div data-affiliate-service="fiore" data-affiliate-placement="' + placement + '">' +
       '<p class="shindan-shortcut shindan-qualification">' + qualification + '</p>' +
+      currentNotice +
       '<a class="' + (primary ? 'shindan-reco-btn' : 'shindan-online-option') + '" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=' + tracking +
       '&amp;id3=fiorequiz&amp;id4=fioretext" rel="sponsored nofollow">' + title + '</a>' +
       '<img class="aff-cta-pixel" src="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE" width="1" height="1" alt="">' +

@@ -146,11 +146,7 @@ faq:
 
 公式トップの「来店予約」から、来店または自宅でのZoom相談を選べます。フォームの「ご希望の相談方法」で、自宅からZoomで相談する方は「オンライン相談」、店舗で相談する方は「ご来店」を選びます。
 
-<aside class="fiore-booking-window" data-show-before="2027-01-05T13:00:00+09:00" aria-labelledby="fiore-holiday-hours">
-  <h4 id="fiore-holiday-hours">2026年末〜2027年始の相談予約</h4>
-  <p>年内は<time datetime="2026-12-28">12月28日</time>まで営業。<time datetime="2026-12-29">12月29日</time>から<time datetime="2027-01-04">1月4日</time>までは休業し、<time datetime="2027-01-05T13:00:00+09:00">1月5日13:00</time>に再開します。</p>
-  <p>店舗によって営業時間や空き枠が異なります。<a href="https://ssl.total-marriage.com/reservation/">公式フォームで希望日時を確認</a>してください。</p>
-</aside>
+{% include fiore-booking-window.html %}
 
 {% include affiliate-cta.html
   name="結婚相談所フィオーレ"

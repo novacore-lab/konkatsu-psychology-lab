@@ -1,0 +1,5 @@
+<aside class="fiore-booking-window" data-show-before="2027-01-05T13:00:00+09:00" {% if include.compact %}aria-label="フィオーレの年末年始"{% else %}aria-labelledby="fiore-holiday-hours"{% endif %}>
+  {% unless include.compact %}<h4 id="fiore-holiday-hours">2026年末〜2027年始の相談予約</h4>{% endunless %}
+  <p>{% if include.compact %}<strong>年末年始の相談</strong> {% endif %}年内は<time datetime="2026-12-28">12月28日</time>まで営業。<time datetime="2026-12-29">12月29日</time>から<time datetime="2027-01-04">1月4日</time>までは休業し、<time datetime="2027-01-05T13:00:00+09:00">1月5日13:00</time>に再開します。</p>
+  {% unless include.compact %}<p>店舗によって営業時間や空き枠が異なります。<a href="https://ssl.total-marriage.com/reservation/">公式フォームで希望日時を確認</a>してください。</p>{% endunless %}
+</aside>
