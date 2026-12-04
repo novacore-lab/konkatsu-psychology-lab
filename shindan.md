@@ -638,8 +638,9 @@ image:
     document.getElementById("shindan-share").addEventListener("click", function () {
       var text = "私の婚活タイプは「" + primary.title + "」でした🧠\n行動心理学でわかる婚活タイプ診断はこちら→";
       var canonical = document.querySelector('link[rel="canonical"]');
-      var url = canonical ? canonical.href : window.location.origin + window.location.pathname;
-      var shareUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url);
+      var url = new URL(canonical ? canonical.href : window.location.origin + window.location.pathname);
+      url.search = 'utm_source=x&utm_medium=social&utm_campaign=shindan_share';
+      var shareUrl = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url.href);
       window.open(shareUrl, "_blank", "noopener");
     });
   }

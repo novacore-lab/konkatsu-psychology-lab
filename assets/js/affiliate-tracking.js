@@ -165,7 +165,13 @@
     var referrer;
     try { referrer = new URL(document.referrer); } catch (e) { /* The referrer can be unavailable. */ }
     var xOrigins = ['https://t.co', 'https://x.com', 'https://www.x.com', 'https://twitter.com', 'https://www.twitter.com', 'https://mobile.twitter.com'];
-    var fromX = Boolean(referrer && xOrigins.indexOf(referrer.origin) !== -1);
+    var current = new URL(window.location.href);
+    var shareTags = { utm_source: 'x', utm_medium: 'social', utm_campaign: 'shindan_share' };
+    var fromQuizShare = !document.referrer && pageName(current.href) === 'quiz' && Object.keys(shareTags).every(function (key) {
+      var values = current.searchParams.getAll(key);
+      return values.length === 1 && values[0] === shareTags[key];
+    });
+    var fromX = fromQuizShare || Boolean(referrer && xOrigins.indexOf(referrer.origin) !== -1);
     var internal = referrer && referrer.origin === window.location.origin && referrer.pathname.startsWith('/konkatsu-psychology-lab/');
     var key = 'konkatsu-x-arrival-expires';
     var now = Date.now();
