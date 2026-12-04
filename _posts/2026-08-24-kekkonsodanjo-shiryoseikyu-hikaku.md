@@ -117,6 +117,7 @@ faq:
 
 <div class="cnet-booking-note cnet-booking-intro" id="cnet-zoom-request">
   <h4>無料相談を申し込む前に</h4>
+  <p>入会できる年齢は20歳以上で、上限はありません。 <a href="https://1122.yokohama/faq/">シーネット公式FAQ</a></p>
   <p>来店・Zoomは同じフォームです。Zoomの場合は希望日時欄に「Zoom希望」と添え、相談時にカメラをオンにします。</p>
   <p><strong>入会月の特典。</strong> 公式サイトから直接申し込むと入会月の月額支払額が無料になります。PRリンク経由の申込みは対象外です。</p>
   <p><a href="#cnet-booking-routes">予約先を選ぶ</a>・<a href="https://1122.yokohama/services/pricelist/">特典の条件</a>・<a href="https://1122.yokohama/event/">Zoomの詳細</a></p>
@@ -168,7 +169,16 @@ faq:
 
 このページのフィオーレ紹介は、20〜64歳で、入会資格と対象地域の条件に合う初めての方に向けた案内です。入会資格や活動できる地域は、希望する店舗へご確認ください。
 
+65歳以上の方は、[茜会の来店・オンライン相談]({{ p_40dai.url | relative_url }}?entry=compare#akanekai-senior-consultation)や、[シーネットの無料相談](#cnet-zoom-request)の案内も確認できます。
+
 公式トップの「来店予約」から、来店または自宅でのZoom相談を選べます。フォームの「ご希望の相談方法」で、自宅からZoomで相談する方は「オンライン相談」、店舗で相談する方は「ご来店」を選びます。
+
+<div id="fiore-reservation-discount">
+  <h4>公式フォームからの予約で使える割引</h4>
+  <p>フィオーレの公式フォームで来店かZoomを予約すると、入会登録費は税込33,000円から16,500円になります。全コースが対象です。</p>
+  <p data-show-before="2026-12-29T00:00:00+09:00">2026年12月28日までにフィオーレコースに入会する方は、キャンペーンで入会登録費が0円です。他の割引との併用はできません。初期サポート費や月会費はコースごとに確認してください。</p>
+  <p><a href="https://ssl.total-marriage.com/reservation/">公式の無料相談フォームを開く</a> · <a href="https://www.total-marriage.com/pricing/">割引条件と費用の内訳</a></p>
+</div>
 
 {% include fiore-booking-window.html %}
 
