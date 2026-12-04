@@ -329,9 +329,9 @@ image:
     var html =
       '<div class="shindan-progress">' +
       '<div class="shindan-progress-track" aria-hidden="true"><div class="shindan-progress-bar" style="width:' + pct + '%"></div></div>' +
-      '<div class="shindan-progress-label">質問 ' + (i + 1) + ' / ' + QUESTIONS.length + '</div>' +
+      '<div class="shindan-progress-label" id="shindan-step-label">質問 ' + (i + 1) + ' / ' + QUESTIONS.length + '</div>' +
       '</div>' +
-      '<div class="shindan-question"><h2 id="shindan-heading" tabindex="-1">' + q.text + '</h2>' +
+      '<div class="shindan-question"><h2 id="shindan-heading" aria-describedby="shindan-step-label" tabindex="-1">' + q.text + '</h2>' +
       '<div class="shindan-options">';
     q.options.forEach(function (opt, idx) {
       var selected = state.answers[i] === opt;
@@ -538,8 +538,8 @@ image:
 
     var html =
       '<div class="shindan-result">' +
-      '<p class="shindan-result-badge">診断結果</p>' +
-      '<h2 id="shindan-heading" tabindex="-1">' + primary.title + '</h2>' +
+      '<p class="shindan-result-badge" id="shindan-result-label">診断結果</p>' +
+      '<h2 id="shindan-heading" aria-describedby="shindan-result-label" tabindex="-1">' + primary.title + '</h2>' +
 
       '<div class="shindan-reco is-primary">' +
       '<p class="shindan-reco-label">次に確認すること</p>' +
