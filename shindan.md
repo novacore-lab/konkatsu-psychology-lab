@@ -370,6 +370,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var useFioreOnline = bookingAgeGroup === "60to64" && useOnlineGuide;
     var useAreaBooking = useAreaGuide && wantsBookingGuide && !useSeniorConsultation;
     var showBookingGuide = wantsBookingGuide && !useAreaGuide;
+    var canOpenFioreDirectly = useFioreOnline || showBookingGuide || useAreaBooking;
     var asksForMaterials = state.answers.some(function (answer) {
       return answer.showMaterialsGuide;
     });
@@ -464,6 +465,17 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       useAreaBooking ? ' id="shindan-area-booking-guide"' :
       showConsultationOptions ? ' id="shindan-consultation"' : '';
 
+    var guideLink = '<a' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>';
+    var nextStep = '<a class="shindan-reco-btn"' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>';
+    if (canOpenFioreDirectly) {
+      nextStep =
+        '<div data-affiliate-service="fiore" data-affiliate-placement="quiz-direct">' +
+        '<p class="shindan-shortcut">この紹介は20〜64歳の方が対象です。フィオーレの公式ページで「来店予約」を開き、来店かZoomと希望日時を選びます。</p>' +
+        '<a class="shindan-reco-btn" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=quizdirect&amp;id3=fiorequiz&amp;id4=fioretext" rel="sponsored nofollow">フィオーレの無料相談の案内を見る（PR）</a>' +
+        '<img class="aff-cta-pixel" src="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE" width="1" height="1" alt="">' +
+        '</div><p class="shindan-shortcut">' + guideLink + '</p>';
+    }
+
     var html =
       '<div class="shindan-result">' +
       '<p class="shindan-result-badge">診断結果</p>' +
@@ -474,7 +486,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       '<p class="shindan-reco-label">おすすめの傾向 ①</p>' +
       '<p class="shindan-reco-title">' + recommendation + '</p>' +
       '<p class="shindan-reco-desc">心理学キーワード：' + primary.principle + '</p>' +
-      '<a class="shindan-reco-btn"' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>' +
+      nextStep +
       readingLink +
       '</div>';
 
@@ -505,6 +517,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
       '</div>';
 
     app.innerHTML = html;
+    document.dispatchEvent(new Event('shindan_result_ready'));
     track("shindan_complete");
 
     var consultation = document.getElementById("shindan-consultation");

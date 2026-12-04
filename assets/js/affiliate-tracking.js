@@ -187,11 +187,12 @@
     });
   }
 
+  var fromX = arrivedFromX();
   function labelA8XSource() {
-    if (!arrivedFromX()) return;
+    if (!fromX) return;
     document.querySelectorAll('a[href*="&id1=web&"][href*="&id3="]').forEach(function (link) {
       var href = link.getAttribute('href');
-      if (!/^https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=[a-z0-9+]+&id1=web&id2=[a-z0-9]+&id3=(?:marriagecompare|akanekai40plus|bridalnetplan|partyguide)(?:&|$)/i.test(href)) return;
+      if (!/^https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=[a-z0-9+]+&id1=web&id2=[a-z0-9]+&id3=(?:marriagecompare|akanekai40plus|bridalnetplan|partyguide|fiorequiz)(?:&|$)/i.test(href)) return;
       link.setAttribute('href', href.replace('&id1=web&', '&id1=x&'));
     });
   }
@@ -205,6 +206,7 @@
   labelBridalnetEntry(entry);
   labelPartyEntry(entry);
   labelA8XSource();
+  document.addEventListener('shindan_result_ready', labelA8XSource);
   carryStartingPage(start);
 
   function record(event) {
