@@ -124,6 +124,11 @@ image:
 .shindan-result-reason { margin: 0 0 14px; padding: 6px 14px; background: var(--color-bg); border: 1px solid var(--color-border); border-radius: 12px; }
 .shindan-result-reason summary { min-height: 40px; align-content: center; cursor: pointer; color: var(--navy-700); font-weight: 700; font-size: 14px; }
 .shindan-result-desc { font-size: 14px; line-height: 1.75; color: var(--color-sub); margin: 0 0 12px; }
+.shindan-review-list { display: grid; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+.shindan-review-option { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; }
+.shindan-review-question { display: block; margin-bottom: 2px; color: var(--color-sub); font-size: 12px; }
+.shindan-review-action { font-size: 13px; color: var(--navy-700); text-decoration: underline; text-underline-offset: .2em; }
+#shindan-review summary { min-height: 44px; }
 
 .shindan-reco { border: 1.5px solid var(--color-border); border-radius: 14px; padding: 18px 18px 20px; margin-bottom: 14px; background: var(--color-bg); }
 .shindan-reco.is-primary { border-color: var(--gold-400); background: var(--gold-tint); box-shadow: var(--shadow-sm); }
@@ -338,7 +343,10 @@ image:
       html += '<button type="button" class="shindan-option' + (selected ? ' is-selected' : '') + '" data-idx="' + idx + '" aria-pressed="' + selected + '">' + opt.label + '</button>';
     });
     html += '</div></div>';
-    if (i > 0) html += '<button type="button" class="shindan-back-btn" id="shindan-back">← ひとつ前の質問に戻る</button>';
+    if (i > 0 || state.completed) {
+      html += '<button type="button" class="shindan-back-btn" id="shindan-back">' +
+        (state.completed ? '変更せずに結果へ戻る' : '← ひとつ前の質問に戻る') + '</button>';
+    }
     app.innerHTML = html;
 
     Array.prototype.forEach.call(app.querySelectorAll(".shindan-option"), function (btn) {
@@ -351,7 +359,7 @@ image:
         });
         state.answers[i] = q.options[Number(btn.getAttribute("data-idx"))];
         setTimeout(function () {
-          state.step = i + 1;
+          state.step = state.completed ? QUESTIONS.length : i + 1;
           render(true);
         }, 260);
       });
@@ -361,6 +369,13 @@ image:
     if (backBtn) {
       backBtn.addEventListener("click", function () {
         if (answered) return;
+        if (state.completed) {
+          state.step = QUESTIONS.length;
+          render(false);
+          document.getElementById("shindan-review").open = true;
+          app.querySelector('[data-review-step="' + i + '"]').focus();
+          return;
+        }
         state.step = i - 1;
         render(true);
       });
@@ -569,9 +584,15 @@ image:
         '</div>';
     }
 
-    html +=
+    html += '<details class="shindan-result-reason" id="shindan-review">' +
+      '<summary>回答を見直す</summary><ol class="shindan-review-list" role="list">';
+    QUESTIONS.forEach(function (question, index) {
+      html += '<li><button type="button" class="shindan-option shindan-review-option" data-review-step="' + index + '">' +
+        '<span><span class="shindan-review-question">質問 ' + (index + 1) + '　' + question.text + '</span>' +
+        '<strong>' + state.answers[index].label + '</strong></span><span class="shindan-review-action">変更</span></button></li>';
+    });
+    html += '</ol></details>' +
       '<div class="shindan-actions">' +
-      '<button type="button" class="shindan-retry-btn" id="shindan-review">回答を見直す</button>' +
       '<button type="button" class="shindan-share-btn" id="shindan-share">Xで結果をシェア</button>' +
       '<button type="button" class="shindan-retry-btn" id="shindan-retry">もう一度診断する</button>' +
       '</div>' +
@@ -627,9 +648,11 @@ image:
       track("shindan_local_booking_click");
       if (useOnlineGuide) track("shindan_local_zoom_guide_click");
     });
-    document.getElementById("shindan-review").addEventListener("click", function () {
-      state.step = QUESTIONS.length - 1;
-      render(true);
+    Array.prototype.forEach.call(app.querySelectorAll('[data-review-step]'), function (button) {
+      button.addEventListener("click", function () {
+        state.step = Number(button.getAttribute("data-review-step"));
+        render(true);
+      });
     });
     document.getElementById("shindan-retry").addEventListener("click", function () {
       state = { step: -1, answers: [], completed: false };
