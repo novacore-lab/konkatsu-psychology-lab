@@ -215,12 +215,28 @@
   document.addEventListener('shindan_result_ready', labelA8XSource);
   carryStartingPage(start);
 
+  var officialConsultationUrls = {
+    fiore: 'https://ssl.total-marriage.com/reservation/',
+    cnet: 'https://1122.yokohama/contact-form/',
+    akanekai: 'https://www.akanekai.co.jp/reserve/'
+  };
+
   function record(event) {
     if (event.type === 'auxclick' && event.button !== 1) return;
+    if (typeof window.gtag !== 'function') return;
     var link = event.target.closest && event.target.closest('a[href]');
     if (!link) return;
     var url;
     try { url = new URL(link.href, window.location.href); } catch (e) { return; }
+    var officialService = link.getAttribute('data-official-consultation');
+    if (officialService && url.href === officialConsultationUrls[officialService]) {
+      window.gtag('event', 'official_consultation_open', {
+        consultation_service: officialService,
+        article_path: window.location.pathname,
+        transport_type: 'beacon'
+      });
+      return;
+    }
     var providers = { 'px.a8.net': 'a8', 'www.rentracks.jp': 'rentracks', 'track.affiliate-b.com': 'afb', 't.afi-b.com': 'afb' };
     var provider = providers[url.hostname];
     if (!provider) return;
@@ -235,7 +251,7 @@
       transport_type: 'beacon'
     };
     // URL queries, form inputs and diagnostic answers are deliberately excluded.
-    if (typeof window.gtag === 'function') window.gtag('event', 'affiliate_click', payload);
+    window.gtag('event', 'affiliate_click', payload);
   }
   document.addEventListener('click', record);
   document.addEventListener('auxclick', record);

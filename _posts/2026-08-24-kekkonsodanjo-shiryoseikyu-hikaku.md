@@ -148,7 +148,7 @@ faq:
 
 <h4 id="cnet-booking-routes">シーネットの予約先</h4>
 
-[公式の予約フォームを開く](https://1122.yokohama/contact-form/) · [公式サイトの特典の条件](https://1122.yokohama/services/pricelist/)
+<p><a href="https://1122.yokohama/contact-form/" data-official-consultation="cnet">公式の予約フォームを開く</a> · <a href="https://1122.yokohama/services/pricelist/">公式サイトの特典の条件</a></p>
 
 {% include affiliate-cta.html
   name="シーネット結婚相談所"
@@ -177,7 +177,7 @@ faq:
   <h4>公式フォームからの予約で使える割引</h4>
   <p>フィオーレの公式フォームで来店かZoomを予約すると、入会登録費は税込33,000円から16,500円になります。全コースが対象です。</p>
   <p data-show-before="2026-12-29T00:00:00+09:00">2026年12月28日までにフィオーレコースに入会する方は、キャンペーンで入会登録費が0円です。他の割引との併用はできません。初期サポート費や月会費はコースごとに確認してください。</p>
-  <p><a href="https://ssl.total-marriage.com/reservation/">公式の無料相談フォームを開く</a> · <a href="https://www.total-marriage.com/pricing/">割引条件と費用の内訳</a></p>
+  <p><a href="https://ssl.total-marriage.com/reservation/" data-official-consultation="fiore">公式の無料相談フォームを開く</a> · <a href="https://www.total-marriage.com/pricing/">割引条件と費用の内訳</a></p>
 </div>
 
 {% include fiore-booking-window.html %}

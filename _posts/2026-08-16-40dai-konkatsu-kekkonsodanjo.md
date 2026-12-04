@@ -53,7 +53,7 @@ faq:
 2. 氏名、住所、電話番号、メールアドレスなどを公式フォームで入力し、内容を確認して申し込みます。
 3. 相談では、活動しやすい地域、紹介の受け方、希望するプランの費用を確認できます。入会するかは相談後に決められます。
 
-[茜会公式の無料相談フォームを開く](https://www.akanekai.co.jp/reserve/) · [資料を先に読みたい方は、資料請求の対象と手順へ（PR）](#akanekai-request-flow)
+<p><a href="https://www.akanekai.co.jp/reserve/" data-official-consultation="akanekai">茜会公式の無料相談フォームを開く</a> · <a href="#akanekai-request-flow">資料を先に読みたい方は、資料請求の対象と手順へ（PR）</a></p>
 
 川崎・武蔵小杉・横浜周辺で探している方は、[シーネットの無料相談の手順も確認できます（PRを含む）]({{ p_hikaku.url | relative_url }}#cnet-consultation)。 [シーネット公式の年齢条件](https://1122.yokohama/faq/)
 
