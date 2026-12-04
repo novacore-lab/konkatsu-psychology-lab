@@ -2,7 +2,7 @@
 title: 結婚相談所の料金と無料相談を比較｜資料請求前に確認したいこと
 description: 結婚相談所の初期費用・月会費・成婚料を3・6・12か月で比較。フィオーレの来店・オンライン相談と資料請求、シーネットの予約手順、40歳以上の地域別相談先を紹介します。
 date: 2026-08-24
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-05
 categories:
 - 結婚相談所
 psychology_principle: 決定回避の法則・一貫性の原理
@@ -33,7 +33,7 @@ faq:
 
 <h3 id="six-month-costs">活動期間をそろえて結婚相談所の料金を比べる</h3>
 
-2026年12月4日に確認した通常料金で試算しました。表示は税込です。お見合い費、プロフィール掲載などの追加費用、割引、休会や途中退会にかかる費用は試算から除いています。
+2026年12月5日に確認した通常料金で試算します。表示は税込です。フィオーレのお見合い・プロフィール掲載の費用は必要に応じて追加できます。割引、休会、途中退会にかかる費用は含みません。
 
 <div class="marriage-cost-comparison" id="marriage-cost-comparison">
   <div class="marriage-cost-control" hidden>
@@ -45,20 +45,32 @@ faq:
     </select>
     <span class="marriage-cost-status" role="status"></span>
   </div>
+  <details class="marriage-cost-extras" hidden>
+    <summary>フィオーレの追加費用も含めて比べる</summary>
+    <p>選んだ活動期間内の見込み件数を入力します。</p>
+    <div class="marriage-cost-inputs">
+      <label for="marriage-cost-smart">スマートのお見合い（1件3,300円）</label>
+      <input id="marriage-cost-smart" type="number" min="0" step="1" inputmode="numeric" value="0" aria-describedby="marriage-cost-smart-help">
+      <small id="marriage-cost-smart-help">お見合い費がかからない札幌・仙台・高松・大分店では0件のままにします。</small>
+      <label for="marriage-cost-limited">リミテッドのAI紹介以外の成立（1件5,500円）</label>
+      <input id="marriage-cost-limited" type="number" min="0" step="1" inputmode="numeric" value="0">
+      <label class="marriage-cost-check"><input id="marriage-cost-profile" type="checkbox"> リミテッドに連盟のプロフィール掲載費33,000円を含める</label>
+    </div>
+  </details>
   <table id="marriage-cost-table">
     <caption>4コースの税込試算</caption>
     <thead><tr><th scope="col">相談所・コース</th><th scope="col" data-ongoing>初期費用＋月会費6回</th><th scope="col" data-married>6か月目に成婚退会</th></tr></thead>
     <tbody>
-      <tr data-initial="126500" data-monthly="17600" data-marriage-fee="220000"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>スマート</a></th><td>232,100円</td><td>452,100円</td></tr>
-      <tr data-initial="33000" data-monthly="9900" data-marriage-fee="110000"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>リミテッド プラン2</a></th><td>92,400円</td><td>202,400円</td></tr>
+      <tr data-initial="126500" data-monthly="17600" data-marriage-fee="220000" data-plan="smart" data-match-fee="3300"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>スマート</a></th><td>232,100円</td><td>452,100円</td></tr>
+      <tr data-initial="33000" data-monthly="9900" data-marriage-fee="110000" data-plan="limited" data-match-fee="5500" data-profile-fee="33000"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>リミテッド プラン2</a></th><td>92,400円</td><td>202,400円</td></tr>
       <tr data-initial="100000" data-monthly="8000" data-marriage-fee="200000"><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金あり</a></th><td>148,000円</td><td>348,000円</td></tr>
       <tr data-initial="0" data-monthly="15000" data-marriage-fee="200000"><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金分割払い</a></th><td>90,000円</td><td>290,000円</td></tr>
     </tbody>
   </table>
 </div>
-<script defer src="{{ '/assets/js/marriage-cost-comparison.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/marriage-cost-comparison.js' | relative_url }}?v=20261205-extras"></script>
 
-「初期費用＋月会費」は、選んだ期間までに支払う金額です。成婚せずに退会するときの精算額は含みません。相談するときは、候補のプランと活動期間を伝え、追加費用も含めて見積もりを確認してください。[フィオーレの無料相談の手順](#fiore-consultation) · [シーネットの無料相談の手順](#cnet-consultation)
+表は、選んだ期間に支払う金額の試算です。成婚せずに退会するときの精算額は含みません。相談するときは、候補のプランと活動期間を伝え、追加費用も含めて見積もりを確認してください。[フィオーレの無料相談の手順](#fiore-consultation) · [シーネットの無料相談の手順](#cnet-consultation)
 
 フィオーレのスマートコースは初期費用126,500円・月会費17,600円・成婚料220,000円です。お見合い費は店舗によって1件0円または3,300円です。札幌・仙台・高松・大分の4店舗は公式料金表で0円です。希望店舗でのお見合い費と、予約経路に応じた割引は相談時に確認してください。 [フィオーレの公式料金表](https://www.total-marriage.com/pricing/)
 

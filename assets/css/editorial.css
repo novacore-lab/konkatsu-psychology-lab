@@ -136,6 +136,41 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
   white-space: nowrap;
 }
 .marriage-cost-comparison .table-scroll { margin: 0; }
+.marriage-cost-extras {
+  margin: 0 0 12px;
+  padding: 0 12px 9px;
+  border: 1px solid #cddde3;
+  border-radius: 10px;
+  background: #f3f7f8;
+}
+.marriage-cost-extras summary {
+  min-height: 44px;
+  padding-block: 9px;
+  color: #173c50;
+  font-weight: 700;
+  cursor: pointer;
+}
+.post-content .marriage-cost-extras p { margin: 0 0 8px; }
+.marriage-cost-inputs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 5.5rem);
+  align-items: center;
+  gap: 8px 10px;
+}
+.marriage-cost-inputs label { line-height: 1.55; }
+.marriage-cost-inputs input[type="number"] {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px;
+  border: 1px solid #7895a4;
+  border-radius: 6px;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.marriage-cost-inputs :is(small, .marriage-cost-check) { grid-column: 1 / -1; }
+.marriage-cost-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.marriage-cost-check input { width: 18px; height: 18px; flex: none; }
+.marriage-cost-extras :is(summary, input):focus-visible { outline: 2px solid #235e77; outline-offset: 3px; }
 .marriage-cost-comparison table { min-width: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
 .marriage-cost-comparison caption { padding: 6px 10px; background: #f3f7f8; font-size: 14px; text-align: left; }
 .post-content .marriage-cost-comparison thead th { background: #e4edf1; color: #173c50; }
