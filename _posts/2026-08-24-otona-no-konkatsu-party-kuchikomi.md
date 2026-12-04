@@ -50,7 +50,8 @@ faq:
   banner_src="https://www.affiliate-b.com/upload_image/4921-1372327601-3.gif"
   banner_beacon="https://track.affiliate-b.com/lead/T49219/i990685A/t190324h"
   banner_alt="おとなの婚活パーティー OTOCON"
-  button="公式サイトで開催予定を確認する →"
+  button="オトコンの開催日・空席を見る →"
+  button_first=true
 %}
 
 ### 会場や企画を変えて開催回を比べる
@@ -64,7 +65,8 @@ faq:
   banner_src="https://www26.a8.net/svt/bgt?aid=260817311400&wid=007&eno=01&mid=s00000002032021047000&mc=1"
   banner_beacon="https://www12.a8.net/0.gif?a8mat=4BA7XB+6M5JDU+FOG+3HB3OX"
   banner_alt="IBJ Matching（旧PARTY☆PARTY）"
-  button="公式サイトで開催予定を確認する →"
+  button="IBJ Matchingの開催日・空席を見る →"
+  button_first=true
 %}
 
 ## 婚活パーティーへの参加をためらう理由

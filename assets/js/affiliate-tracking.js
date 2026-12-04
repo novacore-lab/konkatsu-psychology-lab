@@ -178,12 +178,18 @@
     return fromX;
   }
 
-  function labelPartyEntry(previous) {
-    if ((previous !== 'quiz' && previous !== '35plus') || pageName(window.location.href) !== 'partyguide') return;
+  function labelPartyEntry(entry) {
+    if (pageName(window.location.href) !== 'partyguide') return;
+    if (!document.referrer) {
+      var target = new URL(window.location.href);
+      var entries = target.searchParams.getAll('entry');
+      if (target.hash === '#party-booking' && entries.length === 1) entry = entries[0];
+    }
+    if (entry !== 'quiz' && entry !== '35plus') return;
     document.querySelectorAll('a[href*="&id3=partyguide&"]').forEach(function (link) {
       var original = link.getAttribute('href');
       if (!/^https:\/\/px\.a8\.net\/svt\/ejp\?a8mat=4BA7XB\+6M5JDU\+FOG\+(?:3H5J2Q&id1=web&id2=article&id3=partyguide&id4=text|3HB3OX&id1=web&id2=article&id3=partyguide&id4=banner)$/.test(original)) return;
-      link.setAttribute('href', original.replace('&id2=article&', '&id2=' + previous + '&'));
+      link.setAttribute('href', original.replace('&id2=article&', '&id2=' + entry + '&'));
     });
   }
 

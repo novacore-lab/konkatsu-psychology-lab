@@ -159,7 +159,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     inaka: "{{ p_inaka.url | relative_url }}",
     pocha: "{{ p_pocha.url | relative_url }}",
     r35: "{{ p_r35.url | relative_url }}",
-    otona: "{{ p_otona.url | relative_url }}#party-booking",
+    otona: "{{ p_otona.url | relative_url }}?entry=quiz#party-booking",
     consultation: "{{ p_hikaku.url | relative_url }}?entry=quiz#consultation-options",
     booking: "{{ p_hikaku.url | relative_url }}?entry=quiz#fiore-consultation",
     onlineBooking: "{{ p_hikaku.url | relative_url }}?entry=quiz&route=zoom#fiore-consultation",
