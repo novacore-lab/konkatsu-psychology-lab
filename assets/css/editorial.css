@@ -112,6 +112,17 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
 .marriage-cost-comparison tbody th { background: #f3f7f8; }
 .marriage-cost-comparison th { white-space: normal; line-height: 1.5; overflow-wrap: anywhere; }
 .marriage-cost-comparison td { text-align: right; white-space: nowrap; }
+.cnet-booking-note { margin-block: 14px 18px; padding: 10px 14px; border: 1px solid #cadbe1; border-radius: 10px; background: #f6f9fa; }
+.cnet-booking-note[hidden], #cnet-note-result[hidden], #cnet-note-status:empty { display: none; }
+.cnet-booking-note summary { min-height: 44px; padding-block: 8px; cursor: pointer; font-weight: 700; }
+.cnet-booking-note p { margin-block: 8px; }
+.cnet-note-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 9px; }
+.cnet-note-fields label, #cnet-note-result label { display: grid; gap: 4px; }
+.cnet-note-fields input, #cnet-note-text { width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px; border: 1px solid #9eb5bf; border-radius: 5px; background: #fff; font: inherit; color: inherit; }
+.cnet-note-choice { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
+#cnet-note-text { display: block; margin-block: 4px 10px; resize: vertical; }
+#cnet-note-copy { min-height: 44px; padding: 7px 13px; border: 1px solid #235e77; border-radius: 6px; background: #235e77; color: #fff; font: inherit; cursor: pointer; }
+.cnet-booking-note :is(summary, input, textarea, button):focus-visible { outline: 2px solid #235e77; outline-offset: 3px; }
 @media (max-width: 520px) {
   .marriage-cost-comparison th, .marriage-cost-comparison td { padding: 8px 5px; font-size: 13px; }
 }

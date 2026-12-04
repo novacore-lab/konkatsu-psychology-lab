@@ -104,6 +104,24 @@ faq:
 2. 自動返信を確認し、別に届く日程調整のメールに返信します。Zoomを希望した場合は、参加方法も確認してください。
 3. 相談所から日時の確定メールが届いたら予約完了です。 [シーネットの公式予約手順](https://1122.yokohama/contact-form/)
 
+<details class="cnet-booking-note" id="cnet-booking-note" hidden>
+  <summary>希望日時の文面を作る</summary>
+  <p id="cnet-note-help">候補を日本時間で3つ入れます。できれば日にちを分けてください。できた文を、予約フォームの「ご予約希望日時」に貼り付けられます。</p>
+  <div class="cnet-note-fields" aria-describedby="cnet-note-help">
+    <label>第1希望<input type="datetime-local" data-cnet-time required></label>
+    <label>第2希望<input type="datetime-local" data-cnet-time required></label>
+    <label>第3希望<input type="datetime-local" data-cnet-time required></label>
+  </div>
+  <label class="cnet-note-choice"><input type="checkbox" id="cnet-note-zoom"> Zoomで相談する</label>
+  <div id="cnet-note-result" hidden>
+    <label for="cnet-note-text">予約フォームに貼る文面</label>
+    <textarea id="cnet-note-text" rows="6" readonly></textarea>
+    <button type="button" id="cnet-note-copy">文面をコピー</button>
+  </div>
+  <p id="cnet-note-status" role="status"></p>
+</details>
+<script defer src="{{ '/assets/js/cnet-booking-note.js' | relative_url }}"></script>
+
 公式サイトから直接無料相談を申し込むと、入会月の月額支払額が無料になる特典があります。下のPRリンクなど、紹介サイト経由で申し込む場合はこの特典の対象外です。入会金ありコースでは8,000円、入会金分割払いコースでは15,000円に相当します。 [シーネット結婚相談所の公式料金表](https://1122.yokohama/services/pricelist/)
 
 {% include affiliate-cta.html
