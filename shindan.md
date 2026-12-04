@@ -380,10 +380,12 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
     var readingLink = "";
+    var localBookingLink = '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' + LINKS.localBooking + '">シーネットの無料相談の手順を見る（PR）</a>。</p>';
     if (useSeniorConsultation) {
       actionHref = LINKS.seniorConsultation;
       actionText = "茜会の来店・オンライン相談の手順を見る →";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.materials + '">先に茜会の資料請求の対象と手順を見る（PR）</a></p>';
+      readingLink += localBookingLink;
     } else if (useFioreOnline) {
       actionHref = LINKS.onlineBooking.replace("&", "&amp;");
       actionText = "フィオーレの無料Zoom相談の手順を見る（PR） →";
@@ -423,7 +425,7 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
         actionHref = LINKS.dai40;
         actionText = "地域別の資料請求・相談先を見る →";
       }
-      readingLink += '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' + LINKS.localBooking + '">シーネットの無料相談の手順を見る（PR）</a>。</p>';
+      readingLink += localBookingLink;
     } else if (showBookingGuide) {
       actionHref = LINKS.booking;
       actionText = "フィオーレの無料相談の手順を見る（PR） →";
