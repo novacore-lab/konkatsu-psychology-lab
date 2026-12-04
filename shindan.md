@@ -131,6 +131,12 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
 .shindan-reco.is-primary .shindan-reco-btn { background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-900); }
 .shindan-reco .shindan-shortcut { margin: 10px 0 0; font-size: 13px; line-height: 1.65; }
 .shindan-reco .shindan-qualification { margin: 0 0 9px; }
+.shindan-reco-btn + [data-affiliate-placement="quiz-online"] { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+.shindan-online-option {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 13px;
+  border: 1px solid var(--navy-700); border-radius: 9px; background: var(--color-surface);
+  color: var(--navy-800); font-size: 13px; font-weight: 700; line-height: 1.55;
+}
 
 .shindan-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .shindan-share-btn, .shindan-retry-btn {
@@ -361,6 +367,21 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     return keys;
   }
 
+  function fioreBookingLink(online, primary) {
+    var placement = online ? "quiz-online" : "quiz-direct";
+    var tracking = online ? "quizonline" : "quizdirect";
+    var title = online ? "フィオーレの無料Zoom相談の案内を見る（PR）" : "フィオーレの無料相談の案内を見る（PR）";
+    var qualification = online
+      ? "この紹介は20〜64歳の初めての方向けです。公式サイトの「来店予約」から「オンライン相談」を選びます。"
+      : "対象は20〜64歳です。来店またはZoomを選べます。";
+    return '<div data-affiliate-service="fiore" data-affiliate-placement="' + placement + '">' +
+      '<p class="shindan-shortcut shindan-qualification">' + qualification + '</p>' +
+      '<a class="' + (primary ? 'shindan-reco-btn' : 'shindan-online-option') + '" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=' + tracking +
+      '&amp;id3=fiorequiz&amp;id4=fioretext" rel="sponsored nofollow">' + title + '</a>' +
+      '<img class="aff-cta-pixel" src="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE" width="1" height="1" alt="">' +
+      '</div>';
+  }
+
   function renderResult() {
     var keys = topKeys();
     var primaryKey = keys[0] || "hikaku";
@@ -480,12 +501,11 @@ description: "無料・登録なしで使える婚活タイプ診断。5つの�
     var guideLink = '<a' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>';
     var nextStep = '<a class="shindan-reco-btn"' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>';
     if (canOpenFioreDirectly) {
-      nextStep =
-        '<div data-affiliate-service="fiore" data-affiliate-placement="quiz-direct">' +
-        '<p class="shindan-shortcut shindan-qualification">対象は20〜64歳です。来店またはZoomを選べます。</p>' +
-        '<a class="shindan-reco-btn" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=quizdirect&amp;id3=fiorequiz&amp;id4=fioretext" rel="sponsored nofollow">フィオーレの無料相談の案内を見る（PR）</a>' +
-        '<img class="aff-cta-pixel" src="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE" width="1" height="1" alt="">' +
-        '</div><p class="shindan-shortcut">公式ページで「来店予約」を開き、希望日時を選びます。' + guideLink + '</p>';
+      nextStep = fioreBookingLink(useFioreOnline, true) + '<p class="shindan-shortcut">' +
+        (useFioreOnline ? '希望日時を送信後、フィオーレから確認の連絡があります。' : '公式ページで「来店予約」を開き、希望日時を選びます。') +
+        guideLink + '</p>';
+    } else if (useOnlineGuide && !useSeniorConsultation) {
+      nextStep += fioreBookingLink(true, false);
     }
 
     var html =
