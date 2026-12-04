@@ -153,6 +153,8 @@ image:
   border: 1px solid var(--navy-700); border-radius: 9px; background: var(--color-surface);
   color: var(--navy-800); font-size: 13px; font-weight: 700; line-height: 1.55;
 }
+.shindan-local-online { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-border); }
+.shindan-local-online p { margin: 0 0 7px; font-size: 13px; line-height: 1.65; }
 
 .shindan-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .shindan-share-btn, .shindan-retry-btn {
@@ -449,15 +451,13 @@ image:
     var readingLink = "";
     var fioreGuideText = "予約前にフィオーレの対象条件と流れを読む（PRを含む）";
     var localBookingLink = '<p class="shindan-shortcut">川崎・武蔵小杉・横浜周辺の方は、<a id="shindan-local-booking" href="' +
-      (useOnlineGuide ? LINKS.localOnlineBooking : LINKS.localBooking) + '">' +
-      (useOnlineGuide ? 'シーネットのZoom相談の希望日時を準備する（PR）' : 'シーネットの無料相談の手順を見る（PR）') +
-      '</a>。</p>';
+      LINKS.localBooking + '">シーネットの無料相談の手順を見る（PR）</a>。</p>';
     if (useSeniorConsultation) {
       actionHref = LINKS.seniorConsultation;
       actionText = "茜会の来店・オンライン相談の手順を見る →";
       recommendation = "65歳以上の方が来店・オンラインで相談できる窓口";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.materials + '">先に茜会の資料請求の対象と手順を見る（PR）</a></p>';
-      readingLink += localBookingLink;
+      if (!useOnlineGuide) readingLink += localBookingLink;
     } else if (useFioreOnline) {
       actionHref = LINKS.onlineBooking.replace("&", "&amp;");
       actionText = fioreGuideText;
@@ -549,6 +549,12 @@ image:
       nextStep = fioreBookingLink(useFioreOnline, true) + '<p class="shindan-shortcut">' + guideLink + '</p>';
     } else if (useOnlineGuide && !useSeniorConsultation) {
       nextStep += fioreBookingLink(true, false);
+    }
+    if (useOnlineGuide) {
+      nextStep += '<div class="shindan-local-online">' +
+        '<p id="shindan-local-online-detail">川崎・武蔵小杉・横浜周辺で活動したい20歳以上の方へ。Zoom相談の候補日時を3つ用意できます。</p>' +
+        '<a class="shindan-online-option" id="shindan-local-booking" aria-describedby="shindan-local-online-detail" href="' +
+        LINKS.localOnlineBooking + '">シーネットのZoom相談を準備する（PRを含む）</a></div>';
     }
 
     var html =
