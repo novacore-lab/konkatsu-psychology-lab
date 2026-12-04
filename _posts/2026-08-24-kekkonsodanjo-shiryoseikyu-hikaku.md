@@ -7,6 +7,11 @@ categories:
 - 結婚相談所
 psychology_principle: 決定回避の法則・一貫性の原理
 image: /assets/img/eyecatch/kekkonsodanjo-shiryoseikyu-hikaku.png
+jump_links:
+- label: 相談先を選ぶ
+  anchor: consultation-options
+- label: 活動費を試算する
+  anchor: six-month-costs
 faq:
 - q: 資料請求をすると、必ず営業の電話がかかってきますか。
   a: 対応は相談所によって異なります。資料請求時に電話連絡の可否を選べる場合もあるため、申し込み前に各社の案内を確認しておくと安心です。
@@ -18,7 +23,7 @@ faq:
 
 気になる結婚相談所を見つけたら、初期費用・月会費・成婚料と、活動中にどこまで相談できるかを比べましょう。最初に相談しやすい方法と地域から候補を選べます。
 
-<h2 id="consultation-options">無料相談・資料請求・費用から選ぶ</h2>
+<h2 id="consultation-options" tabindex="-1">無料相談・資料請求・費用から選ぶ</h2>
 
 {% assign p_40dai = site.posts | where_exp: "post", "post.path contains '40dai-konkatsu-kekkonsodanjo'" | first %}
 
@@ -37,7 +42,7 @@ faq:
   <li><a href="{{ p_40dai.url | relative_url }}?entry=compare#akanekai-request-flow"><strong>40代以降の資料請求を調べる</strong><span>茜会の地域・年齢条件</span></a></li>
 </ul>
 
-<h3 id="six-month-costs">活動期間をそろえて結婚相談所の料金を比べる</h3>
+<h3 id="six-month-costs" tabindex="-1">活動期間をそろえて結婚相談所の料金を比べる</h3>
 
 2026年12月5日に確認した通常料金で試算します。表示は税込です。フィオーレのお見合い・プロフィール掲載の費用は必要に応じて追加できます。割引、休会、途中退会にかかる費用は含みません。
 

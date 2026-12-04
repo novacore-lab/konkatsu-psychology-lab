@@ -16,6 +16,14 @@ layout: default
 
   <div class="pr-notice">{{ site.pr_notice }}</div>
 
+  {% if page.jump_links %}
+  <nav class="post-jump-links" aria-label="この記事の主要項目">
+    {% for item in page.jump_links %}
+    <a href="#{{ item.anchor | escape }}">{{ item.label | escape }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+
   {% if page.image %}
   <img class="post-eyecatch" src="{{ page.image | relative_url }}" alt="{{ page.title }}" width="1200" height="630">
   {% endif %}

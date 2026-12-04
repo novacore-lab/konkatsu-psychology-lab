@@ -72,6 +72,11 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
 .post-meta { font-size:13px; color:#6b7e88; }
 .pr-notice { border:1px solid #dae4e8; background:#f3f7f8; border-radius:3px; font-size:12px; padding:12px 16px; line-height:1.8; margin:22px 0; }
 .post-eyecatch { max-height:380px; object-fit:cover; border-radius:4px; }
+.post-jump-links { display:flex; flex-wrap:wrap; gap:8px; margin-block:0 16px; }
+.post-jump-links a { min-height:44px; display:inline-flex; align-items:center; padding:8px 12px; border:1px solid #537687; border-radius:8px; color:#173c50; background:#f3f7f8; font-size:14px; font-weight:750; text-decoration:none; }
+.post-jump-links a:first-child { background:#173c50; color:white; }
+.post-jump-links a:hover { text-decoration:underline; }
+.post-jump-links a:focus-visible { outline:2px solid #235e77; outline-offset:3px; }
 .post-content { font-size:17px; line-height:2; }
 .post-content h2 { font-size:25px; border-left:0; border-bottom:1px solid #cbd9df; background:none; padding:0 0 13px; margin-top:50px; }
 .post-content h3 { font-size:21px; }
