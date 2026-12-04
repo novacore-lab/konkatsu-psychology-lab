@@ -6,6 +6,7 @@
   const zoom = note.querySelector('#cnet-note-zoom');
   const result = note.querySelector('#cnet-note-result');
   const output = note.querySelector('#cnet-note-text');
+  const copy = note.querySelector('#cnet-note-copy');
   const status = note.querySelector('#cnet-note-status');
 
   function formatDate(value) {
@@ -41,15 +42,25 @@
   }
 
   note.addEventListener('input', updateNote);
-  note.querySelector('#cnet-note-copy').addEventListener('click', async () => {
-    if (!output.value) return;
+  copy.addEventListener('click', async () => {
+    const text = output.value;
+    if (!text) return;
+    copy.disabled = true;
+    status.textContent = '文面をコピーしています。';
     try {
-      await navigator.clipboard.writeText(output.value);
+      await navigator.clipboard.writeText(text);
+      if (text !== output.value) {
+        status.textContent = [status.textContent, '変更前の文面がコピーされました。入力を確認し、最新の文面をコピーし直してください。'].filter(Boolean).join(' ');
+        return;
+      }
       status.textContent = 'コピーしました。予約フォームの「ご予約希望日時」に貼り付けてください。';
     } catch {
+      if (text !== output.value) return;
       output.focus();
       output.select();
       status.textContent = '文面を選択しました。端末のコピー操作でコピーしてください。';
+    } finally {
+      copy.disabled = false;
     }
   });
   function openZoomNote() {
