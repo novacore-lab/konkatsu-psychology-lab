@@ -77,6 +77,36 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
 .post-content h3 { font-size:21px; }
 .post-content a:not([class]) { color:#235e77; }
 .post-content table { font-size:15px; }
+.post-content .consultation-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:14px 0 26px;
+  padding:0;
+  list-style:none;
+}
+.post-content .consultation-actions li { min-width:0; margin:0; }
+.post-content .consultation-actions a {
+  display:grid;
+  align-content:center;
+  gap:1px;
+  height:100%;
+  min-height:60px;
+  padding:8px 12px;
+  border:1px solid #cadbe1;
+  border-radius:8px;
+  background:#f6f9fa;
+  color:#173c50;
+  line-height:1.5;
+  text-decoration:none;
+}
+.post-content .consultation-actions strong { font-size:15px; text-decoration:underline; text-underline-offset:3px; }
+.post-content .consultation-actions span { color:#405a68; font-size:13px; }
+.post-content .consultation-actions a:hover { background:#e9f1f4; }
+.post-content .consultation-actions a:focus-visible { outline:2px solid #235e77; outline-offset:2px; }
+@media(max-width:480px) {
+  .post-content .consultation-actions { grid-template-columns:minmax(0,1fr); }
+}
 .marriage-cost-comparison { margin-block: 18px 22px; }
 .marriage-cost-control {
   display: flex;

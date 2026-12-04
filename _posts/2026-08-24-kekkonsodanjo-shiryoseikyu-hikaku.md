@@ -22,13 +22,14 @@ faq:
 
 {% assign p_40dai = site.posts | where_exp: "post", "post.path contains '40dai-konkatsu-kekkonsodanjo'" | first %}
 
-| 確認したいこと | 相談・資料請求の候補 |
-|---|---|
-| 来店とオンラインから相談方法を選びたい | [フィオーレの案内](#fiore-consultation) |
-| まず郵送やWEBパンフレットで読みたい | [フィオーレの資料請求の手順](#fiore-materials) |
-| 20代で初期費用の割引条件を見たい | [フィオーレの20代応援プラン](#fiore-twenties) |
-| 川崎・武蔵小杉・横浜周辺で担当者と話したい | [シーネットの無料相談の予約手順](#cnet-consultation) |
-| 40歳以上で、まず資料で料金やサポートを読みたい | [茜会の地域・年齢条件と無料資料請求の手順]({{ p_40dai.url | relative_url }}?entry=compare#akanekai-request-flow) |
+<ul class="consultation-actions" role="list" aria-labelledby="consultation-options">
+  <li><a href="#fiore-consultation"><strong>無料相談で話を聞く</strong><span>フィオーレの来店・Zoom相談</span></a></li>
+  <li><a href="#fiore-materials"><strong>先に資料を読む</strong><span>フィオーレのWEBパンフレット・郵送</span></a></li>
+  <li><a href="#six-month-costs"><strong>活動費を比べる</strong><span>3か月・6か月・12か月で試算</span></a></li>
+  <li><a href="#fiore-twenties"><strong>20代の初期費用を見る</strong><span>フィオーレの割引条件</span></a></li>
+  <li><a href="#cnet-consultation"><strong>川崎・横浜周辺で相談する</strong><span>シーネットの来店・Zoom相談</span></a></li>
+  <li><a href="{{ p_40dai.url | relative_url }}?entry=compare#akanekai-request-flow"><strong>40代以降の資料請求を調べる</strong><span>茜会の地域・年齢条件</span></a></li>
+</ul>
 
 <h3 id="six-month-costs">活動期間をそろえて結婚相談所の料金を比べる</h3>
 
