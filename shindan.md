@@ -554,7 +554,7 @@ image:
     } else if (asksForMaterials) {
       actionDescription = ' aria-describedby="shindan-materials-qualification"';
       var materialsQualification = useMaterialsGuide
-        ? 'この紹介は対象地域にお住まいの40歳以上の独身の方向けです。郵送かメールを選べます。西日本の入会年齢は案内先で確認できます。'
+        ? '資料請求の紹介対象は、東京・神奈川・埼玉・千葉・大阪・京都・滋賀・兵庫・奈良・和歌山にお住まいの40歳以上の独身の方です。郵送かメールを選べます。<br>西日本の入会年齢は男性50歳以上・女性45歳以上です。'
         : 'この紹介は20〜64歳で、対象地域と入会資格に合う初めての方向けです。WEBパンフレットか郵送を選べます。';
       qualification = '<p class="shindan-shortcut shindan-qualification" id="shindan-materials-qualification">' + materialsQualification + '</p>';
     }
