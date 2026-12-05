@@ -27,7 +27,7 @@ image:
 {% assign p_shinri = site.posts | where_exp: "post", "post.path contains 'konkatsu-umakuikanai-shinri'" | first %}
 
 <section class="shindan-hero">
-  <div class="hero-bg" style="--hero-image: url('{{ '/assets/img/hero/consultation-1.jpg' | relative_url }}');"></div>
+  <div class="hero-bg"></div>
   <div class="wrap shindan-hero-inner">
     <p class="hero-eyebrow">無料 ・ 約30秒</p>
     <h1>あなたに合う婚活サービス<span class="accent">診断</span></h1>
@@ -54,7 +54,11 @@ image:
 
 <style>
 .shindan-hero { position: relative; overflow: hidden; padding: 0; color: #fdf8ec; background: var(--navy-800); }
-.shindan-hero .hero-bg { opacity: 0.32; background-position: center 30%; }
+.shindan-hero .hero-bg {
+  opacity: 0.32; background-position: center 30%;
+  background-image: url('{{ '/assets/img/hero/consultation-1.jpg' | relative_url }}');
+  background-image: image-set(url('{{ '/assets/img/hero/consultation-1.webp' | relative_url }}') type('image/webp'), url('{{ '/assets/img/hero/consultation-1.jpg' | relative_url }}') type('image/jpeg'));
+}
 .shindan-hero::after {
   content: "";
   position: absolute; inset: 0;

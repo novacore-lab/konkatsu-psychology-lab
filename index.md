@@ -16,7 +16,15 @@ description: "婚活サービス選びを心理学の視点で整理。無料の
       <p class="hero-caption">無料・登録不要 ／ 5つの質問・約30秒</p>
       {% if consultation_guide %}<p class="hero-caption"><a class="text-link" href="{{ consultation_guide.url | relative_url }}?entry=home#consultation-options">結婚相談所の料金と無料相談を確認する</a></p>{% endif %}
     </div>
-    <figure class="editorial-hero-visual"><img src="{{ '/assets/img/hero/editorial-couple.jpg' | relative_url }}" alt="カフェで落ち着いて会話する二人のイメージ" width="1536" height="1024" fetchpriority="high"><figcaption><span>OUR POINT OF VIEW</span>出会いの数より、選び方を大切に。</figcaption></figure>
+    <figure class="editorial-hero-visual">
+      <picture>
+        <source type="image/webp"
+                srcset="{{ '/assets/img/hero/editorial-couple-816.webp' | relative_url }} 816w, {{ '/assets/img/hero/editorial-couple-1536.webp' | relative_url }} 1536w"
+                sizes="(max-width: 640px) max(390px, calc(100vw - 44px)), (max-width: 1100px) calc(50vw - 46px), (max-width: 1216px) calc(50vw - 59px), 541px">
+        <img src="{{ '/assets/img/hero/editorial-couple.jpg' | relative_url }}" alt="カフェで落ち着いて会話する二人のイメージ" width="1536" height="1024" fetchpriority="high">
+      </picture>
+      <figcaption><span>OUR POINT OF VIEW</span>出会いの数より、選び方を大切に。</figcaption>
+    </figure>
   </section>
   <nav class="topic-nav" aria-label="カテゴリーから探す">
     <a href="{{ '/category/matching-app/' | relative_url }}"><span class="topic-number">01</span><strong>アプリを選ぶ</strong><span>目的・使い方から比較</span><b aria-hidden="true">↗</b></a>
