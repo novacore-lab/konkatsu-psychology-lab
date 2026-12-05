@@ -9,6 +9,7 @@
   const extras = comparison.querySelector('.marriage-cost-extras');
   const smartMeetings = comparison.querySelector('#marriage-cost-smart');
   const limitedMeetings = comparison.querySelector('#marriage-cost-limited');
+  const cnetShortMeetings = comparison.querySelector('#marriage-cost-cnet-short');
   const limitedProfile = comparison.querySelector('#marriage-cost-profile');
   const ongoingHeading = comparison.querySelector('[data-ongoing]');
   const marriedHeading = comparison.querySelector('[data-married]');
@@ -17,6 +18,8 @@
     initial: Number(row.dataset.initial),
     monthly: Number(row.dataset.monthly),
     marriageFee: Number(row.dataset.marriageFee),
+    earlyMarriageFee: Number(row.dataset.earlyMarriageFee ?? row.dataset.marriageFee),
+    earlyMarriageMonths: Number(row.dataset.earlyMarriageMonths ?? 0),
     plan: row.dataset.plan,
     matchFee: Number(row.dataset.matchFee ?? 0),
     profileFee: Number(row.dataset.profileFee ?? 0),
@@ -27,7 +30,7 @@
     married: row.cells[2],
   }));
   const yen = new Intl.NumberFormat('ja-JP');
-  const meetingInputs = [smartMeetings, limitedMeetings];
+  const meetingInputs = [smartMeetings, limitedMeetings, cnetShortMeetings].filter(Boolean);
 
   function setStatus(message, error = false) {
     status.toggleAttribute('data-error', error);
@@ -36,7 +39,7 @@
 
   function showCosts() {
     const months = Number(duration.value);
-    if (![3, 6, 12].includes(months)) return;
+    if (![3, 4, 5, 6, 12].includes(months)) return;
     for (const input of meetingInputs) {
       if (input.validity.valid) input.removeAttribute('aria-invalid');
       else input.setAttribute('aria-invalid', 'true');
@@ -45,7 +48,11 @@
       setStatus('件数は0以上の整数で入力してください。前回の試算を表示しています。', true);
       return;
     }
-    const meetings = { smart: Number(smartMeetings.value), limited: Number(limitedMeetings.value) };
+    const meetings = {
+      smart: Number(smartMeetings.value),
+      limited: Number(limitedMeetings.value),
+      'cnet-short': Number(cnetShortMeetings?.value ?? 0),
+    };
     const includesFioreDiscount = Boolean(fioreSiteDiscount?.checked);
     const includesCnetDiscount = Boolean(cnetFirstMonth?.checked);
     const results = plans.map(plan => {
@@ -55,7 +62,8 @@
       const fioreDiscount = includesFioreDiscount ? plan.fioreDiscount : 0;
       const initial = plan.initial - fioreDiscount;
       const ongoing = initial + paidMonths * plan.monthly + additional;
-      return { plan, additional, firstMonthFree, paidMonths, fioreDiscount, ongoing, married: ongoing + plan.marriageFee };
+      const marriageFee = months <= plan.earlyMarriageMonths ? plan.earlyMarriageFee : plan.marriageFee;
+      return { plan, additional, firstMonthFree, paidMonths, fioreDiscount, ongoing, married: ongoing + marriageFee };
     });
     if (results.some(result => !Number.isSafeInteger(result.married))) {
       setStatus('入力された件数では試算できません。前回の試算を表示しています。', true);
@@ -74,7 +82,7 @@
       plan.married.textContent = yen.format(married) + '円';
     }
     setStatus(months + 'か月の料金を表示しました。' +
-      (hasAdditional ? 'フィオーレに選んだ追加費用を含みます。' : '') +
+      (hasAdditional ? '入力した追加費用を含みます。' : '') +
       (includesFioreDiscount ? 'フィオーレに公式サイト割を反映しています。' : '') +
       (includesCnetDiscount ? 'シーネットは入会月の月額支払額を差し引いています。' : ''));
   }
