@@ -549,8 +549,9 @@ image:
     var actionDescription = useSeniorConsultation ? ' aria-describedby="shindan-akanekai-form"' : '';
     var qualification = '';
     if (useFreeTrial) {
-      actionDescription = ' aria-describedby="shindan-bridalnet-qualification"';
-      qualification = '<p class="shindan-shortcut shindan-qualification" id="shindan-bridalnet-qualification">20歳以上の独身の方が対象です。男性は定職に就いていることが条件です。トライアルに期限はありません。</p>';
+      actionDescription = ' aria-describedby="shindan-bridalnet-qualification shindan-bridalnet-message"';
+      qualification = '<p class="shindan-shortcut shindan-qualification" id="shindan-bridalnet-qualification">20歳以上の独身の方が対象です。男性は定職に就いていることが条件です。トライアルに期限はありません。</p>' +
+        '<p class="shindan-shortcut shindan-qualification" id="shindan-bridalnet-message">写真はぼかして表示されます。本人証明の承認後、無料でやり取りできるメッセージは3往復までです。連絡先交換は有料プランの機能で、メッセージ5往復が条件です。</p>';
     } else if (asksForMaterials) {
       actionDescription = ' aria-describedby="shindan-materials-qualification shindan-materials-preparation"';
       var materialsQualification = useMaterialsGuide
