@@ -441,11 +441,9 @@ image:
     var useAreaBooking = useAreaGuide && wantsBookingGuide && !useSeniorConsultation;
     var showBookingGuide = wantsBookingGuide && !useAreaGuide;
     var canOpenFioreDirectly = useFioreOnline || showBookingGuide || useAreaBooking;
-    var asksForMaterials = state.answers.some(function (answer) {
-      return answer.showMaterialsGuide;
-    });
-    var useMaterialsGuide = useAreaGuide && asksForMaterials;
-    var useFioreMaterials = hasConsultationResult && !useAreaGuide && asksForMaterials;
+    var asksForMaterials = state.answers[4].showMaterialsGuide;
+    var useMaterialsGuide = asksForMaterials && state.answers[3].showConsultationByArea;
+    var useFioreMaterials = asksForMaterials && !useMaterialsGuide;
     var usePartyGuide = state.answers[4].showPartyGuide;
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
@@ -491,16 +489,16 @@ image:
       actionText = "無料トライアルの条件を見る（PR） →";
       recommendation = "ブライダルネットでプロフィールを無料検索";
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">診断で出た傾向に合うサービスの解説も読む</a></p>';
+    } else if (useMaterialsGuide) {
+      actionHref = LINKS.materials;
+      actionText = "茜会の資料請求の対象と手順を見る（PR） →";
+      recommendation = "料金や活動の流れを相談所の資料で確認する";
+      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">ほかの相談先を地域別に見る</a></p>';
+      if (bookingAgeGroup !== "65plus") {
+        readingLink += '<p class="shindan-shortcut"><a id="shindan-fiore-materials" href="' + LINKS.fioreMaterials + '">茜会の対象地域・年齢に当てはまらない方は、フィオーレの資料条件を確認する（PR）</a></p>';
+      }
     } else if (useAreaGuide) {
-      if (useMaterialsGuide) {
-        actionHref = LINKS.materials;
-        actionText = "茜会の資料請求の対象と手順を見る（PR） →";
-        recommendation = "料金や活動の流れを相談所の資料で確認する";
-        readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.dai40 + '">ほかの相談先を地域別に見る</a></p>';
-        if (bookingAgeGroup !== "65plus") {
-          readingLink += '<p class="shindan-shortcut"><a id="shindan-fiore-materials" href="' + LINKS.fioreMaterials + '">茜会の対象地域・年齢に当てはまらない方は、フィオーレの資料条件を確認する（PR）</a></p>';
-        }
-      } else if (useAreaBooking) {
+      if (useAreaBooking) {
         actionHref = LINKS.booking;
         actionText = fioreGuideText;
         recommendation = "来店かZoomを選べる無料相談";
@@ -524,6 +522,9 @@ image:
       actionHref = LINKS.consultation;
       actionText = "料金・無料相談の候補を見る →";
       recommendation = "料金やサポートを比べられる結婚相談所";
+    }
+    if (asksForMaterials && !hasConsultationResult) {
+      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">診断で出た傾向に合うサービスの解説も読む</a></p>';
     }
     if (!useFreeTrial && (prefersConsultation || showBookingGuide && !hasConsultationResult) && !bookingAgeGroup && !usePartyGuide) {
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
@@ -550,6 +551,12 @@ image:
     if (useFreeTrial) {
       actionDescription = ' aria-describedby="shindan-bridalnet-qualification"';
       qualification = '<p class="shindan-shortcut shindan-qualification" id="shindan-bridalnet-qualification">20歳以上の独身の方が対象です。男性は定職に就いていることが条件です。トライアルに期限はありません。</p>';
+    } else if (asksForMaterials) {
+      actionDescription = ' aria-describedby="shindan-materials-qualification"';
+      var materialsQualification = useMaterialsGuide
+        ? 'この紹介は対象地域にお住まいの40歳以上の独身の方向けです。郵送かメールを選べます。西日本の入会年齢は案内先で確認できます。'
+        : 'この紹介は20〜64歳で、対象地域と入会資格に合う初めての方向けです。WEBパンフレットか郵送を選べます。';
+      qualification = '<p class="shindan-shortcut shindan-qualification" id="shindan-materials-qualification">' + materialsQualification + '</p>';
     }
     var nextStep = qualification + '<a class="shindan-reco-btn"' + consultationId + actionDescription + ' href="' + actionHref + '">' + actionText + '</a>';
     if (canOpenFioreDirectly) {

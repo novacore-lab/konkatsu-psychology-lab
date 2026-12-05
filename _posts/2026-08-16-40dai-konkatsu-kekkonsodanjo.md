@@ -31,7 +31,7 @@ faq:
 - **65歳以上で相談したい方。** [茜会の来店・オンライン相談の手順へ](#akanekai-senior-consultation)。
 - **川崎・武蔵小杉・横浜周辺で相談したい方。** [シーネットの来店先・Zoom相談と予約手順を見る（PRを含みます）]({{ p_hikaku.url | relative_url }}#cnet-consultation)。
 
-<h3 id="akanekai-request-flow">茜会の無料資料を取り寄せる</h3>
+<h3 id="akanekai-request-flow" tabindex="-1">茜会の無料資料を取り寄せる</h3>
 
 この紹介の対象は、**40歳以上で、東京・神奈川・埼玉・千葉・大阪・京都・滋賀・兵庫・奈良・和歌山にお住まいの独身の方**です。西日本で入会できる年齢は男性50歳以上・女性45歳以上です。
 
