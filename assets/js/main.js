@@ -99,6 +99,37 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
+  /* Keep keyboard focus clear of the fixed controls at the bottom. */
+  var bottomControls = [floating, backToTop].filter(Boolean);
+  document.addEventListener('focusin', function (event) {
+    var target = event.target;
+    if (!target.matches('main :focus-visible, .site-footer :focus-visible')) return;
+
+    function keepFocusVisible() {
+      if (document.activeElement !== target) return;
+      var bounds = target.getBoundingClientRect();
+      var clearBottom = window.innerHeight;
+      bottomControls.forEach(function (control) {
+        if (!control.classList.contains('is-visible')) return;
+        var rect = control.getBoundingClientRect();
+        // Use the final position even while the control is sliding into view.
+        if (bounds.right > rect.left && bounds.left < rect.right) {
+          var top = window.innerHeight - parseFloat(window.getComputedStyle(control).bottom) - rect.height;
+          clearBottom = Math.min(clearBottom, top - 8);
+        }
+      });
+      if (clearBottom < window.innerHeight && bounds.bottom > clearBottom) {
+        window.scrollBy({ top: bounds.bottom - clearBottom, behavior: 'instant' });
+      }
+    }
+
+    window.requestAnimationFrame(function () {
+      keepFocusVisible();
+      // Scrolling may bring the diagnosis banner into view on the next frame.
+      window.requestAnimationFrame(keepFocusVisible);
+    });
+  });
+
   /* ---- Header shadow on scroll ---- */
   var header = document.querySelector('.site-header');
   if (header) {
