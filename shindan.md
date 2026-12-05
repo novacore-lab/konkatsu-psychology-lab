@@ -431,7 +431,8 @@ image:
     var wantsBookingGuide = state.answers.some(function (answer) {
       return answer.showBookingGuide;
     });
-    var showConsultationOptions = hasConsultationResult || wantsBookingGuide;
+    var useFreeTrial = state.answers[2].prefersFreeTrial && state.answers[4].prefersSelfPaced;
+    var showConsultationOptions = !useFreeTrial && (hasConsultationResult || wantsBookingGuide);
     var useAreaGuide = showConsultationOptions && state.answers.some(function (answer) {
       return answer.showConsultationByArea;
     });
@@ -445,7 +446,6 @@ image:
     });
     var useMaterialsGuide = useAreaGuide && asksForMaterials;
     var useFioreMaterials = hasConsultationResult && !useAreaGuide && asksForMaterials;
-    var useFreeTrial = primaryKey === "marrish" && state.answers[2].prefersFreeTrial && state.answers[4].prefersSelfPaced;
     var usePartyGuide = state.answers[4].showPartyGuide;
     var actionHref = LINKS[primary.link];
     var actionText = primary.action || "詳しく見る →";
@@ -486,6 +486,11 @@ image:
       if (primary.link !== "otona") {
         readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">診断で出た傾向に合うサービスの解説も読む</a></p>';
       }
+    } else if (useFreeTrial) {
+      actionHref = LINKS.bridalnetTrial;
+      actionText = "無料トライアルの条件を見る（PR） →";
+      recommendation = "ブライダルネットでプロフィールを無料検索";
+      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">診断で出た傾向に合うサービスの解説も読む</a></p>';
     } else if (useAreaGuide) {
       if (useMaterialsGuide) {
         actionHref = LINKS.materials;
@@ -519,16 +524,11 @@ image:
       actionHref = LINKS.consultation;
       actionText = "料金・無料相談の候補を見る →";
       recommendation = "料金やサポートを比べられる結婚相談所";
-    } else if (useFreeTrial) {
-      actionHref = LINKS.bridalnetTrial;
-      actionText = "ブライダルネットで無料でできることを見る（PR） →";
-      recommendation = "プロフィール検索を無料で試せる婚活サービス";
-      readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.marrish + '">マリッシュの使い方・会員層も確認する</a></p>';
     }
-    if ((prefersConsultation || showBookingGuide && !hasConsultationResult) && !bookingAgeGroup && !usePartyGuide) {
+    if (!useFreeTrial && (prefersConsultation || showBookingGuide && !hasConsultationResult) && !bookingAgeGroup && !usePartyGuide) {
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS[primary.link] + '">このタイプに合うサービスの解説を読む</a></p>';
     }
-    if (primaryKey === "partner" && !bookingAgeGroup && !usePartyGuide) {
+    if (!useFreeTrial && primaryKey === "partner" && !bookingAgeGroup && !usePartyGuide) {
       readingLink += '<p class="shindan-shortcut"><a id="shindan-partner-eq" href="' + LINKS.partnerEq + '">無料婚活EQ診断の対象条件と申込手順を見る（PRを含む）</a>。外部の診断で、結果の送付先を入力します。</p>';
     }
     if (!usePartyGuide && showConsultationOptions && state.answers.some(function (answer) { return answer.showPlanGuide; })) {
@@ -545,8 +545,13 @@ image:
       showConsultationOptions ? ' id="shindan-consultation"' : '';
 
     var guideLink = '<a' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>';
-    var consultationDescription = useSeniorConsultation ? ' aria-describedby="shindan-akanekai-form"' : '';
-    var nextStep = '<a class="shindan-reco-btn"' + consultationId + consultationDescription + ' href="' + actionHref + '">' + actionText + '</a>';
+    var actionDescription = useSeniorConsultation ? ' aria-describedby="shindan-akanekai-form"' : '';
+    var qualification = '';
+    if (useFreeTrial) {
+      actionDescription = ' aria-describedby="shindan-bridalnet-qualification"';
+      qualification = '<p class="shindan-shortcut shindan-qualification" id="shindan-bridalnet-qualification">20歳以上の独身の方が対象です。男性は定職に就いていることが条件です。トライアルに期限はありません。</p>';
+    }
+    var nextStep = qualification + '<a class="shindan-reco-btn"' + consultationId + actionDescription + ' href="' + actionHref + '">' + actionText + '</a>';
     if (canOpenFioreDirectly) {
       nextStep = fioreBookingLink(useFioreOnline, true) + '<p class="shindan-shortcut">' + guideLink + '</p>';
     } else if (useOnlineGuide && !useSeniorConsultation) {
