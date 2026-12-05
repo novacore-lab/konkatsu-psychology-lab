@@ -161,7 +161,7 @@ faq:
   </div>
   <p id="cnet-note-status" role="status"></p>
 </details>
-<script defer src="{{ '/assets/js/cnet-booking-note.js' | relative_url }}?v=20261205-copy-current-note"></script>
+<script defer src="{{ '/assets/js/cnet-booking-note.js' | relative_url }}?v=20261205-future-booking-times"></script>
 
 <h4 id="cnet-booking-routes" tabindex="-1">シーネットの予約先</h4>
 
