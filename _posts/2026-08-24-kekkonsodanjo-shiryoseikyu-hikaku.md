@@ -46,6 +46,8 @@ faq:
 
 2026年12月5日に確認した通常料金で試算します。表示は税込です。フィオーレのお見合い・プロフィール掲載の費用は必要に応じて追加できます。休会や途中退会にかかる費用は別途確認してください。
 
+<p id="fiore-cost-discount-help">フィオーレは公式サイトのフォームで来店・Zoom相談を予約すると、入会登録費が33,000円から16,500円になります。 <a href="#fiore-reservation-discount">公式サイト割の条件と予約先</a></p>
+
 シーネットの入会月の月額支払額は、公式サイトから直接無料相談を予約した場合に無料となります。PRリンク経由は対象外です。[シーネットの予約先と特典の条件](#cnet-booking-routes)
 
 <div class="marriage-cost-comparison" id="marriage-cost-comparison">
@@ -57,6 +59,7 @@ faq:
       <option value="12">12か月</option>
     </select>
     <span class="marriage-cost-status" role="status"></span>
+    <label class="marriage-cost-check"><input id="marriage-cost-fiore-site" type="checkbox" aria-controls="marriage-cost-table" aria-describedby="fiore-cost-discount-help"> フィオーレの公式サイト割</label>
     <label class="marriage-cost-check"><input id="marriage-cost-cnet-first-month" type="checkbox" aria-controls="marriage-cost-table"> シーネットの入会月無料を反映する</label>
   </div>
   <details class="marriage-cost-extras" hidden>
@@ -75,14 +78,14 @@ faq:
     <caption>4コースの税込試算</caption>
     <thead><tr><th scope="col">相談所・コース</th><th scope="col" data-ongoing>初期費用＋月会費6回</th><th scope="col" data-married>6か月目に成婚退会</th></tr></thead>
     <tbody>
-      <tr data-initial="126500" data-monthly="17600" data-marriage-fee="220000" data-plan="smart" data-match-fee="3300"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>スマート</a></th><td>232,100円</td><td>452,100円</td></tr>
-      <tr data-initial="33000" data-monthly="9900" data-marriage-fee="110000" data-plan="limited" data-match-fee="5500" data-profile-fee="33000"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>リミテッド プラン2</a></th><td>92,400円</td><td>202,400円</td></tr>
+      <tr data-initial="126500" data-monthly="17600" data-marriage-fee="220000" data-plan="smart" data-match-fee="3300" data-fiore-site-discount="16500"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>スマート</a></th><td>232,100円</td><td>452,100円</td></tr>
+      <tr data-initial="33000" data-monthly="9900" data-marriage-fee="110000" data-plan="limited" data-match-fee="5500" data-profile-fee="33000" data-fiore-site-discount="16500"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>リミテッド プラン2</a></th><td>92,400円</td><td>202,400円</td></tr>
       <tr data-initial="100000" data-monthly="8000" data-marriage-fee="200000" data-cnet-first-month><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金あり</a></th><td>148,000円</td><td>348,000円</td></tr>
       <tr data-initial="0" data-monthly="15000" data-marriage-fee="200000" data-cnet-first-month><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金分割払い</a></th><td>90,000円</td><td>290,000円</td></tr>
     </tbody>
   </table>
 </div>
-<script defer src="{{ '/assets/js/marriage-cost-comparison.js' | relative_url }}?v=20261205-cnet-first-month"></script>
+<script defer src="{{ '/assets/js/marriage-cost-comparison.js' | relative_url }}?v=20261205-official-booking-discounts"></script>
 
 表は、選んだ期間に支払う金額の試算です。成婚せずに退会するときの精算額は含みません。相談するときは、候補のプランと活動期間を伝え、追加費用も含めて見積もりを確認してください。[フィオーレの無料相談の手順](#fiore-consultation) · [シーネットの無料相談の手順](#cnet-consultation)
 
@@ -190,7 +193,7 @@ faq:
 
 公式トップの「来店予約」から、来店または自宅でのZoom相談を選べます。フォームの「ご希望の相談方法」で、自宅からZoomで相談する方は「オンライン相談」、店舗で相談する方は「ご来店」を選びます。
 
-<div id="fiore-reservation-discount">
+<div id="fiore-reservation-discount" tabindex="-1">
   <h4>公式フォームからの予約で使える割引</h4>
   <p>フィオーレの公式フォームで来店かZoomを予約すると、入会登録費は税込33,000円から16,500円になります。全コースが対象です。</p>
   <p data-show-before="2026-12-29T00:00:00+09:00">2026年12月28日までにフィオーレコースに入会する方は、キャンペーンで入会登録費が0円です。他の割引との併用はできません。初期サポート費や月会費はコースごとに確認してください。</p>

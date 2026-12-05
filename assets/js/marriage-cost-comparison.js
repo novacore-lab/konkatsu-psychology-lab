@@ -4,6 +4,7 @@
 
   const control = comparison.querySelector('.marriage-cost-control');
   const duration = comparison.querySelector('#marriage-cost-months');
+  const fioreSiteDiscount = comparison.querySelector('#marriage-cost-fiore-site');
   const cnetFirstMonth = comparison.querySelector('#marriage-cost-cnet-first-month');
   const extras = comparison.querySelector('.marriage-cost-extras');
   const smartMeetings = comparison.querySelector('#marriage-cost-smart');
@@ -19,6 +20,7 @@
     plan: row.dataset.plan,
     matchFee: Number(row.dataset.matchFee ?? 0),
     profileFee: Number(row.dataset.profileFee ?? 0),
+    fioreDiscount: Number(row.dataset.fioreSiteDiscount ?? 0),
     cnetFirstMonth: row.hasAttribute('data-cnet-first-month'),
     ongoing: row.cells[1],
     married: row.cells[2],
@@ -33,11 +35,13 @@
       return;
     }
     const meetings = { smart: Number(smartMeetings.value), limited: Number(limitedMeetings.value) };
+    const includesFioreDiscount = Boolean(fioreSiteDiscount?.checked);
     const includesCnetDiscount = Boolean(cnetFirstMonth?.checked);
     const results = plans.map(plan => {
       const additional = (meetings[plan.plan] ?? 0) * plan.matchFee + (limitedProfile.checked ? plan.profileFee : 0);
       const paidMonths = includesCnetDiscount && plan.cnetFirstMonth ? months - 1 : months;
-      const ongoing = plan.initial + paidMonths * plan.monthly + additional;
+      const initial = plan.initial - (includesFioreDiscount ? plan.fioreDiscount : 0);
+      const ongoing = initial + paidMonths * plan.monthly + additional;
       return { plan, additional, ongoing, married: ongoing + plan.marriageFee };
     });
     if (results.some(result => !Number.isSafeInteger(result.married))) {
@@ -46,7 +50,7 @@
     }
     const hasAdditional = results.some(result => result.additional > 0);
     ongoingHeading.textContent = hasAdditional ? months + 'か月の支払額（追加費用込み）'
-      : includesCnetDiscount ? months + 'か月の支払額' : '初期費用＋月会費' + months + '回';
+      : includesFioreDiscount || includesCnetDiscount ? months + 'か月の支払額' : '初期費用＋月会費' + months + '回';
     marriedHeading.textContent = months + 'か月目に成婚退会';
     for (const { plan, ongoing, married } of results) {
       plan.ongoing.textContent = yen.format(ongoing) + '円';
@@ -54,11 +58,13 @@
     }
     status.textContent = months + 'か月の料金を表示しました。' +
       (hasAdditional ? 'フィオーレに選んだ追加費用を含みます。' : '') +
+      (includesFioreDiscount ? 'フィオーレに公式サイト割を反映しています。' : '') +
       (includesCnetDiscount ? 'シーネットは入会月の月額支払額を差し引いています。' : '');
   }
 
   showCosts();
   duration.addEventListener('change', showCosts);
+  fioreSiteDiscount?.addEventListener('change', showCosts);
   cnetFirstMonth?.addEventListener('change', showCosts);
   extras.addEventListener('input', showCosts);
   control.hidden = false;
