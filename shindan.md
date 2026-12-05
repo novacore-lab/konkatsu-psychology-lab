@@ -400,17 +400,19 @@ image:
     var placement = online ? "quiz-online" : "quiz-direct";
     var tracking = online ? "quizonline" : "quizdirect";
     var title = online ? "フィオーレの無料Zoom相談の案内を見る（PR）" : "フィオーレの無料相談の案内を見る（PR）";
-    var qualification = online
-      ? "この紹介は20〜64歳で初めての方向けです。ボタンからフィオーレ公式サイトを開き、「来店予約」で「オンライン相談」を選びます。"
-      : "この紹介は20〜64歳で初めての方向けです。ボタンからフィオーレ公式サイトを開き、「来店予約」で来店かZoomを選びます。";
+    var formSelection = online
+      ? "公式サイトの「来店予約」で「オンライン相談」と都道府県を選びます。"
+      : "公式サイトの「来店予約」で、来店なら希望店舗、Zoomなら都道府県を選びます。";
     var schedule = document.getElementById("shindan-fiore-schedule");
     var notice = schedule && schedule.content.querySelector("[data-show-before]");
     var currentNotice = notice && Date.now() < Date.parse(notice.getAttribute("data-show-before"))
       ? schedule.innerHTML : "";
     return '<div data-affiliate-service="fiore" data-affiliate-placement="' + placement + '">' +
-      '<p class="shindan-shortcut shindan-qualification">' + qualification + '</p>' +
+      '<p class="shindan-shortcut shindan-qualification" id="shindan-fiore-qualification">20〜64歳で、対象地域・入会資格に合う初めての方向けです。</p>' +
+      '<p class="shindan-shortcut shindan-qualification" id="shindan-fiore-form">' + formSelection +
+      '希望日時・氏名・電話番号・メールアドレスなどを入力します。</p>' +
       currentNotice +
-      '<a class="' + (primary ? 'shindan-reco-btn' : 'shindan-online-option') + '" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=' + tracking +
+      '<a class="' + (primary ? 'shindan-reco-btn' : 'shindan-online-option') + '" aria-describedby="shindan-fiore-qualification shindan-fiore-form" href="https://px.a8.net/svt/ejp?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE&amp;id1=web&amp;id2=' + tracking +
       '&amp;id3=fiorequiz&amp;id4=fioretext" rel="sponsored nofollow">' + title + '</a>' +
       '<img class="aff-cta-pixel" src="https://www17.a8.net/0.gif?a8mat=4BA7XB+6TW68Y+2RIS+BWVTE" width="1" height="1" alt="">' +
       '</div>';
