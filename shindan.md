@@ -148,6 +148,7 @@ image:
 .shindan-reco-btn:hover { background: var(--navy-700); text-decoration: none; }
 .shindan-reco.is-primary .shindan-reco-btn { background: linear-gradient(135deg, var(--gold-400), var(--gold-500)); color: var(--navy-900); }
 .shindan-reco .shindan-shortcut { margin: 10px 0 0; font-size: 13px; line-height: 1.65; }
+.shindan-reco #shindan-consultation-question { margin: 0 0 12px; }
 .shindan-reco .shindan-qualification { margin: 0 0 9px; }
 .shindan-reco .fiore-booking-window { margin: 0 0 10px; font-size: .875rem; line-height: 1.55; }
 .shindan-reco .fiore-booking-window strong { display: block; margin-bottom: 2px; }
@@ -229,10 +230,14 @@ image:
     {
       text: "婚活で一番ストレスに感じそうなのは？",
       options: [
-        { label: "選択肢が多すぎて決められないこと", scores: { partner: 2, hikaku: 1 } },
-        { label: "自分のペースを乱されること", scores: { marrish: 2 } },
-        { label: "出会うきっかけ・後押しが足りないこと", scores: { otona: 2 } },
-        { label: "何から比較すればいいか分からないこと", scores: { hikaku: 2 } }
+        { label: "選択肢が多すぎて決められないこと", scores: { partner: 2, hikaku: 1 },
+          consultationQuestion: "相手に求める条件が多いとき、最初の候補はどう絞りますか？" },
+        { label: "自分のペースを乱されること", scores: { marrish: 2 },
+          consultationQuestion: "面談や連絡の頻度は自分で決められますか？" },
+        { label: "出会うきっかけ・後押しが足りないこと", scores: { otona: 2 },
+          consultationQuestion: "入会して最初のお見合いまで、どんなサポートがありますか？" },
+        { label: "何から比較すればいいか分からないこと", scores: { hikaku: 2 },
+          consultationQuestion: "初期費用・月会費・成婚料のほかに、どんな費用がかかることがありますか？" }
       ]
     },
     {
@@ -583,6 +588,10 @@ image:
         '<a class="shindan-online-option" id="shindan-local-booking" aria-describedby="shindan-local-consultation-detail" href="' +
         localGuide + '">' + localAction + '</a></div>';
     }
+    var consultationQuestion = wantsBookingGuide || useOnlineGuide
+      ? '<p class="shindan-shortcut" id="shindan-consultation-question"><strong>相談での質問例</strong><br>「' +
+        state.answers[1].consultationQuestion + '」</p>'
+      : '';
 
     var html =
       '<div class="shindan-result">' +
@@ -592,6 +601,7 @@ image:
       '<div class="shindan-reco is-primary">' +
       '<p class="shindan-reco-label">次に確認すること</p>' +
       '<p class="shindan-reco-title">' + recommendation + '</p>' +
+      consultationQuestion +
       nextStep +
       readingLink +
       '</div>' +
