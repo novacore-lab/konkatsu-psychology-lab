@@ -141,8 +141,7 @@ faq:
   <h4>無料相談を申し込む前に</h4>
   <p>入会できる年齢は20歳以上で、上限はありません。 <a href="https://1122.yokohama/faq/">シーネット公式FAQ</a></p>
   <p>来店・Zoomは同じフォームです。Zoomの場合は希望日時欄に「Zoom希望」と添え、相談時にカメラをオンにします。</p>
-  <p><strong>入会月の特典。</strong> 公式サイトから直接申し込むと入会月の月額支払額が無料になります。PRリンク経由の申込みは対象外です。</p>
-  <p><a href="#cnet-booking-routes">予約先を選ぶ</a>・<a href="https://1122.yokohama/services/pricelist/">特典の条件</a>・<a href="https://1122.yokohama/event/">Zoomの詳細</a></p>
+  <p><a href="#cnet-booking-routes">予約先と入会月の特典を確認する</a>・<a href="https://1122.yokohama/event/">Zoomの詳細</a></p>
 </div>
 
 <details class="cnet-booking-note" id="cnet-booking-note" hidden>
@@ -173,11 +172,18 @@ faq:
 
 <h4 id="cnet-booking-routes" tabindex="-1">シーネットの予約先</h4>
 
-<p><a href="https://1122.yokohama/contact-form/" data-official-consultation="cnet">公式の予約フォームを開く</a> · <a href="https://1122.yokohama/services/pricelist/">公式サイトの特典の条件</a></p>
+<p>来店・Zoomの相談は無料です。相談後に入会するかを決められます。</p>
+
+<div class="cnet-booking-note">
+  <h5>公式サイトから直接予約</h5>
+  <p id="cnet-official-reservation-term">公式フォームから初回の無料相談を直接予約して入会すると、全コースで入会月の月額支払額が無料になります。</p>
+  <p><a class="cnet-note-next" href="https://1122.yokohama/contact-form/" data-official-consultation="cnet" aria-describedby="cnet-official-reservation-term">公式の予約フォームを開く</a></p>
+  <p><a href="https://1122.yokohama/services/pricelist/">シーネット公式の特典条件</a> · <a href="#six-month-costs">入会後の費用を比べる</a></p>
+</div>
 
 {% include affiliate-cta.html
   name="シーネット結婚相談所"
-  tagline="横浜市鶴見区矢向での来店相談と、Zoomでの無料相談を案内しています。"
+  tagline="横浜市鶴見区矢向での来店相談と、Zoomでの無料相談を案内しています。この紹介リンクから予約して入会した場合は、入会月から月額支払額がかかります。"
   url="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.8717.12349&dna=145435"
   img="https://www.rentracks.jp/adx/p.gifx?idx=0.57954.386058.8717.12349&dna=145435"
   banner_href="https://www.rentracks.jp/adx/r.html?idx=0.57954.386058.8717.12349&dna=153494"
