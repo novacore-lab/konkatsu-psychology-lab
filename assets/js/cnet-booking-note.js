@@ -6,6 +6,7 @@
   const zoom = note.querySelector('#cnet-note-zoom');
   const result = note.querySelector('#cnet-note-result');
   const output = note.querySelector('#cnet-note-text');
+  const hoursNotice = note.querySelector('#cnet-note-hours');
   const copy = note.querySelector('#cnet-note-copy');
   const next = note.querySelector('.cnet-note-next');
   const status = note.querySelector('#cnet-note-status');
@@ -33,13 +34,20 @@
     const invalid = dates.some((input, index) => input.value && (!choices[index] || !input.validity.valid));
     const complete = choices.every(Boolean);
     const duplicate = complete && new Set(choices).size !== choices.length;
-    output.value = complete && !invalid && !duplicate ? [
+    const ready = complete && !invalid && !duplicate;
+    const outsideHours = ready && dates.some(input => {
+      const time = input.value.split('T')[1];
+      return time < '10:00' || time > '22:00';
+    });
+    output.value = ready ? [
       zoom.checked ? 'Zoomでの無料相談を希望します。' : '来店での無料相談を希望します。',
       'つぎの日時で相談できますか。',
       ...choices.map((choice, index) => `第${index + 1}希望　${choice}`),
+      ...(outsideHours ? ['営業時間外の候補も含みます。ご対応可能な日時をお知らせください。'] : []),
       'よろしくお願いいたします。',
     ].join('\n') : '';
     result.hidden = !output.value;
+    if (hoursNotice) hoursNotice.hidden = !outsideHours;
     status.textContent = '';
     if (invalid) status.textContent = 'これからの日時を3つ選んでください。';
     else if (duplicate) status.textContent = '同じ日時が入っています。別の日時を選んでください。';

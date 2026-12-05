@@ -156,7 +156,7 @@ faq:
 <div class="cnet-booking-note cnet-booking-intro" id="cnet-zoom-request" tabindex="-1">
   <h4>来店・Zoomの無料相談の準備</h4>
   <p><strong>予約フォームの件名</strong>は「無料 個別婚活相談申込み」です。</p>
-  <p>営業時間は10:00〜22:00で、平日の夜も相談できます。予約日時は確定メールで確認してください。</p>
+  <p>営業時間は10:00〜22:00で、平日の夜も相談できます。公式では土日祝や営業時間外の予約も案内しています。相談できる日時は確定メールで確認してください。 <a href="https://1122.yokohama/#toc10">公式の営業時間と予約条件</a></p>
   <p><strong>Zoomを希望する方。</strong> 「ご予約希望日時」に「Zoom希望」と添え、当日はカメラをオンにします。 <a href="https://1122.yokohama/event/">公式の来店・Zoom相談案内</a></p>
   <details>
     <summary>来店先・駐車場を確認する</summary>
@@ -183,6 +183,7 @@ faq:
   <div id="cnet-note-result" hidden>
     <label for="cnet-note-text">予約フォームに貼る文面</label>
     <textarea id="cnet-note-text" rows="6" readonly></textarea>
+    <p id="cnet-note-hours" hidden>営業時間外の候補が含まれるため、相談できる日時を尋ねる一文を添えています。</p>
     <div class="cnet-note-actions">
       <button type="button" id="cnet-note-copy">文面をコピー</button>
       <a class="cnet-note-next" href="#cnet-booking-routes">予約先へ進む</a>
@@ -191,7 +192,7 @@ faq:
   </div>
   <p id="cnet-note-status" role="status"></p>
 </details>
-<script defer src="{{ '/assets/js/cnet-booking-note.js' | relative_url }}?v=20261205-future-booking-times"></script>
+<script defer src="{{ '/assets/js/cnet-booking-note.js' | relative_url }}?v=20261205-booking-hours-note"></script>
 
 <h4 id="cnet-booking-routes" tabindex="-1">シーネットの予約先</h4>
 
