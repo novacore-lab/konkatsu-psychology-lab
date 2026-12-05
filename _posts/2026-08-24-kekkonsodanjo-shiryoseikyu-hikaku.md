@@ -48,7 +48,7 @@ faq:
 
 <p id="fiore-cost-discount-help">フィオーレは公式サイトのフォームで来店・Zoom相談を予約すると、入会登録費が33,000円から16,500円になります。 <a href="#fiore-reservation-discount">公式サイト割の条件と予約先</a></p>
 
-シーネットの入会月の月額支払額は、公式サイトから直接無料相談を予約した場合に無料となります。PRリンク経由は対象外です。[シーネットの予約先と特典の条件](#cnet-booking-routes)
+<p><span id="cnet-cost-discount-help">シーネットの入会月無料は、公式サイトから直接無料相談を予約した場合に適用されます。</span> <a href="#cnet-booking-routes">シーネットの予約先と特典の条件</a></p>
 
 <div class="marriage-cost-comparison" id="marriage-cost-comparison">
   <div class="marriage-cost-control" hidden>
@@ -59,7 +59,7 @@ faq:
       <option value="12">12か月</option>
     </select>
     <label class="marriage-cost-check"><input id="marriage-cost-fiore-site" type="checkbox" aria-controls="marriage-cost-table" aria-describedby="fiore-cost-discount-help"> フィオーレの公式サイト割</label>
-    <label class="marriage-cost-check"><input id="marriage-cost-cnet-first-month" type="checkbox" aria-controls="marriage-cost-table"> シーネットの入会月無料を反映する</label>
+    <label class="marriage-cost-check"><input id="marriage-cost-cnet-first-month" type="checkbox" aria-controls="marriage-cost-table" aria-describedby="cnet-cost-discount-help"> シーネットの入会月無料を反映する</label>
   </div>
   <details class="marriage-cost-extras" hidden>
     <summary>フィオーレの追加費用も含めて比べる</summary>
@@ -74,7 +74,7 @@ faq:
     </div>
   </details>
   <p class="marriage-cost-status" role="status"></p>
-  <table id="marriage-cost-table">
+  <table id="marriage-cost-table" aria-describedby="marriage-cost-scope">
     <caption>4コースの税込試算</caption>
     <thead><tr><th scope="col">相談所・コース</th><th scope="col" data-ongoing>6か月の活動費</th><th scope="col" data-married>6か月目に成婚退会</th></tr></thead>
     <tbody>
@@ -84,21 +84,22 @@ faq:
       <tr data-initial="0" data-monthly="15000" data-marriage-fee="200000" data-cnet-first-month><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金分割払い</a><small class="marriage-cost-terms">月額6回</small></th><td>90,000円</td><td>290,000円</td></tr>
     </tbody>
   </table>
+  <p class="marriage-cost-scope" id="marriage-cost-scope">表の「活動費」は活動を続けた場合の試算です。シーネットの入会金分割払いは、成婚せず12か月目までに退会すると残額の支払いがあります。 <a href="#before-consultation-costs">途中退会時の精算例を見る</a></p>
 </div>
 <script defer src="{{ '/assets/js/marriage-cost-comparison.js' | relative_url }}?v=20261205-cost-terms"></script>
 
-表は、選んだ期間に支払う金額の試算です。成婚せずに退会するときの精算額は含みません。相談するときは、候補のプランと活動期間を伝え、追加費用も含めて見積もりを確認してください。[フィオーレの無料相談の手順](#fiore-consultation) · [シーネットの無料相談の手順](#cnet-consultation)
+相談するときは、候補のプランと活動期間を伝え、追加費用も含めて見積もりを確認してください。[フィオーレの無料相談の手順](#fiore-consultation) · [シーネットの無料相談の手順](#cnet-consultation)
 
 フィオーレのスマートコースは初期費用126,500円・月会費17,600円・成婚料220,000円です。お見合い費は店舗によって1件0円または3,300円です。札幌・仙台・高松・大分の4店舗は公式料金表で0円です。希望店舗でのお見合い費と、予約経路に応じた割引は相談時に確認してください。 [フィオーレの公式料金表](https://www.total-marriage.com/pricing/)
 
 フィオーレのリミテッド プラン2は初期費用33,000円・月会費9,900円・成婚料110,000円です。自分で会員を検索する機能はなく、AI紹介を中心に利用します。AI紹介以外でお見合いが成立した場合は5,500円かかります。全国結婚相談事業者連盟へのプロフィール掲載は別途33,000円です。初期費用と月会費6回に掲載費を加えた例は125,400円です。 [フィオーレのコース別機能と料金](https://www.total-marriage.com/pricing/)
 
-シーネットの入会金ありコースは入会金100,000円・月会費8,000円です。分割払いコースは入会時の支払いが0円で、月額15,000円に入会金の分割分を含みます。両コースとも12か月目までの成婚料は200,000円です。分割払いコースでは成婚退会なら残額は不要ですが、12か月目までに成婚以外の理由で退会する場合は残額の支払いがあります。 [シーネットの公式料金表](https://1122.yokohama/services/pricelist/)
+シーネットの入会金ありコースは入会金100,000円・月会費8,000円です。分割払いコースは入会時の入会金が0円で、月額15,000円に入会金の分割分を含みます。両コースとも12か月目までの成婚料は200,000円です。 [シーネットの公式料金表](https://1122.yokohama/services/pricelist/)
 
-<h4 id="before-consultation-costs">お見合い費と途中退会時の精算を相談で確かめる</h4>
+<h4 id="before-consultation-costs" tabindex="-1">お見合い費と途中退会時の精算を相談で確かめる</h4>
 
 - **フィオーレ。** 希望店舗のお見合い費、プロフィール掲載の費用と必要性を聞いてから、使いたい機能を含む総額を確かめます。[フィオーレの来店・Zoom相談へ](#fiore-consultation)
-- **シーネット。** 分割払いで成婚せず10か月目に退会する場合、公式例の残額は35,000円です。月会費15,000円を10回払った場合の総額は185,000円です。成立済みのお見合いの取り消しなどは契約書面に沿って確認します。[シーネットの無料相談へ](#cnet-consultation)
+- **シーネット。** 分割払いで成婚せず退会する場合、公式例の残額は10か月目で35,000円、12か月目で21,000円です。月額15,000円を10回払い、残額を精算した場合の総額は185,000円です。成婚退会や、入会から13か月目以降の退会では残額の支払いはありません。成立済みのお見合いの取り消しなどは契約書面に沿って確認します。[シーネットの無料相談へ](#cnet-consultation)
 
 <h3 id="fiore-twenties">フィオーレの20代応援プランを確認する</h3>
 

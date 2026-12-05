@@ -156,6 +156,11 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
   border-radius: 6px;
 }
 .marriage-cost-comparison .table-scroll { margin: 0; }
+.post-content .marriage-cost-scope {
+  margin: 8px 0 0;
+  color: #405a68;
+  font-size: 0.875rem;
+}
 .marriage-cost-extras {
   margin: 0 0 12px;
   padding: 0 12px 9px;
