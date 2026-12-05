@@ -552,11 +552,16 @@ image:
       actionDescription = ' aria-describedby="shindan-bridalnet-qualification"';
       qualification = '<p class="shindan-shortcut shindan-qualification" id="shindan-bridalnet-qualification">20歳以上の独身の方が対象です。男性は定職に就いていることが条件です。トライアルに期限はありません。</p>';
     } else if (asksForMaterials) {
-      actionDescription = ' aria-describedby="shindan-materials-qualification"';
+      actionDescription = ' aria-describedby="shindan-materials-qualification shindan-materials-preparation"';
       var materialsQualification = useMaterialsGuide
         ? '資料請求の紹介対象は、東京・神奈川・埼玉・千葉・大阪・京都・滋賀・兵庫・奈良・和歌山にお住まいの40歳以上の独身の方です。郵送かメールを選べます。<br>西日本の入会年齢は男性50歳以上・女性45歳以上です。'
         : 'この紹介は20〜64歳で、対象地域と入会資格に合う初めての方向けです。WEBパンフレットか郵送を選べます。';
-      qualification = '<p class="shindan-shortcut shindan-qualification" id="shindan-materials-qualification">' + materialsQualification + '</p>';
+      var deliveryFields = useMaterialsGuide
+        ? 'ご本人がメールで受け取る場合、住所は任意です。'
+        : 'WEBパンフレットを選ぶと、住所欄は表示されません。';
+      qualification = '<p class="shindan-shortcut shindan-qualification" id="shindan-materials-qualification">' + materialsQualification + '</p>' +
+        '<p class="shindan-shortcut shindan-qualification" id="shindan-materials-preparation">' + deliveryFields +
+        '郵送では住所が必要です。どちらの受け取り方でも、電話番号とメールアドレスを入力します。</p>';
     }
     var nextStep = qualification + '<a class="shindan-reco-btn"' + consultationId + actionDescription + ' href="' + actionHref + '">' + actionText + '</a>';
     if (canOpenFioreDirectly) {
