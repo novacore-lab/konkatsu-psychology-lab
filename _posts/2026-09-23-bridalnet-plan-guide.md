@@ -2,51 +2,82 @@
 title: "ブライダルネットの料金と無料でできること｜Webとアプリ決済を比較"
 description: "ブライダルネットの無料トライアルは何往復まで使える？ Webとアプリ決済の初回料金、本人確認、自動更新、登録前の確認項目を公式情報から整理します。"
 date: 2026-09-23
-last_modified_at: 2026-12-04
+last_modified_at: 2026-12-05
 categories: [婚活の悩み・心理]
 permalink: /bridalnet-plan-guide/
 image: /assets/img/hero/phone-review.jpg
+jump_links:
+- label: 無料で試す条件
+  anchor: bridalnet-registration
+- label: 新規の料金
+  anchor: bridalnet-fees
+- label: 更新を止める手順
+  anchor: bridalnet-renewal
 ---
 
 ブライダルネットは、IBJが運営する婚活サイト・婚活アプリです。「まず試してから考えたい」という場合も、登録前に無料でできることと有料になる範囲を分けて確認しておくと、納得して選びやすくなります。
 
 無料トライアルではプロフィールを探せます。写真にはぼかしが入り、本人確認の承認後に使えるメッセージは3往復までです。写真を見比べたい方や、やり取りを続けたい方は、先に料金と更新日を確認しておきましょう。 [ブライダルネット公式の料金表](https://www.bridalnet.co.jp/price/) · [メッセージの利用条件](https://www.bridalnet.co.jp/questions/regist/6/)
 
-[無料トライアルを始める手順を見る（PRを含みます）](#bridalnet-registration) · [有料プランの更新を止める手順](#bridalnet-renewal)
+<h2 id="bridalnet-fees" tabindex="-1">新規登録時の料金をWebとアプリで比べる</h2>
 
-<h2 id="bridalnet-fees">Webとアプリ決済で最初に支払う料金</h2>
+現在の新規向け有料プランは月会員と年会員です。最初に支払う税込額を、2026年12月5日に公式で確認しました。 [公式の料金表](https://www.bridalnet.co.jp/price/) · [料金が発生する時期](https://www.bridalnet.co.jp/questions/price/21/)
 
-ブライダルネットコースの公式料金表に掲載されている税込額です。2026年12月4日に確認しました。**3か月・6か月プランは、料金表に金額が掲載されている一方、公式FAQには新規受付終了との記載があります。** 新規で選べるプランと支払額は、申込画面で確かめてから決めましょう。 [公式の料金表](https://www.bridalnet.co.jp/price/) · [料金が発生する時期と3か月・6か月プランの案内](https://www.bridalnet.co.jp/questions/price/21/)
-
-| プラン | Web決済 | Apple ID・Google Play決済 |
-|---|---:|---:|
-| 月会員 | 3,980円／月 | 5,080円／月 |
-| 3か月（料金表の掲載額） | 9,900円 | 11,900円 |
-| 6か月（料金表の掲載額） | 18,000円 | 19,800円 |
-| 年会員 | 24,000円 | 29,800円 |
+<div class="marriage-cost-comparison">
+  <table>
+    <caption>新規登録の初回支払額（税込）</caption>
+    <thead><tr><th scope="col">プラン</th><th scope="col">Web決済</th><th scope="col">Apple ID・Google Play決済</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">月会員</th><td>3,980円</td><td>5,080円</td></tr>
+      <tr><th scope="row">年会員</th><td>24,000円</td><td>29,800円</td></tr>
+    </tbody>
+  </table>
+</div>
 
 月会員を3回支払う場合は、Webで11,940円、アプリ決済で15,240円です。公式案内では、月会員は原則3か月以上の活動を想定しています。
 
+<details class="marriage-cost-extras">
+  <summary>3か月・6か月プランの掲載額と既存契約</summary>
+  <p>公式FAQでは、3か月・6か月プランの新規受付は終了しています。2022年1月19日のプラン変更前から利用している方は、同じプランを継続できます。</p>
+  <div class="marriage-cost-comparison">
+    <table>
+      <caption>公式料金表に掲載されている税込額</caption>
+      <thead><tr><th scope="col">プラン</th><th scope="col">Web決済</th><th scope="col">Apple ID・Google Play決済</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">3か月</th><td>9,900円</td><td>11,900円</td></tr>
+        <tr><th scope="row">6か月</th><td>18,000円</td><td>19,800円</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><a href="https://www.bridalnet.co.jp/questions/price/21/">既存契約の扱いを公式FAQで確認する</a></p>
+</details>
+
 対象の年会員プランでは、自動継続した場合の2年目以降の会費は0円です。2年目以降に2か月間アクセスがない場合は無料ビジターへ移ります。旧アプリ契約や端末で定期購入の設定を変更した場合は条件が異なるため、契約前にご自身の条件を確認してください。 [年会員の公式FAQ](https://www.bridalnet.co.jp/questions/price/125/) · [利用規約の年会員条項](https://www.bridalnet.co.jp/policy/)
 
-<h2 id="bridalnet-registration">無料トライアルから始める</h2>
+<h2 id="bridalnet-registration" tabindex="-1">無料トライアルで使える機能と登録手順</h2>
 
-トライアルの対象は、結婚や交際を真剣に考えている20歳以上の独身の方です。男性は定職に就いていることが条件で、学生・フリーター・パート・アルバイトの方は対象外です。写真はぼかして表示され、本人確認の承認後に使えるメッセージは3往復までです。 [公式の入会資格](https://www.bridalnet.co.jp/questions/regist/1/) · [無料と有料で使える機能](https://www.bridalnet.co.jp/price/)
+トライアルの対象は、結婚や交際を真剣に考えている20歳以上の独身の方です。男性は定職に就いていることが条件で、学生・フリーター・アルバイトの方は対象外です。 [公式の入会資格](https://www.bridalnet.co.jp/questions/regist/1/)
 
-下のPR欄から公式サイトを開き、0円のトライアルを選びます。Web版の登録には受信できるメールアドレスを用意し、届いた認証コードを公式画面に入力します。メールアドレスは会員に公開されません。
+- **プロフィールと申込み。** 写真はぼかして表示されます。お相手への申込みはトライアルで月100件、有料プランで月200件までです。
+- **マッチング後のメッセージ。** 本人証明が承認されると、トライアルでは3往復までやり取りできます。
+- **料金がかかる時期。** 無料トライアルに期限はありません。料金が発生するのは、自分で有料プランに切り替えたときです。
+
+[無料と有料で使える機能](https://www.bridalnet.co.jp/price/) · [無料トライアルの公式FAQ](https://www.bridalnet.co.jp/questions/price/137/)
+
+下のPR欄から公式サイトを開き、0円のトライアルを選びます。Web版は、受信できるメールアドレスを入力し、届いた認証コードを公式画面に入力します。メールアドレスは会員に公開されません。
 
 {% include a8-verified-cta.html offer="bridalnet" placement="plan-guide" description="公式サイトで、無料トライアルと有料プランの条件を確認できます。" %}
 
-無料トライアルは期限がなく、自分で有料会員へ変更するまでは無料で使えます。マッチング後にメッセージを送るには、本人確認書類の提出と承認が必要です。運転免許証など対象の書類を、公式のマイページの「プロフィール編集」から提出します。 [無料トライアルの公式FAQ](https://www.bridalnet.co.jp/questions/price/137/) · [公式の本人証明の手順](https://www.bridalnet.co.jp/questions/certificate/22/)
+メッセージを始めるには、運転免許証などの対象書類を公式マイページの「プロフィール編集」から提出し、本人証明の承認を待ちます。 [公式の本人証明の手順](https://www.bridalnet.co.jp/questions/certificate/22/)
 
 [Web版のメール入力画面で公開範囲を確認する](https://www.bridalnet.co.jp/members/course_platinum/new_email/)
 
-<h2 id="bridalnet-renewal">有料プランの終了日と手続きを確認する</h2>
+<h2 id="bridalnet-renewal" tabindex="-1">有料プランの終了日と手続きを確認する</h2>
 
 有料プランは自動更新です。満了日はマイページの「各種設定」から「プラン内容の確認」で確認できます。継続しない場合は、購入した方法とプランに合わせて手続きします。 [公式の満了日の確認方法](https://www.bridalnet.co.jp/price/update.html)
 
 - **Webのクレジットカード決済。** 満了日の前日18時までに窓口に連絡し、届いた変更フォームで満了日23時59分までに手続きします。 [Web決済の公式手順](https://www.bridalnet.co.jp/questions/course/103/)
-- **アプリ決済の月会員など。** 購入した端末のApp StoreまたはGoogle Playで、自動更新を停止します。アプリ決済の年会員は契約時期で手続きが異なるため、公式FAQで該当する項目を確認してください。 [アプリ内決済の公式手順](https://www.bridalnet.co.jp/questions/course/113/)
+- **アプリ決済の月会員など。** 購入した端末のApp StoreまたはGoogle Playで自動更新を停止し、定期購入の状態を確認します。アプリを削除した場合も、自動更新を止める手続きが必要です。年会員は契約時期によって手順が異なるため、公式FAQで確認してください。 [アプリ内決済の公式手順](https://www.bridalnet.co.jp/questions/course/113/)
 
 ## 最初に決めておきたい3つのこと
 
