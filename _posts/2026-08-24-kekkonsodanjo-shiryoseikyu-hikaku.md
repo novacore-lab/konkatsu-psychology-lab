@@ -10,11 +10,13 @@ image: /assets/img/eyecatch/kekkonsodanjo-shiryoseikyu-hikaku.png
 jump_links:
 - label: 相談先を選ぶ
   anchor: consultation-options
+- label: 資料の受け取り方
+  anchor: brochure-options
 - label: 活動費を試算する
   anchor: six-month-costs
 faq:
-- q: 資料請求をすると、必ず営業の電話がかかってきますか。
-  a: 対応は相談所によって異なります。資料請求時に電話連絡の可否を選べる場合もあるため、申し込み前に各社の案内を確認しておくと安心です。
+- q: メールで資料を受け取る場合も電話番号は必要ですか。
+  a: フィオーレと茜会は、メールで受け取る場合も電話番号とメールアドレスが必須です。連絡方法に希望がある場合は、申し込む前に各社へ確認してください。
 - q: 一括比較サービスを使えば、自分に合う相談所が必ず見つかりますか。
   a: 比較サービスはあくまで情報収集や検討の負担を軽減する手段であり、特定の結果や成婚を保証するものではありません。最終的にどの相談所を選ぶかは、届いた資料を踏まえてご自身で判断することが大切です。
 - q: 資料請求は何社くらいに出すのが目安ですか。
@@ -34,12 +36,17 @@ faq:
   <li><a href="#cnet-consultation"><strong>川崎・武蔵小杉・横浜周辺の方</strong><span>シーネットの来店・Zoom相談。入会は20歳以上</span></a></li>
 </ul>
 
-<h3 id="consultation-research">先に料金や資料を確認したい方</h3>
+<h3 id="brochure-options" tabindex="-1">資料をメール・郵送で受け取る</h3>
+<p>メールなら、フィオーレは住所欄が表示されず、茜会は住所が任意です。郵送ではどちらも住所の入力が必要です。受け取り方にかかわらず、電話番号とメールアドレスを用意してください。</p>
+<ul class="consultation-actions" role="list" aria-labelledby="brochure-options">
+  <li><a href="#fiore-materials"><strong>フィオーレの資料請求の手順</strong><span>20〜64歳の初めての方。メールでWEBパンフレットの閲覧URLが届きます。</span></a></li>
+  <li><a href="{{ p_40dai.url | relative_url }}?entry=compare#akanekai-request-flow"><strong>茜会の資料請求の手順</strong><span>40歳以上で対象の10都府県にお住まいの独身の方。郵送では社名のない封筒で届きます。</span></a></li>
+</ul>
+
+<h3 id="consultation-research">先に料金を確認したい方</h3>
 <ul class="consultation-actions" role="list" aria-labelledby="consultation-research">
-  <li><a href="#fiore-materials"><strong>フィオーレの資料請求を調べる</strong><span>20〜64歳の初めての方。WEBパンフレット・郵送</span></a></li>
   <li><a href="#six-month-costs"><strong>活動費を比べる</strong><span>活動期間とお見合い件数で試算</span></a></li>
   <li><a href="#fiore-twenties"><strong>20代の初期費用を見る</strong><span>フィオーレの割引条件</span></a></li>
-  <li><a href="{{ p_40dai.url | relative_url }}?entry=compare#akanekai-request-flow"><strong>40代以降の資料請求を調べる</strong><span>茜会の地域・年齢条件</span></a></li>
 </ul>
 
 <h3 id="six-month-costs" tabindex="-1">活動期間をそろえて結婚相談所の料金を比べる</h3>
@@ -315,8 +322,8 @@ faq:
 
 ## よくある質問
 
-**Q1. 資料請求をすると、必ず営業の電話がかかってきますか。**
-対応は相談所によって異なります。資料請求時に電話連絡の可否を選べる場合もあるため、申し込み前に各社の案内を確認しておくと安心です。
+**Q1. メールで資料を受け取る場合も電話番号は必要ですか。**
+フィオーレと茜会は、メールで受け取る場合も電話番号とメールアドレスが必須です。連絡方法に希望がある場合は、申し込む前に各社へ確認してください。
 
 **Q2. 一括比較サービスを使えば、自分に合う相談所が必ず見つかりますか。**
 比較サービスはあくまで情報収集や検討の負担を軽減する手段であり、特定の結果や成婚を保証するものではありません。最終的にどの相談所を選ぶかは、届いた資料を踏まえてご自身で判断することが大切です。
