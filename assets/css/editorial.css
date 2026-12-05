@@ -141,6 +141,20 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.post-content .marriage-cost-status[data-error] {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  color: #742e22;
+  background: #fff4f1;
+  border: 1px solid #cc897d;
+  border-radius: 6px;
+}
 .marriage-cost-comparison .table-scroll { margin: 0; }
 .marriage-cost-extras {
   margin: 0 0 12px;
@@ -173,6 +187,7 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
   font: inherit;
   font-variant-numeric: tabular-nums;
 }
+.marriage-cost-inputs input[aria-invalid="true"] { border-color: #a34c3b; }
 .marriage-cost-inputs :is(small, .marriage-cost-check) { grid-column: 1 / -1; }
 .marriage-cost-check { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .marriage-cost-check input { width: 18px; height: 18px; flex: none; }
@@ -182,7 +197,8 @@ a:focus-visible,button:focus-visible { outline:3px solid #19637a; outline-offset
 .post-content .marriage-cost-comparison thead th { background: #e4edf1; color: #173c50; }
 .marriage-cost-comparison tbody th { background: #f3f7f8; }
 .marriage-cost-comparison th { white-space: normal; line-height: 1.5; overflow-wrap: anywhere; }
-.marriage-cost-comparison td { text-align: right; white-space: nowrap; }
+.marriage-cost-terms { display: block; margin-top: 4px; color: #405a68; font-size: 0.8125rem; font-weight: 400; }
+.marriage-cost-comparison td { text-align: right; overflow-wrap: anywhere; }
 .cnet-booking-note, .fiore-booking-window { margin-block: 14px 18px; padding: 10px 14px; border: 1px solid #cadbe1; border-radius: 10px; background: #f6f9fa; }
 .fiore-booking-window h4 { margin: 0 0 4px; }
 .fiore-booking-window p { margin: 0; }

@@ -58,7 +58,6 @@ faq:
       <option value="6" selected>6か月</option>
       <option value="12">12か月</option>
     </select>
-    <span class="marriage-cost-status" role="status"></span>
     <label class="marriage-cost-check"><input id="marriage-cost-fiore-site" type="checkbox" aria-controls="marriage-cost-table" aria-describedby="fiore-cost-discount-help"> フィオーレの公式サイト割</label>
     <label class="marriage-cost-check"><input id="marriage-cost-cnet-first-month" type="checkbox" aria-controls="marriage-cost-table"> シーネットの入会月無料を反映する</label>
   </div>
@@ -74,18 +73,19 @@ faq:
       <label class="marriage-cost-check"><input id="marriage-cost-profile" type="checkbox"> リミテッドに連盟のプロフィール掲載費33,000円を含める</label>
     </div>
   </details>
+  <p class="marriage-cost-status" role="status"></p>
   <table id="marriage-cost-table">
     <caption>4コースの税込試算</caption>
-    <thead><tr><th scope="col">相談所・コース</th><th scope="col" data-ongoing>初期費用＋月会費6回</th><th scope="col" data-married>6か月目に成婚退会</th></tr></thead>
+    <thead><tr><th scope="col">相談所・コース</th><th scope="col" data-ongoing>6か月の活動費</th><th scope="col" data-married>6か月目に成婚退会</th></tr></thead>
     <tbody>
-      <tr data-initial="126500" data-monthly="17600" data-marriage-fee="220000" data-plan="smart" data-match-fee="3300" data-fiore-site-discount="16500"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>スマート</a></th><td>232,100円</td><td>452,100円</td></tr>
-      <tr data-initial="33000" data-monthly="9900" data-marriage-fee="110000" data-plan="limited" data-match-fee="5500" data-profile-fee="33000" data-fiore-site-discount="16500"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>リミテッド プラン2</a></th><td>92,400円</td><td>202,400円</td></tr>
-      <tr data-initial="100000" data-monthly="8000" data-marriage-fee="200000" data-cnet-first-month><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金あり</a></th><td>148,000円</td><td>348,000円</td></tr>
-      <tr data-initial="0" data-monthly="15000" data-marriage-fee="200000" data-cnet-first-month><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金分割払い</a></th><td>90,000円</td><td>290,000円</td></tr>
+      <tr data-initial="126500" data-monthly="17600" data-marriage-fee="220000" data-plan="smart" data-match-fee="3300" data-fiore-site-discount="16500"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>スマート</a><small class="marriage-cost-terms">月額6回</small></th><td>232,100円</td><td>452,100円</td></tr>
+      <tr data-initial="33000" data-monthly="9900" data-marriage-fee="110000" data-plan="limited" data-match-fee="5500" data-profile-fee="33000" data-fiore-site-discount="16500"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>リミテッド プラン2</a><small class="marriage-cost-terms">月額6回</small></th><td>92,400円</td><td>202,400円</td></tr>
+      <tr data-initial="100000" data-monthly="8000" data-marriage-fee="200000" data-cnet-first-month><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金あり</a><small class="marriage-cost-terms">月額6回</small></th><td>148,000円</td><td>348,000円</td></tr>
+      <tr data-initial="0" data-monthly="15000" data-marriage-fee="200000" data-cnet-first-month><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金分割払い</a><small class="marriage-cost-terms">月額6回</small></th><td>90,000円</td><td>290,000円</td></tr>
     </tbody>
   </table>
 </div>
-<script defer src="{{ '/assets/js/marriage-cost-comparison.js' | relative_url }}?v=20261205-official-booking-discounts"></script>
+<script defer src="{{ '/assets/js/marriage-cost-comparison.js' | relative_url }}?v=20261205-cost-terms"></script>
 
 表は、選んだ期間に支払う金額の試算です。成婚せずに退会するときの精算額は含みません。相談するときは、候補のプランと活動期間を伝え、追加費用も含めて見積もりを確認してください。[フィオーレの無料相談の手順](#fiore-consultation) · [シーネットの無料相談の手順](#cnet-consultation)
 
