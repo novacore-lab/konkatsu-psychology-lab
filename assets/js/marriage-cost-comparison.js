@@ -4,6 +4,7 @@
 
   const control = comparison.querySelector('.marriage-cost-control');
   const duration = comparison.querySelector('#marriage-cost-months');
+  const cnetFirstMonth = comparison.querySelector('#marriage-cost-cnet-first-month');
   const extras = comparison.querySelector('.marriage-cost-extras');
   const smartMeetings = comparison.querySelector('#marriage-cost-smart');
   const limitedMeetings = comparison.querySelector('#marriage-cost-limited');
@@ -18,6 +19,7 @@
     plan: row.dataset.plan,
     matchFee: Number(row.dataset.matchFee ?? 0),
     profileFee: Number(row.dataset.profileFee ?? 0),
+    cnetFirstMonth: row.hasAttribute('data-cnet-first-month'),
     ongoing: row.cells[1],
     married: row.cells[2],
   }));
@@ -31,9 +33,11 @@
       return;
     }
     const meetings = { smart: Number(smartMeetings.value), limited: Number(limitedMeetings.value) };
+    const includesCnetDiscount = Boolean(cnetFirstMonth?.checked);
     const results = plans.map(plan => {
       const additional = (meetings[plan.plan] ?? 0) * plan.matchFee + (limitedProfile.checked ? plan.profileFee : 0);
-      const ongoing = plan.initial + months * plan.monthly + additional;
+      const paidMonths = includesCnetDiscount && plan.cnetFirstMonth ? months - 1 : months;
+      const ongoing = plan.initial + paidMonths * plan.monthly + additional;
       return { plan, additional, ongoing, married: ongoing + plan.marriageFee };
     });
     if (results.some(result => !Number.isSafeInteger(result.married))) {
@@ -41,17 +45,21 @@
       return;
     }
     const hasAdditional = results.some(result => result.additional > 0);
-    ongoingHeading.textContent = hasAdditional ? months + 'か月の支払額（追加費用込み）' : '初期費用＋月会費' + months + '回';
+    ongoingHeading.textContent = hasAdditional ? months + 'か月の支払額（追加費用込み）'
+      : includesCnetDiscount ? months + 'か月の支払額' : '初期費用＋月会費' + months + '回';
     marriedHeading.textContent = months + 'か月目に成婚退会';
     for (const { plan, ongoing, married } of results) {
       plan.ongoing.textContent = yen.format(ongoing) + '円';
       plan.married.textContent = yen.format(married) + '円';
     }
-    status.textContent = months + 'か月の料金を表示しました。' + (hasAdditional ? 'フィオーレに選んだ追加費用を含みます。' : '');
+    status.textContent = months + 'か月の料金を表示しました。' +
+      (hasAdditional ? 'フィオーレに選んだ追加費用を含みます。' : '') +
+      (includesCnetDiscount ? 'シーネットは入会月の月額支払額を差し引いています。' : '');
   }
 
   showCosts();
   duration.addEventListener('change', showCosts);
+  cnetFirstMonth?.addEventListener('change', showCosts);
   extras.addEventListener('input', showCosts);
   control.hidden = false;
   extras.hidden = false;

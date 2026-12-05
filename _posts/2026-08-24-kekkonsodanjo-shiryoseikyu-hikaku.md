@@ -44,7 +44,9 @@ faq:
 
 <h3 id="six-month-costs" tabindex="-1">活動期間をそろえて結婚相談所の料金を比べる</h3>
 
-2026年12月5日に確認した通常料金で試算します。表示は税込です。フィオーレのお見合い・プロフィール掲載の費用は必要に応じて追加できます。割引、休会、途中退会にかかる費用は含みません。
+2026年12月5日に確認した通常料金で試算します。表示は税込です。フィオーレのお見合い・プロフィール掲載の費用は必要に応じて追加できます。休会や途中退会にかかる費用は別途確認してください。
+
+シーネットの入会月の月額支払額は、公式サイトから直接無料相談を予約した場合に無料となります。PRリンク経由は対象外です。[シーネットの予約先と特典の条件](#cnet-booking-routes)
 
 <div class="marriage-cost-comparison" id="marriage-cost-comparison">
   <div class="marriage-cost-control" hidden>
@@ -55,6 +57,7 @@ faq:
       <option value="12">12か月</option>
     </select>
     <span class="marriage-cost-status" role="status"></span>
+    <label class="marriage-cost-check"><input id="marriage-cost-cnet-first-month" type="checkbox" aria-controls="marriage-cost-table"> シーネットの入会月無料を反映する</label>
   </div>
   <details class="marriage-cost-extras" hidden>
     <summary>フィオーレの追加費用も含めて比べる</summary>
@@ -74,12 +77,12 @@ faq:
     <tbody>
       <tr data-initial="126500" data-monthly="17600" data-marriage-fee="220000" data-plan="smart" data-match-fee="3300"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>スマート</a></th><td>232,100円</td><td>452,100円</td></tr>
       <tr data-initial="33000" data-monthly="9900" data-marriage-fee="110000" data-plan="limited" data-match-fee="5500" data-profile-fee="33000"><th scope="row"><a href="#fiore-consultation">フィオーレ<br>リミテッド プラン2</a></th><td>92,400円</td><td>202,400円</td></tr>
-      <tr data-initial="100000" data-monthly="8000" data-marriage-fee="200000"><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金あり</a></th><td>148,000円</td><td>348,000円</td></tr>
-      <tr data-initial="0" data-monthly="15000" data-marriage-fee="200000"><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金分割払い</a></th><td>90,000円</td><td>290,000円</td></tr>
+      <tr data-initial="100000" data-monthly="8000" data-marriage-fee="200000" data-cnet-first-month><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金あり</a></th><td>148,000円</td><td>348,000円</td></tr>
+      <tr data-initial="0" data-monthly="15000" data-marriage-fee="200000" data-cnet-first-month><th scope="row"><a href="#cnet-consultation">シーネット<br>入会金分割払い</a></th><td>90,000円</td><td>290,000円</td></tr>
     </tbody>
   </table>
 </div>
-<script defer src="{{ '/assets/js/marriage-cost-comparison.js' | relative_url }}?v=20261205-extras"></script>
+<script defer src="{{ '/assets/js/marriage-cost-comparison.js' | relative_url }}?v=20261205-cnet-first-month"></script>
 
 表は、選んだ期間に支払う金額の試算です。成婚せずに退会するときの精算額は含みません。相談するときは、候補のプランと活動期間を伝え、追加費用も含めて見積もりを確認してください。[フィオーレの無料相談の手順](#fiore-consultation) · [シーネットの無料相談の手順](#cnet-consultation)
 
