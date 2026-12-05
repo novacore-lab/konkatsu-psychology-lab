@@ -454,8 +454,11 @@ image:
     var fioreGuideText = "予約前にフィオーレの対象条件と流れを読む（PRを含む）";
     if (useSeniorConsultation) {
       actionHref = LINKS.seniorConsultation;
-      actionText = "茜会の来店・オンライン相談の手順を見る →";
+      actionText = useOnlineGuide ? "茜会のオンライン相談の手順を見る →" : "茜会の来店・オンライン相談の手順を見る →";
       recommendation = "65歳以上の方が来店・オンラインで相談できる窓口";
+      readingLink += '<p class="shindan-shortcut" id="shindan-akanekai-form">' + (useOnlineGuide
+        ? '公式フォームで「オンライン」と第一希望の日時を選び、住所・電話番号・メールアドレスなどを入力します。'
+        : '来店の場合は希望店舗を選びます。どちらも第一希望の日時と住所・電話番号・メールアドレスなどを入力します。') + '</p>';
       readingLink += '<p class="shindan-shortcut"><a href="' + LINKS.materials + '">先に茜会の資料請求の対象と手順を見る（PR）</a></p>';
     } else if (useFioreOnline) {
       actionHref = LINKS.onlineBooking.replace("&", "&amp;");
@@ -542,7 +545,8 @@ image:
       showConsultationOptions ? ' id="shindan-consultation"' : '';
 
     var guideLink = '<a' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>';
-    var nextStep = '<a class="shindan-reco-btn"' + consultationId + ' href="' + actionHref + '">' + actionText + '</a>';
+    var consultationDescription = useSeniorConsultation ? ' aria-describedby="shindan-akanekai-form"' : '';
+    var nextStep = '<a class="shindan-reco-btn"' + consultationId + consultationDescription + ' href="' + actionHref + '">' + actionText + '</a>';
     if (canOpenFioreDirectly) {
       nextStep = fioreBookingLink(useFioreOnline, true) + '<p class="shindan-shortcut">' + guideLink + '</p>';
     } else if (useOnlineGuide && !useSeniorConsultation) {
