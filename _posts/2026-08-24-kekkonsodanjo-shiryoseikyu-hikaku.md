@@ -145,19 +145,26 @@ faq:
 
 届き方や入力項目は[フィオーレ公式の資料請求フォーム](https://ssl.total-marriage.com/require/)で確認できます。担当者と話したい方は、[来店・Zoomでの無料相談](#fiore-consultation)へ。
 
-<h3 id="cnet-consultation">川崎・武蔵小杉・横浜周辺でシーネットに相談する</h3>
+<h3 id="cnet-consultation" tabindex="-1">川崎・武蔵小杉・横浜周辺でシーネットに相談する</h3>
 
 シーネット結婚相談所の来店先は横浜市鶴見区矢向です。来店のほか、Zoomでの無料相談も案内しています。どちらも、できれば別々の日から希望日時を3つ用意します。
 
-1. 来店予約フォームに希望日時、氏名、メールアドレス、電話番号、件名を入力します。希望日時の欄には「つぎの日時を希望します」など、ひらがなを含む一文を添えてください。日付や数字だけだと迷惑メールに振り分けられる場合があります。2か所の確認欄を読んでから送信します。
+1. 予約フォームで氏名、メールアドレス、電話番号、件名を入力します。「ご予約希望日時」には希望日時や時間帯を3つ書き、「つぎの日時を希望します」など、ひらがなを含む一文を添えます。日付や数字だけだと迷惑メールに振り分けられる場合があります。2か所の確認欄を読んでから送信します。
 2. 自動返信を確認し、別に届く日程調整のメールに返信します。Zoomを希望した場合は、参加方法も確認してください。
 3. 相談所から日時の確定メールが届いたら予約完了です。 [シーネットの公式予約手順](https://1122.yokohama/contact-form/)
 
-<div class="cnet-booking-note cnet-booking-intro" id="cnet-zoom-request">
-  <h4>無料相談を申し込む前に</h4>
+<div class="cnet-booking-note cnet-booking-intro" id="cnet-zoom-request" tabindex="-1">
+  <h4>来店・Zoomの無料相談の準備</h4>
+  <p><strong>予約フォームの件名</strong>は「無料 個別婚活相談申込み」です。</p>
+  <p>営業時間は10:00〜22:00で、平日の夜も相談できます。予約日時は確定メールで確認してください。</p>
+  <p><strong>Zoomを希望する方。</strong> 「ご予約希望日時」に「Zoom希望」と添え、当日はカメラをオンにします。 <a href="https://1122.yokohama/event/">公式の来店・Zoom相談案内</a></p>
+  <details>
+    <summary>来店先・駐車場を確認する</summary>
+    <p>横浜市鶴見区矢向4-10-7 パールコート1F。JR尻手駅から徒歩3分、JR川崎駅から徒歩15分です。</p>
+    <p>無料駐車場を使う場合は、予約時に車で行くことを伝えます。 <a href="https://1122.yokohama/#toc10">公式の地図・営業時間</a></p>
+  </details>
   <p>入会できる年齢は20歳以上で、上限はありません。 <a href="https://1122.yokohama/faq/">シーネット公式FAQ</a></p>
-  <p>来店・Zoomは同じフォームです。Zoomの場合は希望日時欄に「Zoom希望」と添え、相談時にカメラをオンにします。</p>
-  <p><a href="#cnet-booking-routes">予約先と入会月の特典を確認する</a>・<a href="https://1122.yokohama/event/">Zoomの詳細</a></p>
+  <p><a href="#cnet-booking-routes">予約先と入会月の特典を確認する</a></p>
 </div>
 
 <details class="cnet-booking-note" id="cnet-booking-note" hidden>
