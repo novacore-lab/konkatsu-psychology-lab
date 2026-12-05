@@ -82,6 +82,10 @@
     var current = new URL(window.location.href);
     var entries = current.searchParams.getAll('entry');
     if (!document.referrer && (start === 'home' || start === 'appcompare')) entry = start;
+    if (!document.referrer && start === 'quiz' && pageName(current.href) === 'compare' &&
+        ['#fiore-consultation', '#fiore-materials', '#fiore-twenties'].indexOf(current.hash) !== -1) {
+      entry = 'quiz';
+    }
     if (!document.referrer && pageName(current.href) === 'compare' &&
         (current.hash === '#fiore-materials' || current.hash === '#fiore-consultation') &&
         entries.length === 1 && entries[0] === '35plus') {
