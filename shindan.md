@@ -29,9 +29,9 @@ image:
 <section class="shindan-hero">
   <div class="hero-bg"></div>
   <div class="wrap shindan-hero-inner">
-    <p class="hero-eyebrow">無料 ・ 約30秒</p>
+    <p class="hero-eyebrow">無料・登録不要・5問</p>
     <h1>あなたに合う婚活サービス<span class="accent">診断</span></h1>
-    <p class="shindan-hero-lead">5つの質問で、今の希望に合う婚活の始め方を整理します。</p>
+    <p class="shindan-hero-lead">約30秒で、今の希望に合う婚活の進め方と、次に確認することが分かります。</p>
   </div>
 </section>
 
@@ -172,7 +172,9 @@ image:
 .shindan-disclaimer { margin-top: 22px; font-size: 10.5px; color: var(--color-sub); line-height: 1.8; border-top: 1px dashed var(--color-border); padding-top: 14px; }
 
 @media (max-width: 640px) {
-  .shindan-hero-inner { padding: 28px 14px 32px; }
+  .shindan-hero-inner { padding: 20px 14px 24px; }
+  .shindan-option { font-size: 1rem; overflow-wrap: anywhere; }
+  .shindan-reco-btn { white-space: normal; overflow-wrap: anywhere; box-sizing: border-box; }
   .shindan-hero-inner h1 { margin-bottom: 9px; }
   .shindan-wrap { width: 100%; margin-top: -14px; padding-inline: 10px; }
   .shindan-card { padding: 20px 16px; border-radius: 16px; }
@@ -304,7 +306,7 @@ image:
       link: "consultation", reco: "料金やサポートを比べてから始められる結婚相談所", action: "料金・無料相談の候補を見る →" }
   };
 
-  var state = { step: -1, answers: [], completed: false };
+  var state = { step: 0, answers: [], started: false, completed: false };
   var app = document.getElementById("shindan-app");
   if (!app) return;
 
@@ -313,29 +315,12 @@ image:
   }
 
   function render(moveFocus) {
-    if (state.step === -1) renderIntro();
-    else if (state.step < QUESTIONS.length) renderQuestion(state.step);
+    if (state.step < QUESTIONS.length) renderQuestion(state.step);
     else renderResult();
     if (moveFocus) {
       document.getElementById("shindan-heading").focus({ preventScroll: true });
       app.scrollIntoView({ block: "start", behavior: "instant" });
     }
-  }
-
-  function renderIntro() {
-    app.innerHTML =
-      '<div class="shindan-intro">' +
-      '<h2 id="shindan-heading" tabindex="-1">今の希望に近いものを選んでください</h2>' +
-      '<p>最後に、比較記事や無料相談など、回答に合った候補を表示します。</p>' +
-      '<button type="button" class="shindan-start-btn" id="shindan-start">診断をはじめる →</button>' +
-      '<p class="shindan-shortcut"><a href="' + LINKS.consultation + '">結婚相談所の料金・無料相談の候補を見る →</a></p>' +
-      '<p class="shindan-note">※ 診断結果は心理学的な傾向の目安であり、婚活の成功を保証するものではありません。</p>' +
-      '</div>';
-    document.getElementById("shindan-start").addEventListener("click", function () {
-      state.step = 0;
-      track("shindan_start");
-      render(true);
-    });
   }
 
   function renderQuestion(i) {
@@ -363,6 +348,10 @@ image:
     Array.prototype.forEach.call(app.querySelectorAll(".shindan-option"), function (btn) {
       btn.addEventListener("click", function () {
         if (answered) return;
+        if (!state.started) {
+          state.started = true;
+          track("shindan_start");
+        }
         answered = true;
         Array.prototype.forEach.call(app.querySelectorAll(".shindan-option"), function (candidate) {
           candidate.classList.toggle("is-selected", candidate === btn);
@@ -599,7 +588,8 @@ image:
       '<h2 id="shindan-heading" aria-describedby="shindan-result-label" tabindex="-1">' + primary.title + '</h2>' +
 
       '<div class="shindan-reco is-primary">' +
-      '<p class="shindan-reco-label">次に確認すること</p>' +
+      '<p class="shindan-reco-label">まず一つ、次に確認すること</p>' +
+      '<p class="shindan-disclaimer">この先の紹介先・記事には広告（PR）が含まれる場合があります。</p>' +
       '<p class="shindan-reco-title">' + recommendation + '</p>' +
       consultationQuestion +
       nextStep +
@@ -698,7 +688,7 @@ image:
       });
     });
     document.getElementById("shindan-retry").addEventListener("click", function () {
-      state = { step: -1, answers: [], completed: false };
+      state = { step: 0, answers: [], started: false, completed: false };
       render(true);
     });
     document.getElementById("shindan-share").addEventListener("click", function () {
