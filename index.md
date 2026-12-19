@@ -1,31 +1,16 @@
 ---
 layout: default
-main_class: home-main
+main_class: shindan-main
+body_class: page-shindan
+brand_home: true
 description: "婚活サービス選びを心理学の視点で整理。無料の婚活タイプ診断と、目的別の記事から、自分に合う進め方を見つけましょう。"
 ---
 {% assign consultation_guide = site.posts | where_exp: "post", "post.path contains 'kekkonsodanjo-shiryoseikyu-hikaku'" | first %}
 {% assign partner_guide = site.posts | where_exp: "post", "post.path contains 'partner-agent-kuchikomi-hyouban'" | first %}
 <div class="editorial-home">
   <div class="home-disclosure">【PR】当サイトにはアフィリエイト広告が含まれます。</div>
-  <section class="editorial-hero">
-    <div class="editorial-hero-copy">
-      <p class="eyebrow">PSYCHOLOGY × PARTNERSHIP</p>
-      <h1>誰かの正解より、<br><span>あなたに合う</span><br>婚活を。</h1>
-      <p class="hero-description">迷いや焦りを、選ぶためのヒントに。<br>心理学の視点から、自分らしい婚活の進め方を<br class="desktop-break">一緒に整理していきましょう。</p>
-      <div class="hero-actions"><a class="primary-link" href="{{ '/shindan/' | relative_url }}">自分の婚活タイプを知る <span aria-hidden="true">↗</span></a><a class="text-link" href="#latest-articles">記事から探す <span aria-hidden="true">↓</span></a></div>
-      <p class="hero-caption">無料・登録不要 ／ 5つの質問・約30秒</p>
-      {% if consultation_guide %}<p class="hero-caption"><a class="text-link" href="{{ consultation_guide.url | relative_url }}?entry=home#consultation-options">結婚相談所の料金と無料相談を確認する</a></p>{% endif %}
-    </div>
-    <figure class="editorial-hero-visual">
-      <picture>
-        <source type="image/webp"
-                srcset="{{ '/assets/img/hero/editorial-couple-816.webp' | relative_url }} 816w, {{ '/assets/img/hero/editorial-couple-1536.webp' | relative_url }} 1536w"
-                sizes="(max-width: 640px) max(390px, calc(100vw - 44px)), (max-width: 1100px) calc(50vw - 46px), (max-width: 1216px) calc(50vw - 59px), 541px">
-        <img src="{{ '/assets/img/hero/editorial-couple.jpg' | relative_url }}" alt="カフェで落ち着いて会話する二人のイメージ" width="1536" height="1024" fetchpriority="high">
-      </picture>
-      <figcaption><span>OUR POINT OF VIEW</span>出会いの数より、選び方を大切に。</figcaption>
-    </figure>
-  </section>
+  {% include marriage-quiz.html home=true %}
+  <p class="quiz-home-guide"><a class="text-link" href="#latest-articles">婚活ガイド・記事一覧を見る</a>{% if consultation_guide %}<a class="text-link" href="{{ consultation_guide.url | relative_url }}?entry=home#consultation-options">結婚相談所の料金と無料相談を確認する</a>{% endif %}</p>
   <nav class="topic-nav" aria-label="カテゴリーから探す">
     <a href="{{ '/category/matching-app/' | relative_url }}"><span class="topic-number">01</span><strong>アプリを選ぶ</strong><span>目的・使い方から比較</span><b aria-hidden="true">↗</b></a>
     <a href="{{ '/category/kekkon-sodanjo/' | relative_url }}"><span class="topic-number">02</span><strong>相談所を選ぶ</strong><span>料金とサポートを知る</span><b aria-hidden="true">↗</b></a>
@@ -43,10 +28,30 @@ description: "婚活サービス選びを心理学の視点で整理。無料の
   <section class="editorial-diagnosis">
     <div><p class="eyebrow">FIND YOUR OWN WAY</p><h2>まずは、自分を知るところから。</h2><p>5つの質問で、婚活スタイルの傾向を整理。<br>あなたに合う進め方を考えるヒントが見つかります。</p></div>
     <div>
-      <a class="primary-link" href="{{ '/shindan/' | relative_url }}">無料タイプ診断をはじめる <span aria-hidden="true">↗</span></a>
+      <a class="primary-link" href="#shindan-app">ページ上部の無料診断へ戻る</a>
       <p class="hero-caption">登録不要・約30秒</p>
       {% if partner_guide %}<p class="hero-caption"><a class="text-link" href="{{ partner_guide.url | relative_url }}?entry=home#partner-eq">20問の婚活EQ診断の対象と申込手順（PR）</a></p>{% endif %}
     </div>
   </section>
   <section class="editorial-about"><p class="eyebrow">ABOUT THE LAB</p><h2>納得して選ぶ、そのためのメディア。</h2><p>料金や評判だけで決める前に、「なぜ気になるのか」を考える。<br>婚活心理ラボは、心理学の視点を手がかりに、あなた自身の判断を支えます。</p><a class="text-link" href="{{ '/about/' | relative_url }}">私たちの考え方 <span aria-hidden="true">↗</span></a></section>
 </div>
+
+<style>
+.quiz-entry--home{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);align-items:start;gap:clamp(14px,3vw,38px);margin-block:8px 16px}
+.quiz-entry--home .shindan-hero{border-radius:20px;align-content:center;min-height:290px}
+.quiz-entry--home .shindan-hero-inner{padding:clamp(24px,5vw,56px);text-align:left}
+.quiz-entry--home .shindan-hero-inner h1{font-size:clamp(26px,4.45vw,46px);letter-spacing:-.035em}
+.quiz-entry--home .shindan-hero-lead{margin:0}
+.quiz-entry--home .shindan-wrap{width:100%;min-width:0;max-width:none;margin:0;padding:0}
+.quiz-entry--home .shindan-card{max-width:100%;border-radius:20px}
+.quiz-home-guide{display:flex;gap:8px 20px;flex-wrap:wrap;margin:0 0 24px}
+.quiz-home-guide a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:900px){
+  .quiz-entry--home{grid-template-columns:minmax(0,1fr);gap:10px}
+  .quiz-entry--home .shindan-hero{min-height:0;border-radius:14px}
+  .quiz-entry--home .shindan-hero-inner{padding:16px 17px 18px}
+  .quiz-entry--home .shindan-hero-inner h1{font-size:clamp(23px,5.9vw,32px);margin-bottom:7px}
+  .quiz-entry--home .shindan-hero-inner h1 br{display:none}
+  .quiz-entry--home .shindan-card{border-radius:14px}
+}
+</style>
