@@ -1,6 +1,6 @@
 ---
 layout: default
-main_class: shindan-main
+main_class: shindan-main marriage-home-main
 body_class: page-shindan
 brand_home: true
 description: "婚活サービス選びを心理学の視点で整理。無料の婚活タイプ診断と、目的別の記事から、自分に合う進め方を見つけましょう。"
@@ -54,4 +54,27 @@ description: "婚活サービス選びを心理学の視点で整理。無料の
   .quiz-entry--home .shindan-hero-inner h1 br{display:none}
   .quiz-entry--home .shindan-card{border-radius:14px}
 }
+
+.page-shindan .editorial-home .quiz-entry--home{gap:clamp(14px,3vw,28px)}
+.quiz-entry--home .shindan-hero{min-height:270px}
+.quiz-entry--home .shindan-hero-inner h1{line-height:1.2;margin-block:.36em}
+.quiz-entry--home .quiz-dialogue-motif{inset-inline-end:12px;inset-block-end:2px}
+.page-shindan .home-disclosure{display:inline-block;margin-bottom:.3rem;color:#48576a;background:transparent}
+.page-shindan .editorial-home .section-title{border-top:1px solid #ddd6c8;padding-top:1.15rem}
+.page-shindan .editorial-home .section-title h2{font-family:"Noto Serif JP","Yu Mincho",serif;letter-spacing:.025em}
+.page-shindan .editorial-home .section-title .eyebrow{color:#795e2e;font-weight:700}
+.page-shindan .editorial-home .post-list>li{border:1px solid #e4ded0;border-radius:12px;background:#fffdf8;overflow:hidden;min-width:0;box-shadow:0 4px 14px #17283b08}
+.page-shindan .editorial-home .post-list .thumb{display:block;overflow:hidden;aspect-ratio:1200/630}
+.page-shindan .editorial-home .post-list .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.page-shindan .editorial-home .post-list .post-list-body{padding:.82rem;min-width:0}
+.page-shindan .editorial-home .post-list a.title{color:#142437;font-weight:700;line-height:1.52;overflow-wrap:anywhere}
+.page-shindan .editorial-home .post-list a.title:focus-visible{outline:2px solid #3e5976;outline-offset:3px}
+.page-shindan .editorial-home .post-list .article-meta{color:#4f5d6d}
+@media(max-width:900px){.quiz-entry--home .shindan-hero{min-height:0}}
+@media(max-width:600px){.page-shindan .editorial-home .post-list{grid-template-columns:minmax(0,1fr);gap:.85rem}}
+.page-shindan .site-main.marriage-home-main{max-width:1110px}
+.page-shindan .marriage-home-main .editorial-home{padding-inline:clamp(0px,1.4vw,18px)}
+.quiz-entry--home .shindan-hero-inner{padding-inline:clamp(22px,3.3vw,45px)}
+.quiz-entry--home .shindan-hero-inner h1{font-size:clamp(28px,3.2vw,43px);text-wrap:initial}
+@media(max-width:900px){.quiz-entry--home .shindan-hero-inner{padding-inline:17px}.quiz-entry--home .shindan-hero-inner h1{font-size:clamp(24px,5.5vw,32px)}}
 </style>

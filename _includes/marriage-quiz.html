@@ -14,7 +14,7 @@
 
 {% if include.home %}<div class="quiz-entry quiz-entry--home">{% endif %}
 <section class="shindan-hero">
-  <div class="hero-bg"></div>
+  <svg class="quiz-dialogue-motif" viewBox="0 0 250 168" width="250" height="168" aria-hidden="true" focusable="false" fill="none"><path d="M22 80C22 52 48 30 81 30h20c30 0 56 21 56 49s-26 49-58 49H78l-27 17 6-23C36 114 22 98 22 80Z" stroke="currentColor"/><path d="M96 53c10-16 31-26 55-26h19c33 0 59 22 59 50 0 19-13 36-32 44l6 23-28-17h-19c-27 0-50-15-57-37" stroke="currentColor"/><path d="M61 78h48m41-13h45m-37 23h28" stroke="currentColor" stroke-linecap="round"/><circle cx="134" cy="108" r="3" fill="currentColor"/></svg>
   <div class="wrap shindan-hero-inner">
     <p class="hero-eyebrow">無料・登録不要・5問</p>
     {% if include.home %}<h1>あなたに合う<br>婚活の始め方。</h1>{% else %}<h1>あなたに合う婚活サービス<span class="accent">診断</span></h1>{% endif %}
@@ -209,6 +209,37 @@
   .page-shindan .shindan-hero-lead {font-size:.94rem}
   .page-shindan .shindan-card { min-width:0; }
 }
+
+/* Editorial voice: warm paper, ink and muted brass; decoration never competes with copy. */
+.page-shindan { --lab-paper:#f7f5ef; --lab-white:#fffdf8; --lab-ink:#142437; --lab-navy:#101d2b; --lab-gold:#d8bc83; --lab-rule:#e4ded0; --lab-quiet:#4f5d6d; }
+.page-shindan .shindan-hero{isolation:isolate;contain:paint;background:#101d2b}
+.page-shindan .shindan-hero::after{display:none}
+.page-shindan .shindan-hero-inner{position:relative;z-index:1}
+.quiz-dialogue-motif{position:absolute;inset-inline-end:clamp(6px,4vw,56px);inset-block-end:10px;width:clamp(120px,19vw,216px);height:auto;stroke-width:1;opacity:.35;color:#d8bc83;pointer-events:none}
+.page-shindan .shindan-hero-inner .hero-eyebrow{font-size:.86rem;letter-spacing:.075em;display:flex;align-items:center;gap:.55rem;margin-bottom:12px}
+.page-shindan .shindan-hero-inner .hero-eyebrow::before{content:"";inline-size:16px;block-size:1px;background:#d8bc83;flex:none}
+.page-shindan .shindan-hero-inner h1{font-weight:600;letter-spacing:-.025em;text-wrap:balance}
+.page-shindan .shindan-hero-lead{line-height:1.6}
+.page-shindan .shindan-card{border-color:var(--lab-rule);box-shadow:0 9px 28px #17283b0c}
+.page-shindan .shindan-question h2{font-family:"Noto Serif JP","Yu Mincho",serif;font-weight:700;line-height:1.5;letter-spacing:.015em;font-size:clamp(1.12rem,2.2vw,1.3rem);margin-bottom:.76rem}
+.page-shindan .shindan-progress{flex-direction:row-reverse;gap:.65rem;margin-bottom:.7rem}
+.page-shindan .shindan-progress-label{font-variant-numeric:tabular-nums;color:#4e5869;font-size:.84rem;letter-spacing:.05em}
+.page-shindan .shindan-progress-track{height:4px;background:#ede8dc}
+.page-shindan .shindan-progress-bar{background:#9b783a}
+.page-shindan .shindan-options{gap:.45rem}
+.page-shindan .shindan-option{position:relative;padding:.58rem 2rem .58rem .8rem;min-height:46px;border:1px solid #dcd7cb;border-radius:9px;line-height:1.45;background:#fffdf8}
+.page-shindan .shindan-option:not(.shindan-review-option)::after{content:"";position:absolute;top:50%;right:.86rem;width:.45rem;height:.45rem;border-top:1.5px solid #806332;border-right:1.5px solid #806332;transform:translateY(-50%) rotate(45deg);pointer-events:none}
+@media(hover:hover){.page-shindan .shindan-option:hover{border-color:#a58955;background:#f7f1e4}}
+.page-shindan .shindan-option.is-selected{border-color:#a58955;background:#f3ead4}
+.page-shindan .shindan-back-btn{min-height:44px}
+.page-shindan .shindan-result h2{font-family:"Noto Serif JP","Yu Mincho",serif;font-weight:700}
+.page-shindan .shindan-reco.is-primary{border-inline-start:3px solid #9b783a;border-radius:10px}
+.page-shindan .shindan-reco.is-primary .shindan-reco-btn{min-height:46px;border-radius:8px}
+@media(max-width:900px){.quiz-dialogue-motif{width:116px;inset-inline-end:5px;inset-block-end:4px;opacity:.22}}
+@media(max-width:640px){.page-shindan .shindan-hero-inner .hero-eyebrow{margin-bottom:5px;font-size:.81rem}.page-shindan .shindan-progress-label{font-size:.79rem}.page-shindan .shindan-question h2{margin-bottom:.55rem}.page-shindan .shindan-option{padding-block:.48rem}}
+.page-shindan .shindan-hero-inner .hero-eyebrow{justify-content:center}
+.quiz-entry--home .shindan-hero-inner .hero-eyebrow{justify-content:flex-start}
+@media(max-width:640px){.quiz-entry--home .quiz-dialogue-motif{width:100px;opacity:.15}}
 </style>
 
 <script>
