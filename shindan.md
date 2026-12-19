@@ -185,6 +185,41 @@ image:
 @media (prefers-reduced-motion: reduce) {
   .shindan-start-btn, .shindan-option, .shindan-progress-bar { transition: none; }
 }
+
+/* Match this diagnosis entry to the official X brand without restyling articles. */
+.page-shindan { --quiz-ink:#17283b; --quiz-navy:#101d2b; --quiz-slate:#192a3b; --quiz-gold:#b9975d; --quiz-cream:#f7f5ef; }
+.page-shindan .site-header .logo-mark { width:36px; height:36px; object-fit:cover; border-radius:50%; }
+.page-shindan .shindan-hero { background:var(--quiz-navy); color:var(--quiz-cream); }
+.page-shindan .shindan-hero::after { background:linear-gradient(130deg,var(--quiz-navy),#22364b); }
+.page-shindan .shindan-hero .hero-bg { display:none; }
+.page-shindan .shindan-hero-inner { padding:52px 20px 48px; }
+.page-shindan .shindan-hero-inner .hero-eyebrow,.page-shindan .shindan-hero-inner h1 .accent {color:#ddc79a}
+.page-shindan .shindan-hero-inner h1 { font-family:"Noto Serif JP","Yu Mincho",serif; line-height:1.38; }
+.page-shindan .shindan-hero-lead { color:#e4e7eb; }
+.page-shindan .shindan-card { color:var(--quiz-ink); background:#fffdf8; }
+.page-shindan .shindan-option { color:var(--quiz-ink); border-color:#cdcec9; background:#fffefa; font-size:1rem; overflow-wrap:anywhere; }
+.page-shindan .shindan-option.is-selected { border-color:#9a7b45; background:#f3eddf; }
+.page-shindan .shindan-reco.is-primary { border-color:var(--quiz-gold); background:#f7f3e9; }
+.page-shindan .shindan-reco.is-primary .shindan-reco-btn { color:#fff; background:var(--quiz-slate); overflow-wrap:anywhere; box-sizing:border-box; }
+.page-shindan .shindan-reco.is-primary .shindan-reco-btn:hover { background:#243c55; }
+.page-shindan .shindan-reco-btn:focus-visible,.page-shindan .nav-toggle:focus-visible,.page-shindan .site-nav a:focus-visible { outline:3px solid #3e5976; outline-offset:3px; }
+@media(max-width:900px){
+  .page-shindan .site-header .wrap { padding-block:8px; gap:8px; }
+  .page-shindan .site-title { min-width:0; }
+  .page-shindan .site-title small { display:none; }
+  .page-shindan .nav-toggle { width:auto; min-height:44px; min-width:44px; padding:0 10px 0 34px; color:var(--quiz-ink); border-color:#c3c9cc; background:#fffdf8; }
+  .page-shindan .nav-toggle span { background:var(--quiz-slate); left:10px; right:auto; width:15px; }
+  .page-shindan .nav-toggle strong { font-size:.84rem; line-height:1.3; text-align:left; }
+  .page-shindan .site-nav { position:absolute; inset-inline:0; top:100%; width:auto; margin:0; padding:8px 16px; border:1px solid #deddd5; background:#fffdf8; }
+  .page-shindan .site-nav.is-open { margin-top:0; gap:2px; overflow:auto; max-height:calc(100dvh - 6rem); }
+  .page-shindan .site-nav a { white-space:normal; min-height:44px; display:flex; align-items:center; }
+}
+@media(max-width:640px){
+  .page-shindan .shindan-hero-inner { padding:18px 14px 25px; }
+  .page-shindan .shindan-hero-inner h1 { margin-bottom:8px; }
+  .page-shindan .shindan-hero-lead {font-size:.94rem}
+  .page-shindan .shindan-card { min-width:0; }
+}
 </style>
 
 <script>
@@ -702,5 +737,23 @@ image:
   }
 
   render();
+})();
+</script>
+
+<script>
+(function(){
+  var toggle=document.querySelector('.page-shindan .nav-toggle');
+  var nav=document.getElementById('main-navigation');
+  if(!toggle||!nav)return;
+  var header=toggle.closest('header');
+  var label=toggle.querySelector('strong');
+  function labelState(){var open=toggle.getAttribute('aria-expanded')==='true';label.textContent=open?'閉じる':'メニュー';toggle.setAttribute('aria-label',open?'メニューを閉じる':'メニューを開く');}
+  function close(focus){nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');labelState();if(focus)toggle.focus();}
+  new MutationObserver(labelState).observe(toggle,{attributes:true,attributeFilter:['aria-expanded']});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('is-open')){e.preventDefault();close(true);}});
+  document.addEventListener('click',function(e){if(nav.classList.contains('is-open')&&!header.contains(e.target))close(false);});
+  header.addEventListener('focusout',function(e){if(nav.classList.contains('is-open')&&e.relatedTarget&&!header.contains(e.relatedTarget))close(false);});
+  var entry=nav.querySelector('.nav-cta');
+  if(entry)entry.addEventListener('click',function(e){var heading=document.querySelector('#shindan-app h2');if(heading){e.preventDefault();close(false);heading.focus({preventScroll:true});document.getElementById('shindan-app').scrollIntoView({block:'start'});}});
 })();
 </script>

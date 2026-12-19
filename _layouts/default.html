@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0f1b2d">
 {% seo title=false %}
 {% feed_meta %}
-<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">
+{% if page.body_class == 'page-shindan' %}<link rel="icon" type="image/jpeg" sizes="200x200" href="{{ '/assets/img/konkatsu-x-avatar.jpg' | relative_url }}">{% else %}<link rel="icon" type="image/png" sizes="32x32" href="{{ '/assets/img/favicon-32.png' | relative_url }}">{% endif %}
 <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
